@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Arunodaya Public School — admissions open (sample website)</title>
+<meta name="robots" content="noindex" />
+<meta name="description" content="Sample / demo website for a school, made by Devansh — Your Growth Partner. Arunodaya Public School is not a real school." />
+<meta name="theme-color" content="#14284b" />
+<link rel="preload" href="img/campus.webp" as="image" />
+<link rel="stylesheet" href="../_shared/lite.css" />
+<style>
+@font-face { font-family: "Playfair"; font-weight: 700; src: url("../_shared/fonts/playfair-700.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Sans"; font-weight: 400; src: url("../_shared/fonts/dmsans-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Sans"; font-weight: 700; src: url("../_shared/fonts/dmsans-700.woff2") format("woff2"); font-display: swap; }
+:root { --navy: #14284b; --navy2: #1d3866; --gold: #e0a526; --cream: #fbf7ef; --paper: #fff; --line: #e8e0cf; --muted: #5f6678; --red: #c2410c; --serif: "Playfair", Georgia, serif; }
+body { font-family: "DM Sans", system-ui, sans-serif; background: var(--cream); color: var(--navy); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+h1, h2, h3.s { font-family: var(--serif); letter-spacing: -.01em; }
+header.top { position: sticky; top: 0; z-index: 40; background: var(--cream); transition: box-shadow .3s; }
+header.top.solid { box-shadow: 0 8px 24px rgba(20,40,75,.08); }
+.hbar { display: flex; align-items: center; gap: 12px; min-height: 66px; }
+.crest { display: flex; align-items: center; gap: 10px; }
+.crest svg { width: 40px; height: 46px; flex: none; }
+.crest b { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.1; }
+.crest small { display: block; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.nav { display: none; gap: 22px; margin-left: auto; font-size: 14.5px; } .nav a:hover { color: var(--red); }
+.adm { margin-left: auto; white-space: nowrap; min-height: 44px; padding: 0 14px; border-radius: 10px; background: var(--gold); color: var(--navy); font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; }
+.ticker { background: var(--navy); color: #fff; overflow: hidden; white-space: nowrap; font-size: 13px; }
+.ticker div { display: inline-block; padding: 9px 0; animation: tick 34s linear infinite; }
+.ticker span { margin: 0 22px; } .ticker b { color: var(--gold); }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+.hero { position: relative; min-height: min(86svh, 720px); display: flex; align-items: flex-end; border-radius: 0 0 28px 28px; overflow: hidden; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,24,48,.3) 0%, rgba(12,24,48,.62) 42%, rgba(12,24,48,.93) 100%); }
+.hero h1 { text-shadow: 0 2px 20px rgba(0,0,0,.35); }
+.hero .in { position: relative; z-index: 2; padding: 30px 16px 34px; color: #fff; max-width: 1160px; width: 100%; margin: 0 auto; }
+.kick { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.hero h1 { margin-top: 10px; font-size: clamp(34px, 8vw, 68px); line-height: 1.03; max-width: 15ch; }
+.hero p { margin-top: 12px; max-width: 520px; color: #e5e9f2; font-size: 16px; }
+.acts { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 12px; font-weight: 700; font-size: 15px; background: var(--gold); color: var(--navy); transition: transform .15s; }
+.btn:active { transform: scale(.97); } .btn.ghost { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.4); }
+.countdown { margin-top: 18px; display: inline-flex; gap: 10px; align-items: center; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); border-radius: 14px; padding: 10px 14px; font-size: 13.5px; }
+.countdown b { font-family: var(--serif); font-size: 26px; color: var(--gold); line-height: 1; }
+
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: -26px; position: relative; z-index: 3; }
+.stats div { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: 0 12px 30px rgba(20,40,75,.08); }
+.stats b { display: block; font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--navy); }
+.stats span { font-size: 13px; color: var(--muted); }
+
+.sec { padding: 60px 0 0; }
+h2 { margin-top: 8px; font-size: clamp(28px, 6vw, 46px); line-height: 1.08; }
+h2 em { font-style: italic; color: var(--red); }
+.lead { margin-top: 10px; color: var(--muted); font-size: 15.5px; max-width: 580px; }
+.stages { margin-top: 20px; }
+.st-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.st-tabs button { min-height: 58px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--paper); text-align: left; padding: 8px 14px; font-weight: 700; font-size: 14.5px; line-height: 1.2; transition: all .2s; }
+.st-tabs button small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+.st-tabs button[aria-selected="true"] { background: var(--navy); color: #fff; border-color: var(--navy); } .st-tabs button[aria-selected="true"] small { color: #c7d0e3; }
+.stage { margin-top: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: grid; animation: fade .45s ease both; }
+@keyframes fade { from { opacity: 0; transform: translateY(10px); } }
+.stage img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.stage .tx { padding: 18px; } .stage h3 { font-family: var(--serif); font-size: 24px; }
+.stage ul { margin-top: 10px; list-style: none; display: grid; gap: 8px; font-size: 14.5px; }
+.stage li { display: flex; gap: 10px; } .stage li::before { content: "✓"; color: var(--gold); font-weight: 700; }
+
+.gal { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gal button { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 1; padding: 0; }
+.gal button:first-child { grid-column: 1 / -1; aspect-ratio: 16/9; }
+.gal img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; } .gal button:hover img { transform: scale(1.05); }
+.gal span { position: absolute; left: 10px; bottom: 10px; background: rgba(20,40,75,.85); color: #fff; font-size: 12.5px; font-weight: 700; padding: 6px 10px; border-radius: 9px; }
+.lb { position: fixed; inset: 0; z-index: 80; background: rgba(8,14,28,.92); display: none; align-items: center; justify-content: center; padding: 16px; flex-direction: column; gap: 12px; }
+.lb.on { display: flex; } .lb img { max-height: 76vh; border-radius: 16px; } .lb p { color: #fff; font-size: 15px; }
+.lb button { position: absolute; top: 14px; right: 14px; width: 48px; height: 48px; border-radius: 12px; background: #fff; color: var(--navy); font-size: 22px; }
+
+.day { position: relative; margin-top: 22px; padding-left: 26px; }
+.day::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+.day .fill { position: absolute; left: 7px; top: 6px; width: 2px; height: 0; background: var(--gold); transition: height .2s linear; }
+.slot { position: relative; padding: 0 0 22px; }
+.slot::before { content: ""; position: absolute; left: -24px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--cream); border: 2px solid var(--gold); }
+.slot b { font-size: 13px; color: var(--red); letter-spacing: .04em; } .slot h3 { font-size: 17px; margin-top: 2px; } .slot p { font-size: 14px; color: var(--muted); }
+
+.cols { display: grid; gap: 14px; margin-top: 20px; }
+.box { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 18px; }
+.box h3 { font-family: var(--serif); font-size: 22px; }
+.acc { border-bottom: 1px solid var(--line); }
+.acc button { width: 100%; min-height: 54px; display: flex; justify-content: space-between; align-items: center; text-align: left; font-weight: 700; font-size: 15px; }
+.acc button::after { content: "+"; font-size: 22px; color: var(--gold); transition: transform .3s; } .acc button[aria-expanded="true"]::after { transform: rotate(45deg); }
+.acc-b p, .acc-b div { font-size: 14px; color: var(--muted); padding-bottom: 14px; }
+.fee { display: flex; justify-content: space-between; padding: 4px 0; }
+.route { margin-top: 10px; display: flex; gap: 8px; }
+.route input { flex: 1; min-height: 48px; border-radius: 12px; border: 1.5px solid var(--line); padding: 0 12px; font-size: 16px; background: var(--cream); min-width: 0; }
+.rres { margin-top: 10px; font-size: 14px; min-height: 22px; }
+.rres b { color: var(--navy); } .rres .no { color: var(--red); }
+
+.form { margin-top: 20px; background: var(--navy); color: #fff; border-radius: 26px; padding: 22px 18px; }
+.form h3 { font-family: var(--serif); font-size: 26px; }
+.form .steps { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; font-size: 12.5px; color: #c7d0e3; }
+.form .steps span { background: rgba(255,255,255,.08); border-radius: 999px; padding: 6px 10px; }
+.f { margin-top: 14px; } .f label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #c7d0e3; }
+.f input, .f select { margin-top: 6px; width: 100%; min-height: 50px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; padding: 0 12px; font-size: 16px; }
+.f select option { color: var(--navy); }
+.form .btn { margin-top: 18px; width: 100%; background: #25d366; color: #fff; }
+.form .note { margin-top: 8px; font-size: 12px; color: #aeb8cf; }
+.quotes { display: flex; gap: 12px; overflow-x: auto; margin-top: 20px; scrollbar-width: none; } .quotes::-webkit-scrollbar { display: none; }
+.q { flex: none; width: min(320px, 84vw); background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 18px; }
+.q p { font-family: var(--serif); font-size: 18px; line-height: 1.35; } .q small { display: block; margin-top: 10px; color: var(--muted); font-size: 12.5px; }
+.contact { display: grid; gap: 12px; margin-top: 20px; }
+.map { position: relative; border-radius: 22px; overflow: hidden; min-height: 230px; background: #e8ecf1; }
+.map svg:not(.pin) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map .pin { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -100%); }
+.map span { position: absolute; left: 12px; bottom: 12px; background: #fff; border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 700; box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+.cbtn { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.cbtn a { min-height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+.cbtn .c1 { background: var(--navy); color: #fff; } .cbtn .c2 { background: #25d366; color: #fff; }
+footer { margin-top: 60px; background: var(--navy); color: #c7d0e3; padding: 28px 0 96px; font-size: 13px; }
+footer a { color: var(--gold); text-decoration: underline; }
+
+@media (min-width: 760px) {
+  .nav { display: flex; } .adm { margin-left: 8px; }
+  .hero .in { padding: 40px 24px 60px; }
+  .stats { grid-template-columns: repeat(4, 1fr); }
+  .st-tabs { grid-template-columns: repeat(4, 1fr); }
+  .stage { grid-template-columns: 1.1fr 1fr; } .stage img { height: 100%; aspect-ratio: auto; }
+  .gal { grid-template-columns: 2fr 1fr 1fr; } .gal button:first-child { grid-column: auto; grid-row: span 2; aspect-ratio: auto; }
+  .cols { grid-template-columns: 1fr 1fr; }
+  .contact { grid-template-columns: 1fr 1.2fr; }
+  .split2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>SAMPLE</b>Demo website by <a href="../">Devansh — Your Growth Partner</a> · Arunodaya Public School is not a real school · <a class="wa" href="#">Get a website like this</a></div>
+<header class="top"><div class="wrap hbar">
+  <a class="crest" href="#"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 1 38 7v15c0 11-8 19-18 23C10 41 2 33 2 22V7z" fill="#14284b"/><path d="M20 5 34 9.6V22c0 8.6-6.2 15-14 18.4C12.2 37 6 30.6 6 22V9.6z" fill="none" stroke="#e0a526" stroke-width="1.4"/><circle cx="20" cy="17" r="5" fill="#e0a526"/><path d="M11 27h18M13 31h14" stroke="#e0a526" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>Arunodaya</b><small>Public School</small></span></a>
+  <nav class="nav" aria-label="Main"><a href="#learning">Learning</a><a href="#campus">Campus</a><a href="#fees">Fees &amp; transport</a><a href="#contact">Contact</a></nav>
+  <a class="adm" href="#admission">Admissions 2027–28</a>
+</div></header>
+<div class="ticker" aria-label="Notice board"><div><span><b>Admissions open</b> · Nursery to Class IX</span><span><b>Scholarship test</b> · Sunday, 9 AM</span><span><b>Annual sports day</b> · 14 February</span><span><b>Parent–teacher meeting</b> · Saturday</span><span><b>Admissions open</b> · Nursery to Class IX</span><span><b>Scholarship test</b> · Sunday, 9 AM</span><span><b>Annual sports day</b> · 14 February</span><span><b>Parent–teacher meeting</b> · Saturday</span></div></div>
+
+<section class="hero"><img src="img/campus.webp" alt="Arunodaya Public School campus in the morning" fetchpriority="high" />
+  <div class="in">
+    <span class="kick">CBSE pattern · Nursery to Class XII</span>
+    <h1>Where curious kids grow into confident people.</h1>
+    <p>Small classes, caring teachers, real labs and a big green campus. Come see a school day for yourself.</p>
+    <div class="acts"><a class="btn" href="#admission">Enquire for admission</a><a class="btn ghost" href="#campus">See the campus</a></div>
+    <div class="countdown"><b class="days">—</b><span>days left to apply for<br />the 2027–28 session</span></div>
+  </div>
+</section>
+
+<div class="wrap"><div class="stats">
+  <div class="rv"><b>Est. 2004</b><span>20 years of teaching</span></div>
+  <div class="rv d1"><b data-count="25" data-pre="1:">0</b><span>teacher–student ratio</span></div>
+  <div class="rv d2"><b data-count="40" data-suf="+">0</b><span>clubs &amp; activities</span></div>
+  <div class="rv d3"><b data-count="12">0</b><span>smart labs &amp; rooms</span></div>
+</div></div>
+
+<section class="sec" id="learning"><div class="wrap">
+  <span class="kick rv" style="color:var(--red)">Learning at every stage</span><h2 class="rv">From first words to <em>board exams.</em></h2>
+  <div class="stages rv"><div class="st-tabs" role="tablist" aria-label="School stages"></div><div class="stage-box"></div></div>
+</div></section>
+
+<section class="sec" id="campus"><div class="wrap">
+  <span class="kick rv" style="color:var(--red)">Campus life</span><h2 class="rv">Tap a photo to <em>look closer.</em></h2>
+  <div class="gal">
+    <button type="button" class="rv" data-cap="Our campus, morning assembly time"><img src="img/campus.webp" alt="School campus" loading="lazy" /><span>Campus</span></button>
+    <button type="button" class="rv d1" data-cap="Smart classes in every room from Class I"><img src="img/classroom.webp" alt="Smart classroom" loading="lazy" /><span>Smart classes</span></button>
+    <button type="button" class="rv d2" data-cap="Science labs for hands-on experiments"><img src="img/lab.webp" alt="Science laboratory" loading="lazy" /><span>Science lab</span></button>
+    <button type="button" class="rv d2" data-cap="400 m track and daily sports period"><img src="img/sports.webp" alt="Sports ground" loading="lazy" /><span>Sports</span></button>
+    <button type="button" class="rv d3" data-cap="Teachers who know every child by name"><img src="img/classroom.webp" alt="Teacher with students" loading="lazy" style="object-position:30% 50%" /><span>Teachers</span></button>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap split2">
+  <div><span class="kick rv" style="color:var(--red)">A day at Arunodaya</span><h2 class="rv">Busy, happy, <em>balanced.</em></h2><p class="lead rv">A sample day for Class VI. Scroll to walk through it.</p></div>
+  <div class="day"><i class="fill"></i>
+    <div class="slot rv"><b>7:50 AM</b><h3>Assembly</h3><p>Prayer, news reading and a thought for the day.</p></div>
+    <div class="slot rv"><b>8:15 AM</b><h3>Core subjects</h3><p>Maths, science and languages in the fresh morning hours.</p></div>
+    <div class="slot rv"><b>10:30 AM</b><h3>Lab or library</h3><p>Hands-on experiments or a reading period every day.</p></div>
+    <div class="slot rv"><b>11:15 AM</b><h3>Lunch &amp; play</h3><p>Home-packed lunch, supervised play on the ground.</p></div>
+    <div class="slot rv"><b>12:00 PM</b><h3>Arts, music or computers</h3><p>Every child tries everything before choosing a club.</p></div>
+    <div class="slot rv"><b>1:30 PM</b><h3>Sports &amp; clubs</h3><p>Athletics, chess, robotics, dance — 40+ to choose from.</p></div>
+    <div class="slot rv"><b>2:30 PM</b><h3>Home time</h3><p>Buses leave on 12 routes. Parents get an SMS on boarding.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="fees"><div class="wrap">
+  <span class="kick rv" style="color:var(--red)">Fees &amp; transport</span><h2 class="rv">Clear fees. <em>No surprises.</em></h2>
+  <div class="cols">
+    <div class="box rv"><h3>Fee structure 2027–28</h3><p style="font-size:13px;color:var(--muted);margin:4px 0 6px">Sample fees for this demo · per year</p>
+      <div class="acc"><button type="button">Pre-primary (Nursery – UKG)</button><div class="acc-b"><div><div class="fee"><span>Tuition</span><b>₹38,000</b></div><div class="fee"><span>Activities &amp; kit</span><b>₹6,000</b></div><div class="fee"><span>Admission (one time)</span><b>₹10,000</b></div></div></div></div>
+      <div class="acc"><button type="button">Primary (Class I – V)</button><div class="acc-b"><div><div class="fee"><span>Tuition</span><b>₹46,000</b></div><div class="fee"><span>Labs &amp; activities</span><b>₹8,000</b></div><div class="fee"><span>Admission (one time)</span><b>₹12,000</b></div></div></div></div>
+      <div class="acc"><button type="button">Middle (Class VI – VIII)</button><div class="acc-b"><div><div class="fee"><span>Tuition</span><b>₹54,000</b></div><div class="fee"><span>Labs &amp; activities</span><b>₹9,000</b></div><div class="fee"><span>Admission (one time)</span><b>₹12,000</b></div></div></div></div>
+      <div class="acc"><button type="button">Senior (Class IX – XII)</button><div class="acc-b"><div><div class="fee"><span>Tuition</span><b>₹62,000</b></div><div class="fee"><span>Labs &amp; activities</span><b>₹11,000</b></div><div class="fee"><span>Admission (one time)</span><b>₹15,000</b></div></div></div></div>
+    </div>
+    <div class="box rv d1"><h3>Is there a bus near you?</h3><p style="font-size:14px;color:var(--muted);margin-top:4px">Type your area to check the route (demo).</p>
+      <label class="route"><span class="sr">Your area</span><input type="text" placeholder="e.g. Civil Lines" autocomplete="off" list="areas" /></label>
+      <datalist id="areas"></datalist>
+      <p class="rres" aria-live="polite">12 routes cover most of the city.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="admission"><div class="wrap split2">
+  <div><span class="kick rv" style="color:var(--red)">Admissions 2027–28</span><h2 class="rv">Start with a <em>simple enquiry.</em></h2><p class="lead rv">Fill this and it opens WhatsApp with everything written in. Our admission office replies within the day.</p>
+    <div class="quotes"><div class="q"><p>“My daughter was shy in her old school. Here she now hosts the morning assembly.”</p><small>Parent of Class IV student · sample review</small></div><div class="q"><p>“Teachers actually call us when something is off — not just on result day.”</p><small>Parent of Class VII student · sample review</small></div></div></div>
+  <form class="form rv" onsubmit="return false">
+    <h3>Admission enquiry</h3>
+    <div class="steps"><span>1 · Enquiry</span><span>2 · Campus visit</span><span>3 · Interaction</span><span>4 · Admission</span></div>
+    <div class="f"><label for="child">Child's name</label><input id="child" type="text" placeholder="e.g. Aarav" autocomplete="off" /></div>
+    <div class="f"><label for="cls">Class applying for</label><select id="cls"><option>Nursery</option><option>LKG</option><option>UKG</option><option>Class I</option><option>Class II</option><option>Class III</option><option>Class IV</option><option>Class V</option><option>Class VI</option><option>Class VII</option><option>Class VIII</option><option>Class IX</option></select></div>
+    <div class="f"><label for="par">Parent's name</label><input id="par" type="text" placeholder="e.g. Priya Sharma" autocomplete="name" /></div>
+    <div class="f"><label for="visit">Preferred campus visit</label><select id="visit"><option>This Saturday, 10 AM</option><option>This Saturday, 12 PM</option><option>Next Monday, 3 PM</option><option>Call me to fix a time</option></select></div>
+    <a class="btn go" href="#" target="_blank" rel="noopener">Send enquiry on WhatsApp</a>
+    <p class="note">Demo form — nothing is stored. It only opens WhatsApp.</p>
+  </form>
+</div></section>
+
+<section class="sec" id="contact"><div class="wrap">
+  <span class="kick rv" style="color:var(--red)">Visit us</span><h2 class="rv">Come see a <em>school day.</em></h2>
+  <div class="contact">
+    <div class="box rv"><h3>Arunodaya Public School</h3><p style="font-size:14.5px;color:var(--muted);margin-top:6px">Ring Road, Sector 9, near Gandhi Park (demo address)</p>
+      <p style="font-size:14.5px;margin-top:10px"><b>Admission office:</b> Mon – Sat, 9 AM – 2 PM</p><p style="font-size:14.5px"><b>School hours:</b> 7:50 AM – 2:30 PM</p>
+      <div class="cbtn"><a class="c1" href="tel:+919636396321">📞 Call office</a><a class="c2 wa" href="#">WhatsApp</a></div></div>
+    <div class="map rv d1" role="img" aria-label="Map showing the school location"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice"><rect width="600" height="340" fill="#e8ecf1"/><rect x="250" y="110" width="140" height="100" rx="12" fill="#cdebc0"/><rect x="30" y="20" width="150" height="90" rx="12" fill="#cdebc0"/><path d="M-10 230 L610 200" stroke="#fff" stroke-width="26"/><path d="M-10 230 L610 200" stroke="#fde293" stroke-width="10"/><path d="M210 -10 L230 350" stroke="#fff" stroke-width="18"/><path d="M470 -10 L450 350" stroke="#fff" stroke-width="18"/></svg>
+      <svg class="pin" width="40" height="56" viewBox="0 0 24 34" aria-hidden="true"><path fill="#14284b" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 34 12 34s12-13.5 12-22.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.7" r="4.4" fill="#e0a526"/></svg><span>Open in Google Maps ↗</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Sample website made by <a href="../">Devansh — Your Growth Partner</a>. Arunodaya Public School is fictional; fees, numbers, dates and reviews are for demonstration only. Photos are AI-generated.</div></footer>
+<div class="lb" role="dialog" aria-modal="true" aria-label="Photo"><button type="button" aria-label="Close">×</button><img alt="" /><p></p></div>
+<a class="wa-float wa" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 00-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1012.05 2zm5.4 13.9c-.23.64-1.33 1.23-1.84 1.27-.5.05-.97.23-3.26-.68-2.75-1.08-4.5-3.9-4.63-4.08-.13-.18-1.1-1.47-1.1-2.8 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.47.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.35-.41.47-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.93 1.93 1.22 2.2 1.36.28.14.44.11.6-.07.17-.18.7-.82.9-1.1.18-.27.37-.23.62-.14.25.1 1.6.75 1.87.89.27.14.46.2.52.32.07.11.07.66-.16 1.3z"/></svg></a>
+
+<script type="module">
+import { $, $$, waLinks, reveal, counters, accordion, stickyHeader, tabs } from '../_shared/lite.js';
+const msg = waLinks('School', 'Arunodaya Public School');
+stickyHeader(); reveal(); counters(); accordion();
+
+// days left to the (sample) last date
+const end = new Date(new Date().getFullYear() + (new Date().getMonth() > 2 ? 1 : 0), 2, 31);
+$('.days').textContent = Math.max(0, Math.ceil((end - new Date()) / 864e5));
+
+// learning stages
+const ST = [
+  ['pre', 'Pre-primary', 'Nursery – UKG', 'img/classroom.webp', 'Learning through play', ['Play-based phonics and numbers', 'Two teachers in every class', 'Safe, colourful activity rooms', 'Daily story and music time']],
+  ['pri', 'Primary', 'Class I – V', 'img/classroom.webp', 'Strong basics, happy kids', ['Smart classes and reading corners', 'Maths labs from Class III', 'Weekly art, music and dance', 'No heavy bags — lockers in class']],
+  ['mid', 'Middle', 'Class VI – VIII', 'img/lab.webp', 'Curiosity becomes skill', ['Science and computer labs', 'Robotics and coding club', 'Project-based learning', 'Sports period every day']],
+  ['sen', 'Senior', 'Class IX – XII', 'img/lab.webp', 'Ready for boards and beyond', ['Science, Commerce and Humanities', 'Board-exam practice tests', 'Career counselling from Class X', 'Olympiad and JEE/NEET foundation']],
+];
+const tl = $('.st-tabs'), box = $('.stage-box');
+tl.innerHTML = ST.map(([id, n, c], i) => `<button type="button" role="tab" data-tab="${id}" aria-selected="${i === 0}">${n}<small>${c}</small></button>`).join('');
+const showStage = id => { const [, n, c, img, h, li] = ST.find(s => s[0] === id);
+  box.innerHTML = `<div class="stage"><img src="${img}" alt="${n} students" loading="lazy" /><div class="tx"><span class="kick" style="color:var(--red)">${n} · ${c}</span><h3>${h}</h3><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul></div></div>`; };
+tabs(tl, showStage); showStage('pre');
+
+// lightbox
+const lb = $('.lb');
+$$('.gal button').forEach(b => b.addEventListener('click', () => { $('img', lb).src = $('img', b).src; $('img', lb).alt = $('img', b).alt; $('p', lb).textContent = b.dataset.cap; lb.classList.add('on'); $('button', lb).focus(); }));
+const closeLb = () => lb.classList.remove('on'); $('button', lb).addEventListener('click', closeLb); lb.addEventListener('click', e => { if (e.target === lb) closeLb(); }); addEventListener('keydown', e => e.key === 'Escape' && closeLb());
+
+// timeline line fills as you scroll
+const day = $('.day'), fill = $('.day .fill');
+const tick = () => { const r = day.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * .7 - r.top) / r.height)); fill.style.height = p * (r.height - 12) + 'px'; };
+addEventListener('scroll', tick, { passive: true }); tick();
+
+// bus route finder
+const R = { 'Civil Lines': [3, '7:05 AM'], 'Shastri Nagar': [5, '7:10 AM'], 'Station Road': [1, '7:15 AM'], 'Gandhi Park': [9, '7:30 AM'], 'Mahaveer Colony': [4, '7:00 AM'], 'Housing Board': [7, '6:55 AM'], 'Old City': [2, '7:00 AM'], 'Raj Nagar': [6, '7:12 AM'], 'Industrial Area': [11, '6:50 AM'], 'University Road': [8, '7:20 AM'], 'Ambedkar Nagar': [10, '7:05 AM'], 'Green Valley': [12, '6:45 AM'] };
+$('#areas').innerHTML = Object.keys(R).map(a => `<option value="${a}"></option>`).join('');
+$('.route input').addEventListener('input', e => { const v = e.target.value.trim().toLowerCase(), out = $('.rres');
+  if (!v) { out.textContent = '12 routes cover most of the city.'; return; }
+  const hit = Object.entries(R).find(([a]) => a.toLowerCase().includes(v));
+  out.innerHTML = hit ? `✅ <b>Route ${hit[1][0]}</b> covers ${hit[0]} · pickup around <b>${hit[1][1]}</b>` : `<span class="no">No route listed for “${e.target.value}”.</span> Ask us — we add stops every year.`; });
+
+// enquiry
+const upd = () => { const c = $('#child').value.trim(), p = $('#par').value.trim();
+  $('.go').href = msg(`Demo admission enquiry: ${c || 'my child'} for ${$('#cls').value}${p ? ', parent: ' + p : ''}. Campus visit: ${$('#visit').value}.`); };
+['#child', '#par', '#cls', '#visit'].forEach(s => $(s).addEventListener('input', upd)); upd();
+</script>
+</body>
+</html>

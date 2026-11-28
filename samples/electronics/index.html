@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Voltaro Electronics &amp; Appliances — showroom (sample website)</title>
+<meta name="robots" content="noindex" />
+<meta name="description" content="Sample / demo website for an electronics and home appliances showroom, made by Devansh — Your Growth Partner. Voltaro is not a real business." />
+<meta name="theme-color" content="#070b16" />
+<link rel="preload" href="img/hero.webp" as="image" />
+<link rel="stylesheet" href="../_shared/lite.css" />
+<style>
+@font-face { font-family: "Inter"; font-weight: 400; src: url("../_shared/fonts/inter-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("../_shared/fonts/inter-600.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Inter"; font-weight: 700; src: url("../_shared/fonts/inter-700.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Oswald"; font-weight: 600; src: url("../_shared/fonts/oswald-600.woff2") format("woff2"); font-display: swap; }
+:root { --bg: #070b16; --bg2: #0d1426; --card: #111a31; --line: rgba(148,170,255,.14); --blue: #3d7bff; --cyan: #28e0ff; --text: #eef2ff; --muted: #9aa6c7; --amber: #ffb547; }
+body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+.num { font-family: "Oswald", Impact, sans-serif; letter-spacing: .01em; }
+header.top { position: sticky; top: 0; z-index: 40; background: rgba(7,11,22,.75); border-bottom: 1px solid transparent; transition: background .3s, border-color .3s; -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); }
+header.top.solid { background: rgba(7,11,22,.94); border-color: var(--line); }
+.hbar { display: flex; align-items: center; gap: 16px; min-height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: .02em; }
+.logo i { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--blue), var(--cyan)); display: grid; place-items: center; font-style: normal; color: #04101f; font-weight: 800; box-shadow: 0 0 24px rgba(61,123,255,.5); }
+.logo small { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+.nav { display: none; gap: 24px; font-size: 14px; color: var(--muted); margin-left: auto; } .nav a:hover { color: var(--text); }
+.hbtn { margin-left: auto; white-space: nowrap; min-height: 44px; padding: 0 14px; border-radius: 12px; display: inline-flex; align-items: center; font-weight: 700; font-size: 14px; background: var(--text); color: var(--bg); }
+
+.hero { position: relative; min-height: min(92svh, 760px); display: flex; align-items: flex-end; overflow: hidden; }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 60%; opacity: .95; animation: zoom 14s ease-out forwards; }
+@keyframes zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+.hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 70% 20%, rgba(7,11,22,.1), rgba(7,11,22,.65) 60%), linear-gradient(180deg, rgba(7,11,22,.2), var(--bg) 96%); }
+.hero .in { position: relative; z-index: 2; padding: 120px 16px 44px; max-width: 1200px; width: 100%; margin: 0 auto; }
+.ribbon { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; background: rgba(255,181,71,.14); border: 1px solid rgba(255,181,71,.45); color: var(--amber); font-size: 12.5px; font-weight: 700; }
+.ribbon i { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); animation: blink 1.4s infinite; } @keyframes blink { 50% { opacity: .3; } }
+.hero h1 { margin-top: 14px; font-size: clamp(36px, 8.4vw, 76px); line-height: 1; letter-spacing: -.035em; max-width: 13ch; }
+.hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--blue), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { margin-top: 14px; font-size: 16px; color: #c4cce6; max-width: 520px; }
+.acts { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 14px; font-weight: 700; font-size: 15px; background: linear-gradient(135deg, var(--blue), #5b8dff); color: #fff; box-shadow: 0 12px 30px rgba(61,123,255,.4); transition: transform .15s; }
+.btn:active { transform: scale(.97); } .btn.ghost { background: rgba(255,255,255,.06); border: 1px solid var(--line); box-shadow: none; }
+.stats { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 560px; }
+.stats div { border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: rgba(13,20,38,.6); }
+.stats b { display: block; font-size: 26px; line-height: 1; } .stats span { font-size: 12px; color: var(--muted); }
+
+.sec { padding: 56px 0 0; }
+.kick { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--cyan); }
+h2 { margin-top: 8px; font-size: clamp(28px, 5.6vw, 46px); line-height: 1.05; letter-spacing: -.03em; }
+.lead { margin-top: 8px; color: var(--muted); font-size: 15px; max-width: 560px; }
+.tabs { margin-top: 20px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; } .tabs::-webkit-scrollbar { display: none; }
+.tabs button { flex: none; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); color: var(--muted); font-weight: 600; font-size: 14px; background: var(--bg2); transition: all .2s; }
+.tabs button[aria-selected="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.prods { margin-top: 16px; display: grid; gap: 12px; }
+.pc { position: relative; background: linear-gradient(180deg, var(--card), var(--bg2)); border: 1px solid var(--line); border-radius: 22px; padding: 14px; display: grid; grid-template-columns: 120px 1fr; gap: 14px; animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+.pc .im { border-radius: 16px; background: #fff; display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.6), 0 10px 30px rgba(0,0,0,.35); }
+.pc .im img { width: 100%; height: 100%; object-fit: contain; transition: transform .5s; } .pc:hover .im img { transform: scale(1.06); }
+.pc .badge { position: absolute; top: 10px; left: 10px; z-index: 2; font-size: 10.5px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: var(--amber); color: #1a1200; }
+.pc h3 { font-size: 16px; line-height: 1.25; }
+.pc ul { list-style: none; margin-top: 6px; display: grid; gap: 2px; font-size: 12.5px; color: var(--muted); }
+.pc ul li::before { content: "• "; color: var(--cyan); }
+.pc .pr { margin-top: 8px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.pc .pr b { font-size: 24px; } .pc .pr s { font-size: 13px; color: #6f7a9b; } .pc .pr small { font-size: 12px; color: #34d399; font-weight: 600; }
+.pc .ctas { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pc .ctas button, .pc .ctas a { min-height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13.5px; }
+.pc .ctas .e { border: 1px solid var(--line); background: rgba(255,255,255,.04); } .pc .ctas .w { background: #25d366; color: #fff; }
+
+.panel { margin-top: 18px; background: linear-gradient(180deg, var(--card), var(--bg2)); border: 1px solid var(--line); border-radius: 24px; padding: 18px; }
+.field { margin-top: 14px; } .field > label, .field > span { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+select, input[type="text"] { margin-top: 8px; width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); padding: 0 12px; font-size: 16px; }
+input[type="range"] { width: 100%; margin-top: 12px; accent-color: var(--blue); height: 28px; }
+.chips { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+.chips button { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-weight: 600; font-size: 14px; color: var(--muted); }
+.chips button[aria-pressed="true"] { border-color: var(--blue); color: var(--text); background: rgba(61,123,255,.16); }
+.out { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.out div { border-radius: 16px; padding: 14px; background: var(--bg); border: 1px solid var(--line); }
+.out div.big { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(61,123,255,.25), rgba(40,224,255,.12)); border-color: rgba(61,123,255,.5); }
+.out span { font-size: 12px; color: var(--muted); } .out b { display: block; font-size: 22px; margin-top: 2px; } .out .big b { font-size: 40px; line-height: 1.1; }
+.panel .btn { margin-top: 14px; width: 100%; }
+.fine { margin-top: 8px; font-size: 12px; color: #6f7a9b; }
+.svc { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.svc div { border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: var(--bg2); }
+.svc i { font-style: normal; font-size: 22px; } .svc b { display: block; margin-top: 6px; font-size: 15px; } .svc p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.visit { display: grid; gap: 12px; margin-top: 18px; }
+.visit .ph { border-radius: 22px; overflow: hidden; min-height: 220px; position: relative; }
+.visit .ph img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.visit .ph span { position: absolute; left: 12px; bottom: 12px; background: rgba(7,11,22,.8); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 13px; }
+.info { display: grid; gap: 10px; font-size: 14.5px; }
+.info div { display: flex; gap: 12px; align-items: flex-start; } .info i { font-style: normal; width: 36px; height: 36px; border-radius: 10px; background: rgba(61,123,255,.15); display: grid; place-items: center; flex: none; }
+.info small { display: block; color: var(--muted); font-size: 12.5px; }
+.callrow { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.callrow a { min-height: 48px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+.callrow .c1 { background: var(--text); color: var(--bg); } .callrow .c2 { background: #25d366; color: #fff; }
+.revs { display: flex; gap: 12px; overflow-x: auto; margin-top: 18px; scrollbar-width: none; } .revs::-webkit-scrollbar { display: none; }
+.rev { flex: none; width: min(320px, 84vw); border: 1px solid var(--line); border-radius: 20px; padding: 16px; background: var(--bg2); font-size: 14px; color: #c9d1ea; }
+.rev .st { color: var(--amber); letter-spacing: 2px; } .rev small { display: block; margin-top: 10px; color: var(--muted); font-size: 12px; }
+footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 28px 0 100px; font-size: 13px; color: var(--muted); }
+footer a { color: var(--cyan); text-decoration: underline; }
+
+@media (min-width: 760px) {
+  .nav { display: flex; } .hbtn { margin-left: 8px; }
+  .hero .in { padding: 140px 24px 60px; }
+  .prods { grid-template-columns: repeat(2, 1fr); }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .svc { grid-template-columns: repeat(4, 1fr); }
+  .visit { grid-template-columns: 1.1fr 1fr; align-items: stretch; }
+}
+@media (min-width: 1080px) { .prods { grid-template-columns: repeat(3, 1fr); } .pc { grid-template-columns: 1fr; } .pc .im { aspect-ratio: 1.3; } }
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>SAMPLE</b>Demo website by <a href="../">Devansh — Your Growth Partner</a> · Voltaro is not a real showroom · <a class="wa" href="#">Get a website like this</a></div>
+<header class="top"><div class="wrap hbar">
+  <a class="logo" href="#"><i>V</i><span>VOLTARO<small>Electronics &amp; Appliances</small></span></a>
+  <nav class="nav" aria-label="Main"><a href="#products">Products</a><a href="#emi">EMI</a><a href="#exchange">Exchange</a><a href="#visit">Visit</a></nav>
+  <a class="hbtn" href="#visit">Book demo</a>
+</div></header>
+
+<section class="hero"><img src="img/hero.webp" alt="Inside the Voltaro electronics showroom" fetchpriority="high" />
+  <div class="in">
+    <span class="ribbon"><i></i>Festive offer · no-cost EMI on 3 &amp; 6 months</span>
+    <h1>Every big brand. <em>One showroom.</em></h1>
+    <p>TVs, refrigerators, ACs, washing machines and kitchen appliances — see them live, pay in easy EMIs, and get free installation at home.</p>
+    <div class="acts"><a class="btn" href="#products">Browse products</a><a class="btn ghost" href="#emi">Calculate EMI</a></div>
+    <div class="stats"><div><b class="num" data-count="15" data-suf="+">0</b><span>years in the city</span></div><div><b class="num" data-count="6000" data-suf=" sq ft">0</b><span>showroom</span></div><div><b class="num">Same day</b><span>delivery</span></div></div>
+  </div>
+</section>
+
+<section class="sec" id="products"><div class="wrap">
+  <p class="kick rv">Shop by category</p><h2 class="rv">What are you looking for?</h2><p class="lead rv">Sample models and prices for this demo. Tap “Check EMI” to see the monthly amount.</p>
+  <div class="tabs" role="tablist" aria-label="Product categories"></div>
+  <div class="prods" aria-live="polite"></div>
+</div></section>
+
+<section class="sec"><div class="wrap tools">
+  <div id="emi"><p class="kick rv">EMI calculator</p><h2 class="rv">Know your monthly amount.</h2>
+    <div class="panel rv">
+      <div class="field"><label for="emi-p">Product</label><select id="emi-p"></select></div>
+      <div class="field"><span>Down payment: <b class="dp-v" style="color:var(--text)">₹0</b></span><input id="emi-dp" type="range" min="0" max="50" step="5" value="10" aria-label="Down payment percent" /></div>
+      <div class="field"><span>Tenure</span><div class="chips" data-g="ten"><button type="button" aria-pressed="false" data-m="3">3 months</button><button type="button" aria-pressed="true" data-m="6">6 months</button><button type="button" aria-pressed="false" data-m="9">9 months</button><button type="button" aria-pressed="false" data-m="12">12 months</button></div></div>
+      <div class="out"><div class="big"><span>Your EMI</span><b class="num e-m">₹0</b></div><div><span>Interest</span><b class="num e-i">₹0</b></div><div><span>Total payable</span><b class="num e-t">₹0</b></div></div>
+      <a class="btn e-go" href="#" target="_blank" rel="noopener">Ask for this EMI on WhatsApp</a>
+      <p class="fine">3 &amp; 6 months are no-cost in this demo. 9 &amp; 12 months use a sample 13% yearly rate.</p>
+    </div></div>
+  <div id="exchange"><p class="kick rv">Exchange offer</p><h2 class="rv">What is your old one worth?</h2>
+    <div class="panel rv">
+      <div class="field"><label for="x-type">Old appliance</label><select id="x-type"><option value="tv">Television</option><option value="fridge">Refrigerator</option><option value="ac">Air conditioner</option><option value="washer">Washing machine</option></select></div>
+      <div class="field"><span>Age</span><div class="chips" data-g="age"><button type="button" aria-pressed="true" data-v="1">0–3 yrs</button><button type="button" aria-pressed="false" data-v=".65">3–6 yrs</button><button type="button" aria-pressed="false" data-v=".4">6–10 yrs</button><button type="button" aria-pressed="false" data-v=".2">10+ yrs</button></div></div>
+      <div class="field"><span>Condition</span><div class="chips" data-g="cond"><button type="button" aria-pressed="true" data-v="1">Working fine</button><button type="button" aria-pressed="false" data-v=".6">Minor issues</button><button type="button" aria-pressed="false" data-v=".3">Not working</button></div></div>
+      <div class="out"><div class="big"><span>Estimated exchange value</span><b class="num x-v">₹0</b></div></div>
+      <a class="btn x-go" href="#" target="_blank" rel="noopener">Get exact quote on WhatsApp</a>
+      <p class="fine">Indicative demo range. Final value after a free home inspection.</p>
+    </div></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <p class="kick rv">Why buy here</p><h2 class="rv">More than a bill.</h2>
+  <div class="svc"><div class="rv"><i>🚚</i><b>Same-day delivery</b><p>Order by 2 PM, delivered today.</p></div><div class="rv d1"><i>🔧</i><b>Free installation</b><p>Trained technicians, no extra charge.</p></div><div class="rv d2"><i>🛡️</i><b>Extended warranty</b><p>Up to 5 years on select products.</p></div><div class="rv d3"><i>📞</i><b>After-sales help</b><p>We handle service calls for you.</p></div></div>
+</div></section>
+
+<section class="sec" id="visit"><div class="wrap">
+  <p class="kick rv">Visit the showroom</p><h2 class="rv">See it. Touch it. Then decide.</h2>
+  <div class="visit">
+    <div class="ph rv"><img src="img/hero.webp" alt="Voltaro showroom floor" loading="lazy" /><span>📍 Station Road, opposite City Mall (demo address)</span></div>
+    <div class="panel rv" style="margin-top:0">
+      <div class="info"><div><i>🕙</i><span><b>Open daily, 10 AM – 9 PM</b><small>Sunday 11 AM – 8 PM</small></span></div><div><i>🅿️</i><span><b>Free parking</b><small>Basement parking for 40 cars</small></span></div></div>
+      <div class="field"><span>Book a home demo</span><div class="chips" data-g="demo"><button type="button" aria-pressed="true">TV</button><button type="button" aria-pressed="false">AC</button><button type="button" aria-pressed="false">Refrigerator</button><button type="button" aria-pressed="false">Washing machine</button></div></div>
+      <div class="field"><label for="d-name">Your name</label><input id="d-name" type="text" placeholder="e.g. Amit" autocomplete="name" /></div>
+      <a class="btn d-go" href="#" target="_blank" rel="noopener">Book demo on WhatsApp</a>
+      <div class="callrow"><a class="c1" href="tel:+919636396321">📞 Call showroom</a><a class="c2 wa" href="#">WhatsApp</a></div>
+    </div>
+  </div>
+  <div class="revs"><div class="rev"><div class="st">★★★★★</div><p>Compared three TVs side by side in the showroom. EMI was explained clearly, no hidden charges.</p><small>Vikram S. · sample review</small></div><div class="rev"><div class="st">★★★★★</div><p>AC installed the same evening. The exchange value for my old one was fair.</p><small>Neha J. · sample review</small></div><div class="rev"><div class="st">★★★★☆</div><p>Good range of washing machines. Staff did not push the costliest one.</p><small>Imran K. · sample review</small></div></div>
+</div></section>
+
+<footer><div class="wrap">Sample website made by <a href="../">Devansh — Your Growth Partner</a>. Voltaro is a fictional showroom; models, prices, offers and reviews are for demonstration only. Product photos are AI-generated and show no real brand.</div></footer>
+<a class="wa-float wa" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 00-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1012.05 2zm5.4 13.9c-.23.64-1.33 1.23-1.84 1.27-.5.05-.97.23-3.26-.68-2.75-1.08-4.5-3.9-4.63-4.08-.13-.18-1.1-1.47-1.1-2.8 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.47.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.35-.41.47-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.93 1.93 1.22 2.2 1.36.28.14.44.11.6-.07.17-.18.7-.82.9-1.1.18-.27.37-.23.62-.14.25.1 1.6.75 1.87.89.27.14.46.2.52.32.07.11.07.66-.16 1.3z"/></svg></a>
+
+<script type="module">
+import { $, $$, inr, waLinks, reveal, counters, stickyHeader, tabs } from '../_shared/lite.js';
+const msg = waLinks('Electronics showroom', 'Voltaro Electronics');
+stickyHeader(); reveal(); counters();
+
+const CATS = { tv: 'Televisions', fridge: 'Refrigerators', ac: 'Air conditioners', washer: 'Washing machines', kitchen: 'Kitchen' };
+const P = [
+  ['tv', 'tv', '43" 4K Smart LED TV', ['Ultra HD, HDR10', 'Built-in apps & casting', '20 W speakers'], 26990, 34990, 'Best seller'],
+  ['tv', 'tv', '55" 4K QLED Smart TV', ['Quantum colour, 120 Hz', 'Voice remote', 'Dolby Audio'], 46990, 59990, ''],
+  ['tv', 'tv', '65" 4K Mini-LED TV', ['Mini-LED backlight', 'Gaming mode, 144 Hz', '60 W sound'], 84990, 109990, 'New'],
+  ['fridge', 'fridge', '580 L Side-by-Side', ['Frost-free, inverter', 'Water dispenser', '10-year compressor warranty'], 72990, 89990, 'Best seller'],
+  ['fridge', 'fridge', '340 L Double Door', ['3-star, inverter', 'Convertible freezer', 'Toughened glass shelves'], 36490, 42990, ''],
+  ['ac', 'ac', '1.5 Ton 5-star Split AC', ['Inverter, 4-in-1 cooling', 'Copper condenser', 'Wi-Fi control'], 41990, 55990, 'Summer deal'],
+  ['ac', 'ac', '1 Ton 3-star Split AC', ['Inverter compressor', 'Anti-dust filter', 'Low-noise mode'], 29990, 38990, ''],
+  ['washer', 'washer', '8 kg Front Load', ['Inverter motor, 1400 RPM', 'Steam wash', 'In-built heater'], 34990, 44990, 'Best seller'],
+  ['washer', 'washer', '7 kg Front Load', ['1200 RPM', 'Quick 15-min wash', 'Child lock'], 27990, 33990, ''],
+  ['kitchen', 'microwave', '28 L Convection Microwave', ['Grill + convection', '200+ auto menus', 'Child lock'], 13490, 17990, ''],
+  ['kitchen', 'mixer', '750 W Mixer Grinder', ['3 stainless steel jars', 'Overload protection', '5-year motor warranty'], 3999, 5490, 'Hot'],
+  ['kitchen', 'induction', '2000 W Induction Cooktop', ['Touch controls', '8 preset menus', 'Auto shut-off'], 2999, 3990, ''],
+  ['kitchen', 'kettle', '1.2 L Electric Kettle', ['Gooseneck spout', 'Temperature hold', 'Steel body'], 1899, 2490, ''],
+].map(([cat, img, name, specs, price, mrp, badge], i) => ({ i, cat, img, name, specs, price, mrp, badge }));
+const emi6 = p => inr(Math.round(p.price * .9 / 6));
+
+const tabsEl = $('.tabs'), prods = $('.prods');
+tabsEl.innerHTML = Object.entries(CATS).map(([k, n], i) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${i === 0}">${n}</button>`).join('');
+function show(cat) {
+  prods.innerHTML = P.filter(p => p.cat === cat).map((p, n) => `<article class="pc" style="animation-delay:${n * 70}ms">${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
+    <div class="im"><img src="img/${p.img}.webp" alt="${p.name}" loading="lazy" width="640" height="640" /></div>
+    <div><h3>${p.name}</h3><ul>${p.specs.map(s => `<li>${s}</li>`).join('')}</ul>
+    <div class="pr"><b class="num">${inr(p.price)}</b><s>${inr(p.mrp)}</s><small>EMI from ${emi6(p)}/mo</small></div></div>
+    <div class="ctas"><button type="button" class="e" data-emi="${p.i}">Check EMI</button><a class="w" href="${msg(`Demo enquiry: ${p.name} at ${inr(p.price)}.`)}" target="_blank" rel="noopener">Enquire</a></div></article>`).join('');
+}
+tabs(tabsEl, show); show('tv');
+prods.addEventListener('click', e => { const b = e.target.closest('[data-emi]'); if (!b) return; $('#emi-p').value = b.dataset.emi; calcEMI(); document.getElementById('emi').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+
+// EMI
+const sel = $('#emi-p'); sel.innerHTML = P.map(p => `<option value="${p.i}">${p.name} — ${inr(p.price)}</option>`).join(''); sel.value = 1;
+let months = 6;
+function calcEMI() {
+  const p = P[+sel.value], dpPct = +$('#emi-dp').value, dp = Math.round(p.price * dpPct / 100), loan = p.price - dp;
+  let emi, interest = 0;
+  if (months <= 6) emi = loan / months; else { const r = .13 / 12; emi = loan * r * Math.pow(1 + r, months) / (Math.pow(1 + r, months) - 1); interest = emi * months - loan; }
+  $('.dp-v').textContent = `${inr(dp)} (${dpPct}%)`; $('.e-m').textContent = inr(emi) + '/mo'; $('.e-i').textContent = interest ? inr(interest) : 'No-cost'; $('.e-t').textContent = inr(dp + emi * months);
+  $('.e-go').href = msg(`Demo EMI: ${p.name} (${inr(p.price)}), down payment ${inr(dp)}, ${months} months at ${inr(emi)}/month.`);
+}
+sel.addEventListener('change', calcEMI); $('#emi-dp').addEventListener('input', calcEMI);
+function chips(g, fn) { const box = $(`.chips[data-g="${g}"]`); box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('button', box).forEach(x => x.setAttribute('aria-pressed', x === b)); fn(b); }); return box; }
+chips('ten', b => { months = +b.dataset.m; calcEMI(); }); calcEMI();
+
+// exchange
+const BASE = { tv: 9000, fridge: 7000, ac: 8000, washer: 5500 };
+const ex = { age: 1, cond: 1 };
+function calcX() { const t = $('#x-type').value, v = BASE[t] * ex.age * ex.cond, lo = Math.round(v * .85 / 100) * 100, hi = Math.round(v * 1.15 / 100) * 100;
+  $('.x-v').textContent = `${inr(lo)} – ${inr(hi)}`;
+  $('.x-go').href = msg(`Demo exchange quote: old ${$('#x-type').selectedOptions[0].text.toLowerCase()}, ${$('.chips[data-g="age"] [aria-pressed="true"]').textContent}, ${$('.chips[data-g="cond"] [aria-pressed="true"]').textContent.toLowerCase()} (estimate ${inr(lo)}–${inr(hi)}).`); }
+$('#x-type').addEventListener('change', calcX); chips('age', b => { ex.age = +b.dataset.v; calcX(); }); chips('cond', b => { ex.cond = +b.dataset.v; calcX(); }); calcX();
+
+// demo booking
+let demo = 'TV';
+function calcD() { const n = $('#d-name').value.trim(); $('.d-go').href = msg(`Demo booking: home demo for ${demo}${n ? ', name: ' + n : ''}.`); }
+chips('demo', b => { demo = b.textContent; calcD(); }); $('#d-name').addEventListener('input', calcD); calcD();
+</script>
+</body>
+</html>

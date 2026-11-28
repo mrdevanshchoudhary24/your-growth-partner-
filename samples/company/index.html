@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Lekhaa Advisors — tax, GST &amp; compliance (sample website)</title>
+<meta name="robots" content="noindex" />
+<meta name="description" content="Sample / demo website for an office-based company (tax and compliance firm), made by Devansh — Your Growth Partner. Lekhaa Advisors is not a real firm." />
+<meta name="theme-color" content="#16181d" />
+<link rel="preload" href="img/office.webp" as="image" />
+<link rel="stylesheet" href="../_shared/lite.css" />
+<style>
+@font-face { font-family: "Fraunces"; font-weight: 600; src: url("../_shared/fonts/fraunces-600.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Inter"; font-weight: 400; src: url("../_shared/fonts/inter-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("../_shared/fonts/inter-600.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Inter"; font-weight: 700; src: url("../_shared/fonts/inter-700.woff2") format("woff2"); font-display: swap; }
+:root { --ink: #16181d; --ink2: #2a2e37; --teal: #0f766e; --teal2: #14b8a6; --amber: #f59e0b; --bg: #ffffff; --soft: #f4f6f5; --line: #e4e7ea; --muted: #5d6470; --serif: "Fraunces", Georgia, serif; }
+body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+h1, h2, h3.s { font-family: var(--serif); font-weight: 600; letter-spacing: -.02em; }
+header.top { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.96); border-bottom: 1px solid transparent; transition: border-color .3s; }
+header.top.solid { border-color: var(--line); }
+.hbar { display: flex; align-items: center; gap: 12px; min-height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 21px; }
+.logo i { width: 34px; height: 34px; border-radius: 9px; background: var(--ink); display: grid; place-items: center; }
+.logo i::before { content: ""; width: 14px; height: 14px; border: 2.5px solid var(--teal2); border-radius: 3px; transform: rotate(45deg); }
+.logo small { font-family: "Inter", sans-serif; font-size: 11px; color: var(--muted); font-weight: 600; margin-left: 2px; }
+.nav { display: none; gap: 24px; margin-left: auto; font-size: 14.5px; color: var(--muted); } .nav a:hover { color: var(--ink); }
+.hb { margin-left: auto; white-space: nowrap; min-height: 44px; padding: 0 14px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 600; font-size: 13.5px; display: inline-flex; align-items: center; }
+
+.hero { padding: 26px 0 0; }
+.hgrid { display: grid; gap: 22px; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--teal); background: #e6f4f2; padding: 6px 12px; border-radius: 999px; }
+.eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+.hero h1 { margin-top: 14px; font-size: clamp(36px, 7.6vw, 66px); line-height: 1.02; }
+.hero h1 em { font-style: italic; color: var(--teal); }
+.hero p { margin-top: 14px; font-size: 16.5px; color: var(--muted); max-width: 520px; }
+.acts { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 12px; font-weight: 700; font-size: 15px; background: var(--teal); color: #fff; transition: transform .15s, background .2s; }
+.btn:hover { background: #0b5f58; } .btn:active { transform: scale(.97); }
+.btn.line { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+.trust { margin-top: 20px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.trust b { display: block; font-family: var(--serif); font-size: 26px; color: var(--ink); line-height: 1.1; }
+.hpic { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4/3; }
+.hpic img { width: 100%; height: 100%; object-fit: cover; }
+.float-card { position: absolute; left: 12px; bottom: 12px; right: 12px; background: #fff; border-radius: 16px; padding: 12px 14px; box-shadow: 0 16px 40px rgba(22,24,29,.2); display: flex; align-items: center; gap: 12px; font-size: 13px; animation: up .8s .4s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes up { from { opacity: 0; transform: translateY(16px); } }
+.float-card b { font-size: 14px; display: block; } .float-card .dot { width: 38px; height: 38px; border-radius: 10px; background: #e6f4f2; display: grid; place-items: center; font-size: 18px; flex: none; }
+
+.sec { padding: 64px 0 0; }
+.k { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); }
+h2 { margin-top: 8px; font-size: clamp(28px, 5.8vw, 46px); line-height: 1.06; }
+h2 em { font-style: italic; color: var(--teal); }
+.lead { margin-top: 10px; color: var(--muted); max-width: 580px; font-size: 15.5px; }
+.svcs { margin-top: 22px; display: grid; gap: 10px; }
+.svc { border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: flex; gap: 14px; transition: border-color .2s, transform .2s, box-shadow .2s; background: #fff; }
+.svc:hover { border-color: var(--teal2); transform: translateY(-3px); box-shadow: 0 14px 30px rgba(15,118,110,.08); }
+.svc .ic { flex: none; width: 46px; height: 46px; border-radius: 12px; background: var(--soft); display: grid; place-items: center; font-size: 21px; }
+.svc h3 { font-size: 16.5px; } .svc p { font-size: 14px; color: var(--muted); margin-top: 3px; }
+.svc small { display: inline-block; margin-top: 8px; font-weight: 700; font-size: 12.5px; color: var(--teal); }
+
+.cal { margin-top: 22px; background: var(--ink); color: #fff; border-radius: 24px; padding: 18px; }
+.cal .top2 { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.cal h3 { font-family: var(--serif); font-size: 22px; }
+.cal .today { font-size: 13px; color: #a7adb8; }
+.dues { margin-top: 14px; display: grid; gap: 8px; }
+.due { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 10px 12px; }
+.due .d { text-align: center; border-radius: 10px; background: rgba(255,255,255,.08); padding: 6px 0; line-height: 1.1; }
+.due .d b { display: block; font-family: var(--serif); font-size: 22px; } .due .d small { font-size: 11px; color: #a7adb8; text-transform: uppercase; }
+.due h4 { font-size: 14.5px; font-weight: 600; } .due p { font-size: 12.5px; color: #a7adb8; }
+.due .left { font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 8px; background: rgba(20,184,166,.16); color: var(--teal2); white-space: nowrap; }
+.due .left.soon { background: rgba(245,158,11,.18); color: var(--amber); }
+.cal .fine { margin-top: 10px; font-size: 12px; color: #8a909c; }
+
+.est { margin-top: 22px; border: 1px solid var(--line); border-radius: 24px; padding: 18px; background: var(--soft); }
+.f { margin-top: 14px; } .f > span, .f > label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.seg { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.seg button { min-height: 44px; padding: 0 14px; border-radius: 11px; border: 1.5px solid var(--line); background: #fff; font-weight: 600; font-size: 14px; }
+.seg button[aria-pressed="true"] { border-color: var(--teal); background: #e6f4f2; color: var(--teal); }
+input[type="range"] { width: 100%; margin-top: 10px; accent-color: var(--teal); height: 28px; }
+.checks { margin-top: 8px; display: grid; gap: 8px; }
+.checks label { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 12px; border-radius: 12px; background: #fff; border: 1.5px solid var(--line); font-size: 14.5px; cursor: pointer; }
+.checks input { width: 20px; height: 20px; accent-color: var(--teal); }
+.checks label:has(input:checked) { border-color: var(--teal); }
+.res { margin-top: 16px; background: var(--ink); color: #fff; border-radius: 18px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.res span { font-size: 13px; color: #a7adb8; } .res b { display: block; font-family: var(--serif); font-size: 34px; line-height: 1.05; }
+.res a { min-height: 46px; padding: 0 16px; border-radius: 11px; background: #25d366; color: #fff; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; }
+
+.steps { margin-top: 22px; display: grid; gap: 10px; counter-reset: s; }
+.steps div { border-top: 2px solid var(--ink); padding-top: 14px; }
+.steps div::before { counter-increment: s; content: "0" counter(s); font-family: var(--serif); font-size: 30px; color: var(--teal); }
+.steps h3 { font-size: 17px; margin-top: 4px; } .steps p { font-size: 14px; color: var(--muted); }
+.team { margin-top: 22px; display: grid; gap: 12px; }
+.team .ph { border-radius: 22px; overflow: hidden; aspect-ratio: 16/10; } .team .ph img { width: 100%; height: 100%; object-fit: cover; }
+.inds { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+.inds span { font-size: 13px; padding: 8px 12px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); }
+.acc { border-bottom: 1px solid var(--line); }
+.acc button { width: 100%; min-height: 58px; text-align: left; font-weight: 600; font-size: 15.5px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.acc button::after { content: "+"; font-size: 22px; color: var(--teal); transition: transform .3s; } .acc button[aria-expanded="true"]::after { transform: rotate(45deg); }
+.acc-b p { font-size: 14.5px; color: var(--muted); padding-bottom: 16px; }
+.book { margin-top: 22px; display: grid; gap: 14px; }
+.form { border-radius: 24px; background: var(--ink); color: #fff; padding: 20px; }
+.form h3 { font-family: var(--serif); font-size: 26px; }
+.form .f > label, .form .f > span { color: #a7adb8; }
+.form input, .form select { margin-top: 6px; width: 100%; min-height: 50px; border-radius: 12px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); color: #fff; padding: 0 12px; font-size: 16px; }
+.form select option { color: var(--ink); }
+.form .btn { margin-top: 18px; width: 100%; background: #25d366; }
+.form .note { margin-top: 8px; font-size: 12px; color: #8a909c; }
+.office { border: 1px solid var(--line); border-radius: 24px; padding: 18px; }
+.map { position: relative; margin-top: 12px; border-radius: 16px; overflow: hidden; min-height: 200px; background: #eef1f3; }
+.map svg:not(.pin) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map .pin { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -100%); }
+.cb { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.cb a { min-height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+.cb .c1 { background: var(--ink); color: #fff; } .cb .c2 { background: #25d366; color: #fff; }
+footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 26px 0 96px; font-size: 13px; color: var(--muted); }
+footer a { color: var(--teal); text-decoration: underline; }
+
+@media (min-width: 780px) {
+  .nav { display: flex; } .hb { margin-left: 8px; }
+  .hero { padding-top: 50px; } .hgrid { grid-template-columns: 1.05fr 1fr; }
+  .svcs { grid-template-columns: repeat(3, 1fr); } .svc { flex-direction: column; }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .steps { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .team { grid-template-columns: 1fr 1fr; align-items: center; }
+  .book { grid-template-columns: 1.1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>SAMPLE</b>Demo website by <a href="../">Devansh — Your Growth Partner</a> · Lekhaa Advisors is not a real firm · <a class="wa" href="#">Get a website like this</a></div>
+<header class="top"><div class="wrap hbar">
+  <a class="logo" href="#"><i></i>Lekhaa<small>Advisors LLP</small></a>
+  <nav class="nav" aria-label="Main"><a href="#services">Services</a><a href="#calendar">Due dates</a><a href="#estimate">Pricing</a><a href="#contact">Contact</a></nav>
+  <a class="hb" href="#contact">Free consultation</a>
+</div></header>
+
+<section class="hero"><div class="wrap hgrid">
+  <div>
+    <span class="eyebrow rv"><i></i>Tax · GST · Accounting · Company law</span>
+    <h1 class="rv d1">Your books, taxes and filings — <em>handled.</em></h1>
+    <p class="rv d2">We look after GST, income tax, accounting and company compliance for small and growing businesses, so you can run the business, not the paperwork.</p>
+    <div class="acts rv d3"><a class="btn" href="#contact">Book a free consultation</a><a class="btn line" href="#estimate">See pricing</a></div>
+    <div class="trust rv d3"><span><b data-count="12" data-suf="+">0</b>years of practice</span><span><b>48 hrs</b>reply on every query</span><span><b>1</b>point of contact</span></div>
+  </div>
+  <div class="hpic rv d1"><img src="img/office.webp" alt="The Lekhaa Advisors team in a meeting room" fetchpriority="high" />
+    <div class="float-card"><span class="dot">✅</span><span><b class="fc-t">GSTR-3B filed for 40+ clients</b><span class="fc-s">this month · sample</span></span></div></div>
+</div></section>
+
+<section class="sec" id="services"><div class="wrap">
+  <p class="k rv">What we do</p><h2 class="rv">One firm for every <em>filing.</em></h2>
+  <div class="svcs">
+    <div class="svc rv"><span class="ic">🧾</span><div><h3>GST registration &amp; returns</h3><p>Monthly GSTR-1 and 3B, annual returns, notices and refunds.</p><small>From ₹1,500 / month</small></div></div>
+    <div class="svc rv d1"><span class="ic">📊</span><div><h3>Income tax &amp; ITR</h3><p>Individual, firm and company returns, advance tax planning.</p><small>From ₹2,000 / return</small></div></div>
+    <div class="svc rv d2"><span class="ic">📒</span><div><h3>Accounting &amp; bookkeeping</h3><p>Monthly books on Tally or Zoho, with a simple P&amp;L every month.</p><small>From ₹3,000 / month</small></div></div>
+    <div class="svc rv"><span class="ic">🏢</span><div><h3>Company &amp; LLP setup</h3><p>Pvt Ltd, LLP, partnership — registration, PAN, TAN, bank account.</p><small>From ₹7,999 one time</small></div></div>
+    <div class="svc rv d1"><span class="ic">👥</span><div><h3>Payroll, TDS &amp; PF</h3><p>Salary slips, TDS returns, PF and ESI filings for your staff.</p><small>From ₹1,000 / month</small></div></div>
+    <div class="svc rv d2"><span class="ic">🛡️</span><div><h3>Audit &amp; notices</h3><p>Tax audit support and replies to GST or income-tax notices.</p><small>On quote</small></div></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap tools">
+  <div id="calendar"><p class="k rv">Compliance calendar</p><h2 class="rv">What's due <em>next?</em></h2><p class="lead rv">Live from today's date — the next deadlines most small businesses need to watch.</p>
+    <div class="cal rv"><div class="top2"><h3>Upcoming due dates</h3><span class="today"></span></div><div class="dues"></div><p class="fine">General reference for this demo. Exact dates can change by notification — we track them for clients.</p></div></div>
+  <div id="estimate"><p class="k rv">Pricing</p><h2 class="rv">Estimate your <em>monthly fee.</em></h2><p class="lead rv">Pick what you need. Sample pricing for this demo.</p>
+    <div class="est rv">
+      <div class="f"><span>Business type</span><div class="seg" data-g="type"><button type="button" aria-pressed="true" data-m="1">Proprietor</button><button type="button" aria-pressed="false" data-m="1.3">Partnership / LLP</button><button type="button" aria-pressed="false" data-m="1.7">Pvt Ltd</button></div></div>
+      <div class="f"><span>Yearly turnover: <b class="to-v" style="color:var(--ink)">₹50 lakh</b></span><input type="range" id="to" min="0" max="5" step="1" value="1" aria-label="Yearly turnover" /></div>
+      <div class="f"><span>Services</span><div class="checks">
+        <label><input type="checkbox" value="GST returns" data-p="1500" checked />GST returns (monthly)</label>
+        <label><input type="checkbox" value="Accounting" data-p="3000" checked />Accounting &amp; bookkeeping</label>
+        <label><input type="checkbox" value="Payroll & TDS" data-p="1200" />Payroll, TDS &amp; PF</label>
+        <label><input type="checkbox" value="Income tax planning" data-p="800" />Income tax &amp; advance tax</label>
+      </div></div>
+      <div class="res"><span>Estimated fee<b class="fee">₹0</b>per month</span><a class="go-est" href="#" target="_blank" rel="noopener">Get exact quote</a></div>
+    </div></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <p class="k rv">How we work</p><h2 class="rv">Simple, on <em>schedule.</em></h2>
+  <div class="steps"><div class="rv"><h3>Free first call</h3><p>We understand your business and what is pending.</p></div><div class="rv d1"><h3>Clean-up</h3><p>Old returns and books brought up to date.</p></div><div class="rv d2"><h3>Monthly rhythm</h3><p>We remind you, collect documents, and file on time.</p></div><div class="rv d3"><h3>One report</h3><p>A short monthly summary: what was filed, what is next.</p></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap team">
+  <div class="ph rv"><img src="img/consult.webp" alt="A Lekhaa advisor explaining a document to a client" loading="lazy" /></div>
+  <div><p class="k rv">Who we work with</p><h2 class="rv">Small businesses that <em>want calm.</em></h2><p class="lead rv">Shops, traders, manufacturers, clinics, schools and startups — from first GST registration to a growing private limited company.</p>
+    <div class="inds rv"><span>Retail &amp; trading</span><span>Manufacturing</span><span>Doctors &amp; clinics</span><span>Schools &amp; coaching</span><span>Startups</span><span>Real estate</span><span>Restaurants</span></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <p class="k rv">Questions</p><h2 class="rv">Before you <em>call us.</em></h2>
+  <div style="margin-top:14px">
+    <div class="acc rv"><button type="button">Can you take over from my current CA mid-year?</button><div class="acc-b"><p>Yes. We collect the past returns and books, check what is pending, and take it from there. Most switches take about a week.</p></div></div>
+    <div class="acc rv"><button type="button">Do I need to visit your office?</button><div class="acc-b"><p>No. Documents can be shared on WhatsApp or email, and we meet on call. You are welcome to visit anytime.</p></div></div>
+    <div class="acc rv"><button type="button">What if I get a GST or income-tax notice?</button><div class="acc-b"><p>Send us a photo of it. We tell you within 48 hours what it means and draft the reply.</p></div></div>
+    <div class="acc rv"><button type="button">Are your fees fixed?</button><div class="acc-b"><p>Yes, a fixed monthly fee agreed in advance. No surprise bills.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="contact"><div class="wrap">
+  <p class="k rv">Contact</p><h2 class="rv">Book a free <em>30-minute call.</em></h2>
+  <div class="book">
+    <form class="form rv" onsubmit="return false">
+      <h3>Free consultation</h3>
+      <div class="f"><label for="nm">Your name</label><input id="nm" type="text" placeholder="e.g. Rohit Gupta" autocomplete="name" /></div>
+      <div class="f"><label for="biz">Business name</label><input id="biz" type="text" placeholder="e.g. Gupta Traders" autocomplete="organization" /></div>
+      <div class="f"><label for="topic">I need help with</label><select id="topic"><option>GST registration / returns</option><option>Income tax / ITR</option><option>Accounting &amp; bookkeeping</option><option>Company / LLP registration</option><option>A tax notice</option><option>Something else</option></select></div>
+      <div class="f"><label for="when">Best time to call</label><select id="when"><option>Today, before 6 PM</option><option>Tomorrow morning</option><option>Tomorrow evening</option><option>This weekend</option></select></div>
+      <a class="btn go" href="#" target="_blank" rel="noopener">Book on WhatsApp</a><p class="note">Demo form — nothing is stored. It only opens WhatsApp.</p>
+    </form>
+    <div class="office rv d1"><h3 class="s" style="font-size:22px">Our office</h3><p style="font-size:14.5px;color:var(--muted);margin-top:6px">3rd floor, Business Square, MI Road (demo address)<br />Mon – Sat, 10 AM – 7 PM</p>
+      <div class="map" role="img" aria-label="Map showing the office location"><svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice"><rect width="600" height="300" fill="#eef1f3"/><rect x="380" y="24" width="180" height="96" rx="12" fill="#d3ebe2"/><path d="M-10 170 L610 140" stroke="#fff" stroke-width="26"/><path d="M-10 170 L610 140" stroke="#ffe7a3" stroke-width="10"/><path d="M250 -10 L270 320" stroke="#fff" stroke-width="18"/></svg><svg class="pin" width="38" height="54" viewBox="0 0 24 34" aria-hidden="true"><path fill="#0f766e" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 34 12 34s12-13.5 12-22.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.7" r="4.4" fill="#fff"/></svg></div>
+      <div class="cb"><a class="c1" href="tel:+919636396321">📞 Call office</a><a class="c2 wa" href="#">WhatsApp</a></div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Sample website made by <a href="../">Devansh — Your Growth Partner</a>. Lekhaa Advisors is a fictional firm; prices, numbers and the address are for demonstration only. Photos are AI-generated.</div></footer>
+<a class="wa-float wa" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 00-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1012.05 2zm5.4 13.9c-.23.64-1.33 1.23-1.84 1.27-.5.05-.97.23-3.26-.68-2.75-1.08-4.5-3.9-4.63-4.08-.13-.18-1.1-1.47-1.1-2.8 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.47.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.35-.41.47-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.93 1.93 1.22 2.2 1.36.28.14.44.11.6-.07.17-.18.7-.82.9-1.1.18-.27.37-.23.62-.14.25.1 1.6.75 1.87.89.27.14.46.2.52.32.07.11.07.66-.16 1.3z"/></svg></a>
+
+<script type="module">
+import { $, $$, inr, waLinks, reveal, counters, accordion, stickyHeader } from '../_shared/lite.js';
+const msg = waLinks('Company / office', 'Lekhaa Advisors');
+stickyHeader(); reveal(); counters(); accordion();
+
+// compliance calendar: next occurrence of common monthly / quarterly deadlines
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const next = (day, months) => { for (let k = 0; k < 14; k++) { const d = new Date(today.getFullYear(), today.getMonth() + k, day); if ((!months || months.includes(d.getMonth())) && d >= today) return d; } };
+const items = [
+  [next(7), 'TDS / TCS payment', 'Tax deducted last month'],
+  [next(11), 'GSTR-1', 'Outward supplies, monthly filers'],
+  [next(15), 'PF & ESI payment', 'For salaries of last month'],
+  [next(20), 'GSTR-3B', 'Monthly summary return and tax payment'],
+  [next(15, [5, 8, 11, 2]), 'Advance tax instalment', 'For businesses and professionals'],
+  [next(31, [6]) || next(31, [6]), 'ITR (non-audit)', 'Individuals and firms without audit'],
+].filter(x => x[0]).sort((a, b) => a[0] - b[0]).slice(0, 5);
+$('.today').textContent = 'Today · ' + today.getDate() + ' ' + M[today.getMonth()] + ' ' + today.getFullYear();
+$('.dues').innerHTML = items.map(([d, t, s]) => { const left = Math.round((d - today) / 864e5);
+  return `<div class="due"><span class="d"><b>${d.getDate()}</b><small>${M[d.getMonth()]}</small></span><span><h4>${t}</h4><p>${s}</p></span><span class="left ${left <= 5 ? 'soon' : ''}">${left === 0 ? 'Today' : left + ' days'}</span></div>`; }).join('');
+
+// fee estimator
+const TO = ['₹20 lakh', '₹50 lakh', '₹1 crore', '₹2 crore', '₹5 crore', '₹10 crore+'], TOM = [.8, 1, 1.25, 1.5, 1.9, 2.4];
+let mult = 1;
+$$('.seg[data-g="type"] button').forEach(b => b.addEventListener('click', () => { $$('.seg[data-g="type"] button').forEach(x => x.setAttribute('aria-pressed', x === b)); mult = +b.dataset.m; est(); }));
+function est() {
+  const t = +$('#to').value, picked = $$('.checks input:checked');
+  const base = picked.reduce((a, c) => a + +c.dataset.p, 0), fee = Math.round(base * mult * TOM[t] / 100) * 100;
+  $('.to-v').textContent = TO[t]; $('.fee').textContent = picked.length ? inr(fee) : '₹0';
+  const type = $('.seg[data-g="type"] [aria-pressed="true"]').textContent;
+  $('.go-est').href = msg(`Demo quote: ${type}, turnover ${TO[t]}, services: ${picked.map(c => c.value).join(', ') || 'not sure yet'} (estimate ${inr(fee)}/month).`);
+}
+$('#to').addEventListener('input', est); $$('.checks input').forEach(c => c.addEventListener('change', est)); est();
+
+// consultation
+const book = () => { const n = $('#nm').value.trim(), b = $('#biz').value.trim();
+  $('.go').href = msg(`Demo consultation: ${n || 'I'}${b ? ' from ' + b : ''} need help with ${$('#topic').value.toLowerCase()}. Best time: ${$('#when').value}.`); };
+['#nm', '#biz', '#topic', '#when'].forEach(s => $(s).addEventListener('input', book)); book();
+
+// rotating status card on the hero photo
+const msgs = [['GSTR-3B filed for 40+ clients', 'this month · sample'], ['3 company registrations done', 'this week · sample'], ['Notice reply sent in 36 hrs', 'last week · sample']];
+let mi = 0; setInterval(() => { mi = (mi + 1) % msgs.length; const c = $('.float-card'); c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; $('.fc-t').textContent = msgs[mi][0]; $('.fc-s').textContent = msgs[mi][1]; }, 3800);
+</script>
+</body>
+</html>

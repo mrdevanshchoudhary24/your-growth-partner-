@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sample Websites — Devansh, Your Growth Partner</title>
+<meta name="description" content="Open a sample website made for a business like yours — shop, showroom, school, coaching or company — and use it the way your customers would." />
+<meta name="theme-color" content="#303a2b" />
+<meta property="og:title" content="Sample websites for shops, showrooms, schools, coaching & companies" />
+<meta property="og:description" content="Open a demo website for your type of business and try it like a customer." />
+<meta property="og:image" content="../assets/samples/thumbs/general-store.webp" />
+<link rel="icon" href="../assets/img/logo-512.png" />
+<link rel="stylesheet" href="_shared/lite.css" />
+<style>
+@font-face { font-family: "DM Serif Display"; src: url("../assets/fonts/dmserif-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Serif Display"; font-style: italic; src: url("../assets/fonts/dmserif-400i.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Montserrat"; font-weight: 500; src: url("../assets/fonts/mont-500.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Montserrat"; font-weight: 600; src: url("../assets/fonts/mont-600.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Montserrat"; font-weight: 700; src: url("../assets/fonts/mont-700.woff2") format("woff2"); font-display: swap; }
+:root { --olive: #303a2b; --olive-d: #1e261b; --bone: #ece7dc; --bone2: #f6f2ea; --gold: #b79f6b; --gold-hi: #e2c47c; --ink: #1d2219; --muted: #5d6358; --line: #ddd5c4; --serif: "DM Serif Display", Georgia, serif; }
+body { font-family: "Montserrat", system-ui, sans-serif; background: var(--bone2); color: var(--ink); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+header.top { position: sticky; top: 0; z-index: 40; background: rgba(246,242,234,.96); border-bottom: 1px solid transparent; transition: border-color .3s; }
+header.top.solid { border-color: var(--line); }
+.hbar { display: flex; align-items: center; gap: 12px; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { width: 40px; height: 40px; border-radius: 50%; }
+.brand b { display: block; font-family: var(--serif); font-size: 19px; font-weight: 400; line-height: 1.05; }
+.brand small { display: block; font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.wa-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #25d366; color: #fff; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.wa-btn svg { width: 18px; height: 18px; }
+
+.hero { padding: 34px 0 6px; }
+.kick { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.hero h1 { margin-top: 10px; font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 8vw, 64px); line-height: 1.02; letter-spacing: -.01em; max-width: 16ch; }
+.hero h1 em { color: var(--olive); background: linear-gradient(180deg, transparent 62%, rgba(226,196,124,.55) 62%); }
+.hero p { margin-top: 14px; font-size: 16px; color: var(--muted); max-width: 560px; }
+.how { margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+.how span { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; }
+.how b { width: 22px; height: 22px; border-radius: 50%; background: var(--olive); color: var(--bone); display: grid; place-items: center; font-size: 12px; }
+
+.tabs-wrap { position: sticky; top: 64px; z-index: 30; background: var(--bone2); padding: 12px 0 10px; margin-top: 18px; }
+.tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; } .tabs::-webkit-scrollbar { display: none; }
+.tabs button { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px; border-radius: 14px; background: #fff; border: 1.5px solid var(--line); font-weight: 700; font-size: 14px; transition: background .2s, color .2s, border-color .2s; }
+.tabs button i { font-style: normal; font-size: 17px; }
+.tabs button span { font-size: 11.5px; font-weight: 700; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--bone); display: grid; place-items: center; }
+.tabs button[aria-selected="true"] { background: var(--olive); color: var(--bone); border-color: var(--olive); }
+.tabs button[aria-selected="true"] span { background: var(--gold-hi); color: var(--olive-d); }
+
+.cat-head { margin-top: 18px; display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; }
+.cat-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 5.4vw, 40px); line-height: 1.05; }
+.cat-head p { font-size: 14px; color: var(--muted); max-width: 480px; }
+.grid { margin-top: 16px; display: grid; gap: 14px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 14px; display: grid; grid-template-columns: 132px 1fr; gap: 14px; align-items: start; animation: rise .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+.phone { position: relative; border-radius: 22px; background: #111; padding: 5px; box-shadow: 0 16px 34px rgba(30,38,27,.22); }
+.phone img { width: 100%; aspect-ratio: 9/16; object-fit: cover; object-position: top; border-radius: 18px; background: #222; }
+.phone::before { content: ""; position: absolute; top: 9px; left: 50%; width: 30%; height: 5px; margin-left: -15%; border-radius: 5px; background: #111; z-index: 2; }
+.card .type { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.card h3 { margin-top: 4px; font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.1; }
+.card .tag3d { display: inline-block; margin-left: 6px; vertical-align: middle; font-family: "Montserrat", sans-serif; font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 6px; background: var(--olive); color: var(--gold-hi); }
+.card ul { margin-top: 8px; list-style: none; display: grid; gap: 5px; font-size: 13.5px; color: #3e4439; }
+.card li { display: flex; gap: 8px; } .card li::before { content: "✓"; color: var(--olive); font-weight: 700; }
+.card .try { margin-top: 10px; font-size: 12.5px; color: var(--muted); background: var(--bone2); border-radius: 10px; padding: 8px 10px; }
+.card .try b { color: var(--ink); }
+.ctas { grid-column: 1 / -1; display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
+.ctas a { min-height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 14px; text-align: center; padding: 0 10px; }
+.ctas .open { background: var(--olive); color: var(--bone); }
+.ctas .want { background: #fff; border: 1.5px solid #25d366; color: #128c4a; }
+
+.more { margin-top: 56px; }
+.more h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 5vw, 36px); }
+.mgrid { margin-top: 14px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.mini { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 10px; display: flex; flex-direction: column; gap: 8px; transition: transform .2s, box-shadow .2s; }
+.mini:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(30,38,27,.1); }
+.mini img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: top; border-radius: 14px; }
+.mini b { font-size: 14px; } .mini span { font-size: 12px; color: var(--muted); }
+
+.cta { margin: 56px 0 0; background: var(--olive); color: var(--bone); border-radius: 28px; padding: 26px 20px; }
+.cta h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 6vw, 44px); line-height: 1.05; }
+.cta h2 em { color: var(--gold-hi); }
+.cta p { margin-top: 10px; color: #cfd3c5; font-size: 15px; max-width: 560px; }
+.cta .row { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+.cta a { min-height: 50px; padding: 0 20px; border-radius: 14px; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+.cta .w { background: #25d366; color: #fff; } .cta .l { border: 1.5px solid rgba(236,231,220,.35); color: var(--bone); }
+footer { padding: 30px 0 96px; font-size: 12.5px; color: var(--muted); }
+footer a { text-decoration: underline; }
+
+@media (min-width: 760px) {
+  .hero { padding-top: 54px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .card { grid-template-columns: 170px 1fr; }
+  .mgrid { grid-template-columns: repeat(5, 1fr); }
+  .cta { padding: 40px; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap hbar">
+  <a class="brand" href="../index.html"><img src="../assets/img/logo-512.png" alt="" width="40" height="40" /><span><b>Devansh</b><small>Your Growth Partner</small></span></a>
+  <a class="wa-btn wa" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 00-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1012.05 2z"/></svg>WhatsApp</a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kick">Sample websites</p>
+    <h1>See a website made for <em>a business like yours.</em></h1>
+    <p>Pick your business type, open the sample and use it the way your customer would — add to cart, check EMI, book a slot. Every button that sends a message opens WhatsApp.</p>
+    <div class="how"><span><b>1</b>Pick your business</span><span><b>2</b>Open the sample</span><span><b>3</b>Like it? Message me</span></div>
+  </section>
+
+  <div class="tabs-wrap"><div class="tabs" role="tablist" aria-label="Business type"></div></div>
+  <section aria-live="polite"><div class="cat-head"><h2 class="ch"></h2><p class="cp"></p></div><div class="grid"></div></section>
+
+  <section class="more">
+    <p class="kick">More samples</p><h2>Other businesses I've designed for</h2>
+    <div class="mgrid"></div>
+  </section>
+
+  <section class="cta">
+    <h2>Want one for <em>your</em> business?</h2>
+    <p>Your website, with your photos, prices and WhatsApp — live in 5–7 days, starting at ₹8,000. Send me your business name and I'll show you what it could look like.</p>
+    <div class="row"><a class="w wa" href="#"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 00-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1012.05 2z"/></svg>Message on WhatsApp</a><a class="l" href="../index.html#packages">See packages &amp; prices</a></div>
+  </section>
+</main>
+<footer><div class="wrap">All samples are demo websites made by Devansh — Your Growth Partner. The businesses, prices, addresses and reviews in them are fictional. <a href="../index.html">Back to main website</a></div></footer>
+<a class="wa-float wa" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 00-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1012.05 2zm5.4 13.9c-.23.64-1.33 1.23-1.84 1.27-.5.05-.97.23-3.26-.68-2.75-1.08-4.5-3.9-4.63-4.08-.13-.18-1.1-1.47-1.1-2.8 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.47.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.35-.41.47-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.93 1.93 1.22 2.2 1.36.28.14.44.11.6-.07.17-.18.7-.82.9-1.1.18-.27.37-.23.62-.14.25.1 1.6.75 1.87.89.27.14.46.2.52.32.07.11.07.66-.16 1.3z"/></svg></a>
+
+<script type="module">
+import { $, $$, wa, stickyHeader } from './_shared/lite.js';
+const hi = 'Hi Devansh, I saw your sample websites.';
+$$('a.wa').forEach(a => { a.href = wa(`${hi} I want a website for my business.`); a.target = '_blank'; a.rel = 'noopener'; });
+stickyHeader();
+
+const CATS = {
+  shop: ['🛒', 'Shop', 'Websites for shops', 'Customers browse products, add to cart and send the order on WhatsApp.', [
+    ['general-store', 'General store · household', 'Gharbaar General Store', ['36 products with search & categories', 'Add to cart, combos, free-delivery meter', 'Order + delivery slot sent on WhatsApp'], 'Add 3 items, open the cart, place the order.', false],
+    ['grocery', 'Grocery · daily needs', 'Daily Fresh Mart', ['Chat-style ordering story', 'Groceries drop into a 3D crate', 'Tap-to-build list sent on WhatsApp'], 'Scroll the chat, then build a list.', true],
+    ['mithai', 'Sweet shop', 'Shree Mithai Bhandar', ['Festive maroon & gold design', '“Build your box” — sweets drop into a 3D box', 'Occasion gift boxes'], 'Fill a 12-piece box and order it.', true]]],
+  showroom: ['📺', 'Showroom', 'Websites for showrooms', 'Products by category, EMI and exchange calculators, and home-demo booking.', [
+    ['electronics', 'Electronics & appliances', 'Voltaro Electronics', ['TVs, fridges, ACs, washing machines', 'Live EMI calculator', 'Old-appliance exchange estimate + demo booking'], 'Pick an AC, tap “Check EMI”.', false]]],
+  school: ['🏫', 'School', 'Websites for schools', 'Admissions, fees, transport and a campus tour — what parents look for first.', [
+    ['school', 'School · Nursery to XII', 'Arunodaya Public School', ['Admission countdown & enquiry form', 'Stages, fees, a day at school', 'Bus-route finder and photo gallery'], 'Type your area in the bus finder.', false]]],
+  coaching: ['📚', 'Coaching', 'Websites for coaching institutes', 'Courses, batches, scholarship and free demo-class booking.', [
+    ['coaching', 'JEE · NEET · Boards', 'Bright Path Classes', ['Course explorer with fees & batches', 'Scholarship calculator', 'Weekly timetable and demo-class booking'], 'Move the scholarship slider.', false]]],
+  company: ['🏢', 'Company', 'Websites for companies & offices', 'A calm, professional site that explains services and books calls.', [
+    ['company', 'Tax & compliance firm', 'Lekhaa Advisors', ['Services with starting prices', 'Live compliance due-date calendar', 'Fee estimator and consultation booking'], 'Tick services in the fee estimator.', false]]],
+};
+const MORE = [['filter-coffee', 'Davara & Co.', 'Café'], ['gym', 'Iron Republic', 'Gym'], ['salon', 'Glow Studio', 'Salon'], ['ghee', 'Gau Amrit', 'Product brand'], ['clinic', 'CareWell Clinic', 'Clinic']];
+
+const tabsEl = $('.tabs');
+tabsEl.innerHTML = Object.entries(CATS).map(([k, [ic, n, , , list]]) => `<button type="button" role="tab" data-c="${k}" aria-selected="false" aria-controls="cat"><i aria-hidden="true">${ic}</i>${n}<span>${list.length}</span></button>`).join('');
+function show(k, push) {
+  const [, , h, p, list] = CATS[k];
+  $$('button', tabsEl).forEach(b => b.setAttribute('aria-selected', b.dataset.c === k));
+  $('.ch').textContent = h; $('.cp').textContent = p;
+  $('.grid').innerHTML = list.map(([id, type, name, feats, tryIt, is3d], i) => `<article class="card" style="animation-delay:${i * 80}ms">
+    <a class="phone" href="${id}/" aria-label="Open ${name} sample"><img src="../assets/samples/thumbs/${id}.webp" alt="${name} sample website on a phone" loading="lazy" width="420" height="748" /></a>
+    <div><p class="type">${type}</p><h3>${name}${is3d ? '<span class="tag3d">3D</span>' : ''}</h3><ul>${feats.map(f => `<li>${f}</li>`).join('')}</ul><p class="try"><b>Try:</b> ${tryIt}</p></div>
+    <div class="ctas"><a class="open" href="${id}/">Open sample ↗</a><a class="want" href="${wa(`${hi} I want a website like the ${name} sample for my business.`)}" target="_blank" rel="noopener">I want this</a></div></article>`).join('');
+  if (push) history.replaceState(null, '', '#' + k);
+}
+tabsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show(b.dataset.c, true); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } });
+// ads can link straight to a category: samples/#school, #showroom, ...
+const start = location.hash.slice(1); show(CATS[start] ? start : 'shop');
+
+$('.mgrid').innerHTML = MORE.map(([id, n, t]) => `<a class="mini" href="${id}/"><img src="../assets/samples/thumbs/${id}.webp" alt="${n} sample website" loading="lazy" width="420" height="748" /><span><b>${n}</b><br />${t}</span></a>`).join('');
+</script>
+</body>
+</html>

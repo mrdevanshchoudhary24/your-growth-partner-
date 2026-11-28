@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Gharbaar General Store — everything for your home (sample website)</title>
+<meta name="robots" content="noindex" />
+<meta name="description" content="Sample / demo website for a household general store, made by Devansh — Your Growth Partner. Gharbaar is not a real business." />
+<meta name="theme-color" content="#1d2440" />
+<link rel="preload" href="img/hero.webp" as="image" />
+<link rel="stylesheet" href="../_shared/lite.css" />
+<style>
+@font-face { font-family: "Poppins"; font-weight: 400; src: url("../_shared/fonts/poppins-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Poppins"; font-weight: 600; src: url("../_shared/fonts/poppins-600.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Poppins"; font-weight: 700; src: url("../_shared/fonts/poppins-700.woff2") format("woff2"); font-display: swap; }
+:root { --or: #f0592a; --or2: #ff7a45; --navy: #1d2440; --cream: #fff8ef; --sun: #ffc93c; --line: #efe4d6; --muted: #6e6a7c; --ok: #12924f; }
+body { font-family: "Poppins", system-ui, sans-serif; background: var(--cream); color: var(--navy); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+header.top { position: sticky; top: 0; z-index: 40; background: rgba(255,248,239,.92); border-bottom: 1px solid transparent; transition: border-color .3s, box-shadow .3s; }
+header.top.solid { border-color: var(--line); box-shadow: 0 6px 20px rgba(29,36,64,.06); }
+.hbar { display: flex; align-items: center; gap: 12px; min-height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; letter-spacing: -.01em; }
+.logo i { width: 38px; height: 38px; border-radius: 12px; background: var(--or); display: grid; place-items: center; color: #fff; font-style: normal; font-size: 18px; box-shadow: 0 6px 14px rgba(240,89,42,.35); }
+.logo small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
+.loc { margin-left: auto; display: none; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.loc b { color: var(--navy); }
+.hbtn { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 600; font-size: 14px; }
+.hbtn svg { width: 18px; height: 18px; }
+
+/* hero */
+.hero { position: relative; margin: 14px auto 0; max-width: 1180px; padding: 0 16px; }
+.hero .pic { position: relative; border-radius: 26px; overflow: hidden; min-height: 470px; display: flex; align-items: flex-end; background: #3a2d22; }
+.hero .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); animation: settle 1.6s cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes settle { to { transform: scale(1); } }
+.hero .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,14,8,.15) 0%, rgba(20,14,8,.55) 40%, rgba(20,14,8,.9) 100%); }
+.hero .txt { position: relative; z-index: 2; padding: 26px 22px; color: #fff; max-width: 640px; }
+.tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--sun); color: var(--navy); font-size: 12.5px; font-weight: 700; }
+.hero h1 { text-shadow: 0 2px 18px rgba(0,0,0,.45); margin-top: 12px; font-size: clamp(32px, 7.6vw, 60px); line-height: 1.02; letter-spacing: -.03em; font-weight: 700; }
+.hero h1 em { font-style: normal; color: var(--sun); }
+.hero p { margin-top: 10px; font-size: 15.5px; color: #f1e8dc; max-width: 520px; }
+.hero .acts { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 14px; font-weight: 700; font-size: 15px; background: var(--or); color: #fff; box-shadow: 0 10px 24px rgba(240,89,42,.35); transition: transform .15s; }
+.btn:active { transform: scale(.97); }
+.btn.ghost { background: rgba(255,255,255,.14); box-shadow: none; border: 1px solid rgba(255,255,255,.35); }
+.perks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+.perk { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px; font-size: 13px; line-height: 1.3; }
+.perk i { flex: none; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font-style: normal; font-size: 17px; background: #fff1e6; }
+.perk b { display: block; font-size: 14px; }
+
+/* offers */
+.sec { padding: 46px 0 0; }
+.sh { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 16px; }
+.sh h2 { font-size: clamp(24px, 5vw, 36px); line-height: 1.1; letter-spacing: -.02em; }
+.sh h2 em { font-style: normal; color: var(--or); }
+.sh p { font-size: 13.5px; color: var(--muted); }
+.offers { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
+.offers::-webkit-scrollbar { display: none; }
+.offer { flex: none; width: min(300px, 80vw); scroll-snap-align: start; border-radius: 22px; padding: 18px; color: #fff; position: relative; overflow: hidden; min-height: 168px; display: flex; flex-direction: column; justify-content: space-between; }
+.offer img { position: absolute; right: -14px; bottom: -14px; width: 46%; border-radius: 16px; transform: rotate(-6deg); box-shadow: 0 10px 20px rgba(0,0,0,.2); }
+.offer h3 { font-size: 20px; line-height: 1.15; max-width: 60%; }
+.offer p { font-size: 13px; opacity: .9; max-width: 58%; }
+.offer button { position: relative; z-index: 2; align-self: flex-start; box-shadow: 0 6px 14px rgba(0,0,0,.15); min-height: 40px; padding: 0 14px; border-radius: 11px; background: #fff; color: var(--navy); font-weight: 700; font-size: 13px; }
+
+/* shop */
+.shop { padding-top: 46px; }
+.tools { position: sticky; top: 64px; z-index: 30; background: var(--cream); padding: 10px 0 8px; }
+.search { display: flex; align-items: center; gap: 10px; background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 0 14px; min-height: 50px; transition: border-color .2s; }
+.search:focus-within { border-color: var(--or); }
+.search svg { width: 20px; height: 20px; color: var(--muted); flex: none; }
+.search input { flex: 1; border: 0; outline: 0; background: none; font-size: 16px; min-width: 0; }
+.cats { display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; scrollbar-width: none; }
+.cats::-webkit-scrollbar { display: none; }
+.cat { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 14px 4px 4px; border-radius: 999px; background: #fff; border: 1.5px solid var(--line); font-size: 13.5px; font-weight: 600; transition: background .2s, color .2s, border-color .2s; }
+.cat img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: #fff; }
+.cat[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.cat.all { padding-left: 14px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
+.p { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 10px; display: flex; flex-direction: column; position: relative; transition: transform .2s, box-shadow .2s; }
+.p:hover { box-shadow: 0 12px 26px rgba(29,36,64,.08); }
+.p .im { aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #fff; }
+.p .im img { width: 100%; height: 100%; object-fit: contain; }
+.p .off { position: absolute; top: 14px; left: 14px; background: var(--ok); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 7px; }
+.p h3 { margin-top: 8px; font-size: 14px; line-height: 1.25; font-weight: 600; }
+.p .sz { font-size: 12px; color: var(--muted); }
+.p .row { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.p .pr b { font-size: 16px; } .p .pr s { font-size: 12px; color: #a39d92; margin-left: 4px; }
+.add { min-width: 78px; min-height: 40px; border-radius: 11px; border: 1.5px solid var(--or); color: var(--or); font-weight: 700; font-size: 13.5px; background: #fff7f2; }
+.step { display: inline-flex; align-items: center; min-height: 40px; border-radius: 11px; background: var(--or); color: #fff; overflow: hidden; }
+.step button { width: 34px; height: 40px; color: #fff; font-size: 18px; font-weight: 700; }
+.step span { min-width: 20px; text-align: center; font-weight: 700; font-size: 14px; }
+.empty { grid-column: 1 / -1; text-align: center; padding: 30px 10px; color: var(--muted); }
+
+/* how + store */
+.how { display: grid; gap: 10px; }
+.how div { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; gap: 14px; align-items: flex-start; }
+.how b { flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--navy); color: #fff; display: grid; place-items: center; }
+.how h3 { font-size: 16px; } .how p { font-size: 13.5px; color: var(--muted); }
+.store { display: grid; gap: 12px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
+.card h3 { font-size: 20px; letter-spacing: -.01em; }
+.hours { margin-top: 10px; display: grid; gap: 6px; font-size: 14px; }
+.hours div { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
+.open { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--ok); margin-top: 6px; }
+.open i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px rgba(18,146,79,.18); }
+.map { position: relative; border-radius: 22px; overflow: hidden; min-height: 240px; background: #e9edf2; }
+.map svg:not(.pin) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map .pin { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -100%); animation: bob 2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translate(-50%, -112%); } }
+.map .lbl { position: absolute; left: 12px; bottom: 12px; right: 12px; display: flex; justify-content: space-between; gap: 8px; align-items: center; background: #fff; border-radius: 14px; padding: 10px 12px; font-size: 13px; box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+.map .lbl a { color: #1a73e8; font-weight: 700; white-space: nowrap; }
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.contact a { min-height: 48px; border-radius: 13px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 14px; }
+.contact .c1 { background: var(--navy); color: #fff; } .contact .c2 { background: #25d366; color: #fff; }
+.revs { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; } .revs::-webkit-scrollbar { display: none; }
+.rev { flex: none; width: min(300px, 82vw); background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 16px; font-size: 14px; }
+.rev .st { color: #f5a623; letter-spacing: 2px; } .rev p { margin-top: 6px; } .rev small { display: block; margin-top: 10px; color: var(--muted); font-size: 12px; }
+footer { margin-top: 50px; background: var(--navy); color: #c9cbe0; padding: 30px 0 120px; font-size: 13px; }
+footer .wrap { display: grid; gap: 10px; } footer b { color: #fff; } footer a { color: var(--sun); text-decoration: underline; }
+
+/* cart bar + sheet */
+.cartbar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 55; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 8px 8px 16px; border-radius: 18px; background: var(--navy); color: #fff; box-shadow: 0 16px 40px rgba(29,36,64,.35); transform: translateY(140%); transition: transform .4s cubic-bezier(.2,.8,.2,1); max-width: 640px; margin: 0 auto; }
+.cartbar.on { transform: none; }
+.cartbar .ic { position: relative; width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,.12); display: grid; place-items: center; }
+.cartbar .ic svg { width: 22px; height: 22px; }
+.cartbar .ic span { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; border-radius: 10px; background: var(--or); font-size: 11.5px; font-weight: 700; display: grid; place-items: center; padding: 0 5px; }
+.cartbar .sum { font-size: 13px; line-height: 1.25; } .cartbar .sum b { display: block; font-size: 16px; }
+.cartbar button { margin-left: auto; min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--or); color: #fff; font-weight: 700; font-size: 14px; }
+.cartbar.bump .ic { animation: bump .45s; } @keyframes bump { 40% { transform: scale(1.25); } }
+.sheet-bg { position: fixed; inset: 0; z-index: 70; background: rgba(20,22,40,.5); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 71; max-height: 88vh; overflow: auto; background: var(--cream); border-radius: 26px 26px 0 0; padding: 10px 16px 24px; transform: translateY(105%); transition: transform .4s cubic-bezier(.2,.8,.2,1); max-width: 680px; margin: 0 auto; }
+.sheet.on { transform: none; } .sheet-bg.on { opacity: 1; pointer-events: auto; }
+.sheet .grab { width: 44px; height: 5px; border-radius: 5px; background: #d9cfc2; margin: 0 auto 12px; }
+.sheet .hd { display: flex; justify-content: space-between; align-items: center; } .sheet h2 { font-size: 22px; }
+.sheet .x { width: 44px; height: 44px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 20px; }
+.free { margin-top: 12px; background: #fff; border-radius: 14px; padding: 12px; font-size: 13px; border: 1px solid var(--line); }
+.free .bar { height: 8px; border-radius: 8px; background: #f1e7da; margin-top: 8px; overflow: hidden; } .free .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--or), var(--sun)); transition: width .4s; }
+.lines { margin-top: 12px; display: grid; gap: 8px; }
+.ln { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; background: #fff; border-radius: 14px; padding: 8px; border: 1px solid var(--line); }
+.ln img { width: 52px; height: 52px; border-radius: 10px; object-fit: contain; }
+.ln b { font-size: 13.5px; display: block; line-height: 1.25; } .ln small { font-size: 12px; color: var(--muted); }
+.opt { margin-top: 14px; } .opt label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.seg { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.seg button { min-height: 42px; padding: 0 14px; border-radius: 12px; background: #fff; border: 1.5px solid var(--line); font-weight: 600; font-size: 13.5px; }
+.seg button[aria-pressed="true"] { border-color: var(--or); background: #fff1e8; color: var(--or); }
+.opt input { margin-top: 6px; width: 100%; min-height: 46px; border-radius: 12px; border: 1.5px solid var(--line); padding: 0 12px; background: #fff; font-size: 16px; }
+.tot { margin-top: 14px; display: grid; gap: 6px; font-size: 14px; } .tot div { display: flex; justify-content: space-between; } .tot .g { font-size: 18px; font-weight: 700; border-top: 1px dashed #d9cfc2; padding-top: 8px; }
+.order { margin-top: 14px; width: 100%; min-height: 54px; border-radius: 15px; background: #25d366; color: #fff; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.order svg { width: 22px; height: 22px; }
+.fly { position: fixed; z-index: 90; width: 60px; height: 60px; border-radius: 14px; object-fit: contain; background: #fff; pointer-events: none; box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+
+@media (min-width: 720px) {
+  .loc { display: flex; } .hbtn { margin-left: 18px; }
+  .hero .pic { min-height: 520px; } .hero .txt { padding: 40px; }
+  .perks { grid-template-columns: repeat(4, 1fr); }
+  .grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .how { grid-template-columns: repeat(3, 1fr); }
+  .store { grid-template-columns: 1fr 1.2fr; }
+}
+@media (min-width: 1000px) { .grid { grid-template-columns: repeat(5, 1fr); } }
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>SAMPLE</b>Demo website by <a href="../">Devansh — Your Growth Partner</a> · Gharbaar is not a real shop · <a class="wa" href="#">Get a website like this</a></div>
+
+<header class="top"><div class="wrap hbar">
+  <a class="logo" href="#"><i>G</i><span>Gharbaar<small>General Store · since 1998</small></span></a>
+  <span class="loc">Delivering to <b>Shastri Nagar & nearby</b></span>
+  <a class="hbtn wa" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 00-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1012.05 2z"/></svg>Chat</a>
+</div></header>
+
+<section class="hero">
+  <div class="pic"><img src="img/hero.webp" alt="Inside Gharbaar General Store: shelves full of household products" fetchpriority="high" />
+    <div class="txt">
+      <span class="tag">🛒 2,000+ household items</span>
+      <h1>Ghar ka saara saamaan, <em>ek hi dukaan par.</em></h1>
+      <p>Rashan, cleaning, personal care, snacks aur bartan. Add to cart, order on WhatsApp — delivered in 2 hours.</p>
+      <div class="acts"><a class="btn" href="#shop">Start shopping</a><a class="btn ghost" href="#visit">Visit the store</a></div>
+    </div>
+  </div>
+  <div class="perks">
+    <div class="perk rv"><i>🚚</i><span><b>2-hour delivery</b>Within 3 km</span></div>
+    <div class="perk rv d1"><i>🎁</i><span><b>Free delivery</b>Orders above ₹499</span></div>
+    <div class="perk rv d2"><i>💳</i><span><b>UPI or cash</b>Pay on delivery</span></div>
+    <div class="perk rv d3"><i>🕖</i><span><b>Open 7 AM – 10 PM</b>All 7 days</span></div>
+  </div>
+</section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh rv"><h2>This week's <em>offers</em></h2><p>Swipe →</p></div>
+  <div class="offers">
+    <div class="offer" style="background:linear-gradient(135deg,#f0592a,#ff9a3c)"><div><h3>Monthly ration combo</h3><p>Rice, atta, oil, 2 dals and masale</p></div><button type="button" data-combo="ration">Add combo · ₹1,399</button><img src="img/cat-staples.webp" alt="" loading="lazy" /></div>
+    <div class="offer" style="background:linear-gradient(135deg,#2563eb,#38bdf8)"><div><h3>Safai combo</h3><p>Detergent, floor, toilet & dishwash</p></div><button type="button" data-combo="clean">Add combo · ₹449</button><img src="img/cat-cleaning.webp" alt="" loading="lazy" /></div>
+    <div class="offer" style="background:linear-gradient(135deg,#db2777,#fb7185)"><div><h3>Soaps: buy 2, get 1</h3><p>Neem, rose and sandal packs</p></div><button type="button" data-combo="soap">Add 3 packs · ₹210</button><img src="img/cat-personal.webp" alt="" loading="lazy" /></div>
+    <div class="offer" style="background:linear-gradient(135deg,#16a34a,#84cc16)"><div><h3>Chai-time pack</h3><p>Tea, rusk, cookies and namkeen</p></div><button type="button" data-combo="chai">Add pack · ₹449</button><img src="img/cat-snacks.webp" alt="" loading="lazy" /></div>
+  </div>
+</div></section>
+
+<section class="shop" id="shop"><div class="wrap">
+  <div class="sh rv"><h2>Shop by <em>category</em></h2><p>Sample prices</p></div>
+  <div class="tools">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="sr">Search products</span><input type="search" placeholder="Search atta, soap, cooker…" autocomplete="off" /></label>
+    <div class="cats" role="group" aria-label="Categories"></div>
+  </div>
+  <div class="grid" aria-live="polite"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh rv"><h2>How <em>ordering</em> works</h2></div>
+  <div class="how">
+    <div class="rv"><b>1</b><span><h3>Add to cart</h3><p>Pick items here, or send us a photo of your list on WhatsApp.</p></span></div>
+    <div class="rv d1"><b>2</b><span><h3>Confirm on WhatsApp</h3><p>We check stock and send the final bill. No app needed.</p></span></div>
+    <div class="rv d2"><b>3</b><span><h3>Delivered in 2 hours</h3><p>Pay by UPI or cash at your door. Or pick up from the store.</p></span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="visit"><div class="wrap">
+  <div class="sh rv"><h2>Visit the <em>store</em></h2></div>
+  <div class="store">
+    <div class="card rv"><h3>Gharbaar General Store</h3><p style="color:var(--muted);font-size:14px;margin-top:4px">Shop 4, Main Market, Shastri Nagar (demo address)</p><span class="open"><i></i><span class="ost">Open now</span></span>
+      <div class="hours"><div><span>Mon – Sat</span><b>7:00 AM – 10:00 PM</b></div><div><span>Sunday</span><b>8:00 AM – 9:00 PM</b></div><div><span>Home delivery</span><b>8 AM – 9 PM</b></div></div>
+      <div class="contact"><a class="c1" href="tel:+919636396321">📞 Call store</a><a class="c2 wa" href="#">WhatsApp</a></div></div>
+    <div class="map rv d1" role="img" aria-label="Map showing the store location"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice"><rect width="600" height="340" fill="#e9edf2"/><rect x="420" y="20" width="160" height="110" rx="14" fill="#cdebc0"/><rect x="24" y="214" width="170" height="104" rx="14" fill="#cdebc0"/><path d="M-10 186 L610 150" stroke="#fff" stroke-width="28"/><path d="M-10 186 L610 150" stroke="#fde293" stroke-width="12"/><path d="M232 -10 L272 350" stroke="#fff" stroke-width="20"/><path d="M470 -10 L440 350" stroke="#fff" stroke-width="16"/><circle cx="300" cy="166" r="70" fill="#f0592a" opacity=".1"/></svg>
+      <svg class="pin" width="40" height="56" viewBox="0 0 24 34" aria-hidden="true"><path fill="#f0592a" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 34 12 34s12-13.5 12-22.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.7" r="4.4" fill="#fff"/></svg>
+      <div class="lbl"><span><b>3 km</b> delivery zone</span><a class="wa" href="#">Get directions ↗</a></div></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh rv"><h2>What <em>neighbours</em> say</h2><p>Sample reviews</p></div>
+  <div class="revs">
+    <div class="rev"><div class="st">★★★★★</div><p>I send my monthly list on Sunday morning and everything comes by lunch. Bill is always clear.</p><small>Sunita K. · sample review</small></div>
+    <div class="rev"><div class="st">★★★★★</div><p>From atta to a new pressure cooker — I don't need to go to three shops anymore.</p><small>Rakesh M. · sample review</small></div>
+    <div class="rev"><div class="st">★★★★☆</div><p>Fresh stock and fair prices. Delivery boy calls before coming, which I like.</p><small>Farah S. · sample review</small></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><b>Gharbaar General Store</b><span>Sample website made by <a href="../">Devansh — Your Growth Partner</a>. Gharbaar is a fictional shop; prices, address and reviews are for demonstration only. Product photos are AI-generated.</span></div></footer>
+
+<div class="cartbar" aria-live="polite"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 002 1.6h7.7a2 2 0 002-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="cnt">0</span></span><span class="sum"><b class="amt">₹0</b><span class="hint">Add ₹499 for free delivery</span></span><button type="button" class="view">View cart →</button></div>
+<div class="sheet-bg"></div>
+<div class="sheet" role="dialog" aria-modal="true" aria-label="Your cart">
+  <div class="grab"></div>
+  <div class="hd"><h2>Your cart</h2><button type="button" class="x" aria-label="Close cart">×</button></div>
+  <div class="free"><span class="ftxt"></span><div class="bar"><i></i></div></div>
+  <div class="lines"></div>
+  <div class="opt"><label>Get it by</label><div class="seg" data-g="mode"><button type="button" aria-pressed="true">Home delivery</button><button type="button" aria-pressed="false">Store pickup</button></div></div>
+  <div class="opt"><label>Time slot</label><div class="seg" data-g="slot"><button type="button" aria-pressed="true">Within 2 hrs</button><button type="button" aria-pressed="false">Evening 5–8 PM</button><button type="button" aria-pressed="false">Tomorrow morning</button></div></div>
+  <div class="opt"><label for="area">Your area (optional)</label><input id="area" type="text" placeholder="e.g. Shastri Nagar, near park" autocomplete="off" /></div>
+  <div class="tot"><div><span>Items</span><span class="t-items">₹0</span></div><div><span>Delivery</span><span class="t-del">₹0</span></div><div class="g"><span>Total</span><span class="t-all">₹0</span></div></div>
+  <a class="order" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 00-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1012.05 2z"/></svg>Place order on WhatsApp</a>
+</div>
+<a class="wa-float wa" href="#" aria-label="Chat on WhatsApp" style="bottom:86px"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 00-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1012.05 2zm5.4 13.9c-.23.64-1.33 1.23-1.84 1.27-.5.05-.97.23-3.26-.68-2.75-1.08-4.5-3.9-4.63-4.08-.13-.18-1.1-1.47-1.1-2.8 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.47.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.35-.41.47-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.93 1.93 1.22 2.2 1.36.28.14.44.11.6-.07.17-.18.7-.82.9-1.1.18-.27.37-.23.62-.14.25.1 1.6.75 1.87.89.27.14.46.2.52.32.07.11.07.66-.16 1.3z"/></svg></a>
+
+<script type="module">
+import { $, $$, inr, waLinks, reveal, toast, stickyHeader, reduce } from '../_shared/lite.js';
+const msg = waLinks('General store', 'Gharbaar General Store');
+stickyHeader(); reveal();
+
+const CATS = [['staples', 'Kitchen staples'], ['cleaning', 'Cleaning'], ['personal', 'Personal care'], ['snacks', 'Snacks & drinks'], ['kitchenware', 'Kitchenware']];
+const P = [
+  ['rice', 'staples', 'Basmati Rice', '5 kg', 549, 640], ['atta', 'staples', 'Chakki Atta', '10 kg', 420, 465], ['oil', 'staples', 'Sunflower Oil', '1 L', 155, 0], ['toor', 'staples', 'Toor Dal', '1 kg', 165, 180],
+  ['masoor', 'staples', 'Masoor Dal', '1 kg', 120, 0], ['haldi', 'staples', 'Haldi Powder', '200 g', 48, 55], ['mirch', 'staples', 'Lal Mirch Powder', '200 g', 62, 0],
+  ['detergent', 'cleaning', 'Detergent Powder', '1 kg', 110, 125], ['dishwash', 'cleaning', 'Dishwash Gel', '500 ml', 99, 0], ['floor', 'cleaning', 'Floor Cleaner', '1 L', 189, 215], ['glass', 'cleaning', 'Glass Cleaner', '500 ml', 95, 0],
+  ['toilet', 'cleaning', 'Toilet Cleaner', '500 ml', 92, 105], ['sponge', 'cleaning', 'Scrub Sponge', 'Pack of 3', 45, 0], ['tub', 'cleaning', 'Plastic Tub', '20 L', 149, 0],
+  ['shampoo', 'personal', 'Herbal Shampoo', '340 ml', 185, 210], ['paste', 'personal', 'Toothpaste', '150 g', 95, 0], ['lotion', 'personal', 'Body Lotion', '400 ml', 249, 299], ['hairoil', 'personal', 'Coconut Hair Oil', '200 ml', 130, 0],
+  ['soapg', 'personal', 'Neem Soap', 'Pack of 3', 99, 0], ['soapp', 'personal', 'Rose Soap', 'Pack of 3', 105, 0], ['soapw', 'personal', 'Sandal Soap', 'Pack of 3', 115, 0],
+  ['tea', 'snacks', 'Assam Tea', '500 g', 260, 290], ['rusk', 'snacks', 'Milk Rusk', '300 g', 45, 0], ['coffee', 'snacks', 'Instant Coffee', '100 g', 290, 0], ['juice', 'snacks', 'Mixed Fruit Juice', '1 L', 110, 125],
+  ['namkeen', 'snacks', 'Bhujia Namkeen', '400 g', 105, 0], ['chips', 'snacks', 'Potato Chips', 'Pack of 2', 40, 0], ['cookies', 'snacks', 'Butter Cookies', '250 g', 60, 0],
+  ['cooker', 'kitchenware', 'Pressure Cooker', '5 L', 1499, 1850], ['kadhai', 'kitchenware', 'Steel Kadhai', '26 cm', 699, 0], ['plates', 'kitchenware', 'Steel Plates', 'Set of 6', 540, 0], ['glasses', 'kitchenware', 'Steel Glasses', 'Set of 6', 360, 0],
+  ['bucket', 'kitchenware', 'Bucket & Mug', '16 L', 199, 0], ['containers', 'kitchenware', 'Storage Containers', 'Set of 3', 349, 420], ['pan', 'kitchenware', 'Fry Pan', '24 cm', 449, 0], ['thali', 'kitchenware', 'Thali Set', '6 pieces', 899, 999],
+].map(([id, cat, name, size, price, mrp]) => ({ id, cat, name, size, price, mrp }));
+const byId = Object.fromEntries(P.map(p => [p.id, p]));
+const COMBOS = { ration: { rice: 1, atta: 1, oil: 1, toor: 1, masoor: 1, haldi: 1 }, clean: { detergent: 1, floor: 1, toilet: 1, dishwash: 1 }, soap: { soapg: 1, soapp: 1, soapw: 1 }, chai: { tea: 1, rusk: 1, cookies: 1, namkeen: 1 } };
+
+const cart = {}; let cat = 'all', q = '';
+const grid = $('.grid'), cats = $('.cats');
+cats.innerHTML = `<button type="button" class="cat all" aria-pressed="true" data-c="all">All</button>` + CATS.map(([c, n]) => `<button type="button" class="cat" aria-pressed="false" data-c="${c}"><img src="img/cat-${c}.webp" alt="" loading="lazy" />${n}</button>`).join('');
+cats.addEventListener('click', e => { const b = e.target.closest('.cat'); if (!b) return; cat = b.dataset.c; $$('.cat', cats).forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
+$('.search input').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render(); });
+
+function ctl(p) { const n = cart[p.id] || 0;
+  return n ? `<span class="step"><button type="button" data-d="-1" data-id="${p.id}" aria-label="Remove one ${p.name}">−</button><span>${n}</span><button type="button" data-d="1" data-id="${p.id}" aria-label="Add one more ${p.name}">+</button></span>`
+           : `<button type="button" class="add" data-d="1" data-id="${p.id}">ADD</button>`; }
+function render() {
+  const list = P.filter(p => (cat === 'all' || p.cat === cat) && (!q || (p.name + ' ' + p.cat).toLowerCase().includes(q)));
+  grid.innerHTML = list.length ? list.map(p => `<article class="p" data-id="${p.id}">${p.mrp ? `<span class="off">${Math.round((1 - p.price / p.mrp) * 100)}% off</span>` : ''}
+    <div class="im"><img src="img/${p.id}.webp" alt="${p.name}" loading="lazy" width="420" height="420" /></div><h3>${p.name}</h3><span class="sz">${p.size}</span>
+    <div class="row"><span class="pr"><b>${inr(p.price)}</b>${p.mrp ? `<s>${inr(p.mrp)}</s>` : ''}</span><span class="c">${ctl(p)}</span></div></article>`).join('')
+    : `<p class="empty">No match for “${q}”. Send us your list on WhatsApp — we stock 2,000+ items.</p>`;
+}
+function refreshCard(id) { const c = grid.querySelector(`.p[data-id="${id}"] .c`); if (c) c.innerHTML = ctl(byId[id]); }
+grid.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; const id = b.dataset.id, d = +b.dataset.d;
+  if (d > 0 && !cart[id]) fly(b.closest('.p').querySelector('img'));
+  change(id, d); });
+function change(id, d, quiet) { cart[id] = Math.max(0, (cart[id] || 0) + d); if (!cart[id]) delete cart[id]; refreshCard(id); updateCart(!quiet && d > 0); }
+
+// the product photo flies into the cart bar
+function fly(img) {
+  if (reduce || !img) return; const r = img.getBoundingClientRect(), bar = $('.cartbar .ic'); $('.cartbar').classList.add('on');
+  const t = bar.getBoundingClientRect(), f = img.cloneNode(); f.className = 'fly'; f.style.left = r.left + r.width / 2 - 30 + 'px'; f.style.top = r.top + r.height / 2 - 30 + 'px'; document.body.appendChild(f);
+  const dx = t.left + t.width / 2 - (r.left + r.width / 2), dy = t.top + t.height / 2 - (r.top + r.height / 2);
+  f.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${dx * .5}px, ${dy * .5 - 80}px) scale(.8)`, opacity: 1 }, { transform: `translate(${dx}px, ${dy}px) scale(.25)`, opacity: .4 }], { duration: 650, easing: 'cubic-bezier(.3,.6,.4,1)' }).onfinish = () => f.remove();
+}
+
+const FREE = 499, DEL = 30;
+const state = { mode: 'Home delivery', slot: 'Within 2 hrs' };
+function totals() { const items = Object.entries(cart).reduce((a, [id, n]) => a + byId[id].price * n, 0); const del = !items || items >= FREE || state.mode === 'Store pickup' ? 0 : DEL; return { items, del, all: items + del, n: Object.values(cart).reduce((a, b) => a + b, 0) }; }
+function updateCart(bump) {
+  const t = totals(), bar = $('.cartbar');
+  bar.classList.toggle('on', t.n > 0); if (bump) { bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump'); }
+  $('.cnt', bar).textContent = t.n; $('.amt', bar).textContent = inr(t.items);
+  $('.hint', bar).textContent = t.items >= FREE ? 'Free delivery unlocked 🎉' : `Add ${inr(FREE - t.items)} for free delivery`;
+  $('.ftxt').innerHTML = t.items >= FREE ? '<b>Free delivery unlocked.</b> Nice!' : `Add <b>${inr(FREE - t.items)}</b> more for free delivery`;
+  $('.free .bar i').style.width = Math.min(100, t.items / FREE * 100) + '%';
+  $('.lines').innerHTML = Object.entries(cart).map(([id, n]) => { const p = byId[id]; return `<div class="ln"><img src="img/${id}.webp" alt="" /><span><b>${p.name}</b><small>${p.size} · ${inr(p.price)}</small></span><span class="step"><button type="button" data-d="-1" data-id="${id}" aria-label="Remove one ${p.name}">−</button><span>${n}</span><button type="button" data-d="1" data-id="${id}" aria-label="Add one more ${p.name}">+</button></span></div>`; }).join('') || '<p class="empty">Your cart is empty.</p>';
+  $('.t-items').textContent = inr(t.items); $('.t-del').textContent = t.del ? inr(t.del) : 'Free'; $('.t-all').textContent = inr(t.all);
+  const lines = Object.entries(cart).map(([id, n]) => `${n} x ${byId[id].name} (${byId[id].size})`).join(', ');
+  const area = $('#area').value.trim();
+  $('.order').href = msg(`Demo order: ${lines}. Total ${inr(t.all)}. ${state.mode}, ${state.slot}${area ? ', area: ' + area : ''}.`);
+}
+$('.lines').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) change(b.dataset.id, +b.dataset.d, true); });
+$('#area').addEventListener('input', () => updateCart());
+$$('.seg').forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('button', s).forEach(x => x.setAttribute('aria-pressed', x === b)); state[s.dataset.g] = b.textContent; updateCart(); }));
+const open = on => { $('.sheet').classList.toggle('on', on); $('.sheet-bg').classList.toggle('on', on); document.body.style.overflow = on ? 'hidden' : ''; if (on) $('.sheet .x').focus(); };
+$('.cartbar .view').addEventListener('click', () => open(true)); $('.sheet .x').addEventListener('click', () => open(false)); $('.sheet-bg').addEventListener('click', () => open(false));
+addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
+$$('[data-combo]').forEach(b => b.addEventListener('click', () => { Object.entries(COMBOS[b.dataset.combo]).forEach(([id, n]) => change(id, n, true)); updateCart(true); toast('Combo added to cart'); }));
+
+// open / closed badge from the local time
+const h = new Date().getHours(), isOpen = h >= 7 && h < 22; const o = $('.open'); o.querySelector('.ost').textContent = isOpen ? 'Open now' : 'Closed now · opens 7 AM'; if (!isOpen) o.style.color = '#b42318';
+render(); updateCart();
+</script>
+</body>
+</html>

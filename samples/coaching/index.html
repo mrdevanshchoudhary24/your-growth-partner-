@@ -1,107 +1,255 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Bright Path Classes — concept demo website</title><meta name="robots" content="noindex" />
-<meta name="description" content="Concept demo website for a coaching institute, made by Devansh — Your Growth Partner. Not a real business." />
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Bright Path Classes — JEE, NEET &amp; Boards coaching (sample website)</title>
+<meta name="robots" content="noindex" />
+<meta name="description" content="Sample / demo website for a coaching institute, made by Devansh — Your Growth Partner. Bright Path Classes is not a real institute." />
+<meta name="theme-color" content="#1b1747" />
+<link rel="preload" href="img/class.webp" as="image" />
+<link rel="stylesheet" href="../_shared/lite.css" />
 <style>
-@font-face { font-family: "Poppins"; font-weight: 400; src: url("../_shared/fonts/poppins-400.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Poppins"; font-weight: 600; src: url("../_shared/fonts/poppins-600.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Poppins"; font-weight: 700; src: url("../_shared/fonts/poppins-700.woff2") format("woff2"); font-display: swap; }
-:root { --bg:#f7f8ff; --ink:#141a3a; --muted:#4c5378; --brand:#1d2b64; --accent:#ffca28; --dark:#141a3a; --soft:#e8ebff; --on:#fff; --r:14px;
-  --head:"Poppins", Georgia, serif; --body:"Poppins", system-ui, sans-serif; }
-* { box-sizing:border-box; margin:0; padding:0; } html { scroll-behavior:smooth; }
-body { font-family:var(--body); color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
-a { color:inherit; text-decoration:none; } img { display:block; max-width:100%; }
-.wrap { max-width:1180px; margin:0 auto; padding:0 clamp(18px,4vw,40px); }
-.demo-bar { background:#1e261b; color:#ece7dc; font:600 13px/1.4 system-ui,sans-serif; text-align:center; padding:9px 14px; }
-.demo-bar a { color:#e2c47c; text-decoration:underline; }
-nav { position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid color-mix(in srgb, var(--ink) 8%, transparent); }
-nav .wrap { height:68px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
-.logo { font:700 24px/1 var(--head); color:var(--brand); letter-spacing:.01em; } .logo small { display:block; font:500 11px/1 var(--body); color:var(--muted); letter-spacing:.12em; text-transform:uppercase; margin-top:5px; }
-.nl { display:flex; gap:26px; font-weight:600; font-size:15px; } .nl a:hover { color:var(--brand); }
-.btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:50px; padding:0 24px; border-radius:999px; font-weight:700; font-size:15.5px; transition:transform .18s, box-shadow .18s; border:0; cursor:pointer; font-family:var(--body); }
-.btn:hover { transform:translateY(-2px); } .btn:active { transform:scale(.98); }
-.btn svg { width:20px; height:20px; }
-.btn-wa { background:#25d366; color:#fff; box-shadow:0 10px 24px rgba(37,211,102,.3); }
-.btn-line { border:2px solid currentColor; }
-.btn-sm { min-height:42px; padding:0 16px; font-size:14px; }
-.eyebrow { font-weight:700; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
-h1 { font:700 clamp(38px,5.4vw,68px)/1.06 var(--head); margin-top:14px; letter-spacing:-.01em; }
-h2 { font:700 clamp(30px,3.4vw,44px)/1.1 var(--head); }
-.sub { font-size:clamp(16px,1.3vw,18.5px); line-height:1.6; margin-top:16px; max-width:34em; opacity:.88; }
-.acts { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
-.badges { list-style:none; display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
-.badges li { padding:8px 14px; border-radius:999px; font-size:13.5px; font-weight:600; background:color-mix(in srgb, var(--bg) 18%, transparent); border:1px solid color-mix(in srgb, currentColor 25%, transparent); }
-.hero-full { position:relative; min-height:min(88vh,760px); display:flex; align-items:center; color:#fff; background:linear-gradient(90deg, rgba(0,0,0,.72), rgba(0,0,0,.25)), var(--img) center/cover; padding:70px 0; }
-.hero-full .btn-line { color:#fff; }
-.hero-split { padding:56px 0 64px; } .hero-split .wrap { display:grid; grid-template-columns:1.05fr 1fr; gap:48px; align-items:center; }
-.hero-split .btn-line { color:var(--brand); } .hero-split .badges li { background:var(--soft); border-color:transparent; color:var(--brand); }
-.hero-pic img { width:100%; aspect-ratio:4/3.4; object-fit:cover; border-radius:calc(var(--r) * 1.6); box-shadow:0 30px 60px rgba(0,0,0,.18); }
-section.blk { padding:clamp(60px,8vw,100px) 0; } .alt { background:var(--soft); }
-.bh { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:34px; flex-wrap:wrap; } .bh p { color:var(--muted); max-width:30em; line-height:1.6; }
-.feats { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-.ft { padding:26px; border-radius:var(--r); background:var(--bg); border:1px solid color-mix(in srgb, var(--ink) 8%, transparent); }
-.alt .ft { background:var(--bg); } .fi { font-size:28px; } .ft b { display:block; font-size:18px; margin-top:14px; } .ft p { color:var(--muted); margin-top:6px; line-height:1.55; font-size:15px; }
-.menu { display:grid; grid-template-columns:1fr 1fr; gap:6px 40px; }
-.mi { display:flex; justify-content:space-between; gap:16px; padding:18px 0; border-bottom:1px dashed color-mix(in srgb, var(--ink) 18%, transparent); }
-.mi b { font-size:17px; } .mi small { display:block; color:var(--muted); margin-top:4px; font-size:14px; } .mi span { font:700 19px/1 var(--head); color:var(--brand); white-space:nowrap; }
-.gal { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; } .gal img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r); transition:transform .4s; } .gal img:hover { transform:scale(1.02); }
-.rvs { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; } .rv { padding:26px; border-radius:var(--r); background:var(--bg); }
-.st { color:#f5b301; letter-spacing:2px; } .rv blockquote { margin-top:12px; line-height:1.6; font-size:16px; } .rv figcaption { margin-top:14px; font-weight:700; color:var(--muted); font-size:14px; }
-.tag { display:inline-block; margin-left:10px; padding:4px 10px; border-radius:999px; background:var(--soft); color:var(--muted); font:600 12px/1.3 var(--body); vertical-align:middle; }
-.visit { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:stretch; }
-.map { position:relative; min-height:300px; border-radius:var(--r); overflow:hidden; background:#e8eaed; }
-.map svg { position:absolute; inset:0; width:100%; height:100%; } .map .pin { position:absolute; left:50%; top:46%; width:40px; height:56px; transform:translate(-50%,-100%); }
-.map a { position:absolute; left:16px; bottom:16px; background:#fff; color:#1a73e8; font:600 14px/1 Arial,sans-serif; padding:12px 16px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,.2); }
-.info { padding:30px; border-radius:var(--r); background:var(--soft); } .info h3 { font:700 26px/1.2 var(--head); }
-.hrs { list-style:none; margin-top:18px; } .hrs li { display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
-.info p { margin-top:16px; color:var(--muted); line-height:1.6; } .info .btn { margin-top:22px; }
-.bk { display:grid; gap:12px; padding:28px; border-radius:var(--r); background:var(--bg); border:1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
-.bk h3 { font:700 24px/1.2 var(--head); } .bk label { display:grid; gap:6px; font-weight:600; font-size:14px; }
-.bk input { min-height:48px; padding:0 14px; border-radius:10px; border:1px solid color-mix(in srgb, var(--ink) 20%, transparent); font:inherit; background:#fff; color:#111; }
-.bk small { color:var(--muted); }
-footer { background:var(--dark); color:#eee; padding:46px 0 30px; } footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px; align-items:center; }
-footer .logo { color:#fff; } .soc { display:flex; gap:12px; } .soc a { width:44px; height:44px; border-radius:12px; background:#fff; display:flex; align-items:center; justify-content:center; }
-.soc img { width:24px; height:24px; }
-.made { width:100%; font-size:13px; opacity:.7; border-top:1px solid rgba(255,255,255,.12); padding-top:18px; } .made a { color:#e2c47c; }
-.float { position:fixed; right:18px; bottom:18px; z-index:20; width:58px; height:58px; border-radius:50%; background:#25d366; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 26px rgba(0,0,0,.3); }
-.float svg { width:30px; height:30px; }
+@font-face { font-family: "Inter"; font-weight: 400; src: url("../_shared/fonts/inter-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("../_shared/fonts/inter-600.woff2") format("woff2"); font-display: swap; }
+:root { --ind: #1b1747; --ind2: #2a2470; --coral: #ff5a5f; --sky: #5ec2ff; --sun: #ffd23f; --bg: #f7f7fb; --card: #fff; --line: #e6e5f0; --muted: #5f5c78; --head: "Poppins", system-ui, sans-serif; }
+body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--ind); }
+h1, h2, h3 { font-family: var(--head); letter-spacing: -.02em; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+header.top { position: sticky; top: 0; z-index: 40; background: var(--ind); color: #fff; transition: box-shadow .3s; }
+header.top.solid { box-shadow: 0 8px 24px rgba(27,23,71,.3); }
+.hbar { display: flex; align-items: center; gap: 12px; min-height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: var(--head); font-weight: 700; font-size: 18px; }
+.logo i { width: 36px; height: 36px; border-radius: 10px; background: var(--coral); display: grid; place-items: center; font-style: normal; transform: rotate(-6deg); }
+.nav { display: none; gap: 22px; margin-left: auto; font-size: 14.5px; color: #c9c6ef; } .nav a:hover { color: #fff; }
+.hb { margin-left: auto; white-space: nowrap; min-height: 44px; padding: 0 14px; border-radius: 11px; background: var(--sun); color: var(--ind); font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; }
 
-@media (max-width:860px) {
-  .nl { display:none; } .hero-split .wrap, .visit { grid-template-columns:1fr; } .feats, .rvs { grid-template-columns:1fr; } .menu { grid-template-columns:1fr; } .gal { grid-template-columns:1fr 1fr; }
-  .acts .btn { flex:1 1 100%; } .hero-full { min-height:auto; padding:80px 0 60px; }
+.hero { position: relative; background: var(--ind); color: #fff; overflow: hidden; padding: 30px 0 0; }
+.doodles { position: absolute; inset: 0; pointer-events: none; font-family: Georgia, serif; font-style: italic; color: rgba(255,255,255,.12); }
+.doodles span { position: absolute; font-size: 22px; animation: drift 9s ease-in-out infinite; }
+@keyframes drift { 50% { transform: translateY(-14px) rotate(4deg); } }
+.hgrid { position: relative; display: grid; gap: 22px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); padding: 6px 12px; border-radius: 999px; }
+.pill i { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 4px rgba(52,211,153,.25); }
+.hero h1 { margin-top: 14px; font-size: clamp(34px, 8vw, 64px); line-height: 1.04; }
+.hero h1 .hl { position: relative; white-space: nowrap; color: var(--sun); }
+.hero h1 .hl svg { position: absolute; left: 0; bottom: -8px; width: 100%; height: 14px; }
+.hero h1 .hl path { stroke: var(--coral); stroke-width: 4; fill: none; stroke-linecap: round; stroke-dasharray: 300; stroke-dashoffset: 300; animation: draw 1s .6s ease forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.hero p { margin-top: 14px; font-size: 16px; color: #d4d1f5; max-width: 520px; }
+.acts { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 13px; font-weight: 700; font-size: 15px; background: var(--coral); color: #fff; font-family: var(--head); box-shadow: 0 10px 26px rgba(255,90,95,.35); transition: transform .15s; }
+.btn:active { transform: scale(.97); } .btn.ghost { background: transparent; border: 1.5px solid rgba(255,255,255,.35); box-shadow: none; }
+.hpic { position: relative; border-radius: 24px 24px 0 0; overflow: hidden; aspect-ratio: 4/3; }
+.hpic img { width: 100%; height: 100%; object-fit: cover; }
+.chip { position: absolute; background: #fff; color: var(--ind); border-radius: 14px; padding: 10px 12px; font-size: 12.5px; font-weight: 600; box-shadow: 0 12px 30px rgba(0,0,0,.25); display: flex; gap: 8px; align-items: center; animation: bob 4s ease-in-out infinite; }
+.chip b { font-family: var(--head); font-size: 18px; } .chip.c1 { left: 12px; top: 12px; } .chip.c2 { right: 12px; bottom: 16px; animation-delay: -2s; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px; }
+.facts div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; }
+.facts b { display: block; font-family: var(--head); font-size: 26px; line-height: 1.1; color: var(--ind2); } .facts span { font-size: 13px; color: var(--muted); }
+
+.sec { padding: 58px 0 0; }
+.k { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--coral); }
+h2 { margin-top: 6px; font-size: clamp(28px, 6vw, 44px); line-height: 1.08; }
+h2 em { font-style: normal; color: var(--coral); }
+.lead { margin-top: 8px; color: var(--muted); max-width: 580px; font-size: 15.5px; }
+.ctabs { margin-top: 18px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; } .ctabs::-webkit-scrollbar { display: none; }
+.ctabs button { flex: none; min-height: 46px; padding: 0 16px; border-radius: 12px; background: var(--card); border: 1.5px solid var(--line); font-family: var(--head); font-weight: 600; font-size: 14px; }
+.ctabs button[aria-selected="true"] { background: var(--ind); color: #fff; border-color: var(--ind); }
+.course { margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px; display: grid; gap: 14px; animation: pop .4s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.99); } }
+.course h3 { font-size: 22px; } .course .tg { font-size: 13px; color: var(--muted); }
+.meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.meta div { background: var(--bg); border-radius: 12px; padding: 10px 12px; } .meta span { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; } .meta b { display: block; font-family: var(--head); font-size: 16px; }
+.course ul { list-style: none; display: grid; gap: 6px; font-size: 14.5px; } .course li::before { content: "→ "; color: var(--coral); font-weight: 700; }
+.course .btn { width: 100%; }
+
+.sch { margin-top: 18px; border-radius: 24px; padding: 20px; background: linear-gradient(135deg, var(--ind), var(--ind2)); color: #fff; }
+.sch label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #c9c6ef; margin-top: 14px; }
+.sch input[type="range"] { width: 100%; margin-top: 10px; accent-color: var(--sun); height: 28px; }
+.sch select { margin-top: 8px; width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; padding: 0 12px; font-size: 16px; }
+.sch select option { color: var(--ind); }
+.sres { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sres div { background: rgba(255,255,255,.08); border-radius: 14px; padding: 12px; } .sres span { font-size: 12px; color: #c9c6ef; } .sres b { display: block; font-family: var(--head); font-size: 26px; }
+.sres .big { grid-column: 1 / -1; background: var(--sun); color: var(--ind); } .sres .big span { color: var(--ind); } .sres .big b { font-size: 34px; }
+.sch .btn { margin-top: 14px; width: 100%; background: #25d366; box-shadow: none; }
+
+.tt-tabs { margin-top: 16px; display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 4px; }
+.tt-tabs button { min-height: 42px; padding: 0 16px; border-radius: 10px; font-weight: 600; font-size: 14px; }
+.tt-tabs button[aria-selected="true"] { background: var(--coral); color: #fff; }
+.tt { margin-top: 12px; overflow-x: auto; border-radius: 18px; border: 1px solid var(--line); background: var(--card); }
+.tt table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 13.5px; }
+.tt th, .tt td { padding: 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.tt th { font-family: var(--head); background: var(--bg); font-size: 12.5px; color: var(--muted); }
+.tt td span { display: inline-block; padding: 4px 8px; border-radius: 8px; font-weight: 600; font-size: 12.5px; }
+.s-p { background: #e0f2fe; color: #075985; } .s-c { background: #fef3c7; color: #92400e; } .s-m { background: #fce7f3; color: #9d174d; } .s-b { background: #dcfce7; color: #166534; } .s-t { background: var(--ind); color: #fff; }
+
+.fac { margin-top: 18px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.fac div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; }
+.fac i { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-style: normal; font-family: var(--head); font-weight: 700; color: #fff; }
+.fac b { display: block; margin-top: 10px; font-family: var(--head); font-size: 15px; } .fac span { font-size: 12.5px; color: var(--muted); }
+.demo { margin-top: 18px; display: grid; gap: 14px; }
+.form { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 20px; }
+.form h3 { font-size: 22px; }
+.f { margin-top: 12px; } .f label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.f input, .f select { margin-top: 6px; width: 100%; min-height: 50px; border-radius: 12px; border: 1.5px solid var(--line); padding: 0 12px; font-size: 16px; background: var(--bg); }
+.form .btn { margin-top: 16px; width: 100%; background: #25d366; box-shadow: none; }
+.form .note { margin-top: 8px; font-size: 12px; color: var(--muted); }
+.side { display: grid; gap: 12px; }
+.side .ph { border-radius: 22px; overflow: hidden; aspect-ratio: 16/10; } .side .ph img { width: 100%; height: 100%; object-fit: cover; }
+.quote { background: var(--ind); color: #fff; border-radius: 22px; padding: 18px; }
+.quote p { font-family: var(--head); font-size: 17px; line-height: 1.4; } .quote small { display: block; margin-top: 8px; color: #c9c6ef; font-size: 12.5px; }
+.visit { margin-top: 18px; display: grid; gap: 12px; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px; font-size: 14.5px; }
+.box h3 { font-size: 20px; }
+.map { position: relative; border-radius: 22px; overflow: hidden; min-height: 220px; background: #ecebf6; }
+.map svg:not(.pin) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map .pin { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -100%); }
+.cb { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.cb a { min-height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+.cb .c1 { background: var(--ind); color: #fff; } .cb .c2 { background: #25d366; color: #fff; }
+footer { margin-top: 58px; background: var(--ind); color: #c9c6ef; padding: 26px 0 96px; font-size: 13px; }
+footer a { color: var(--sun); text-decoration: underline; }
+
+@media (min-width: 780px) {
+  .nav { display: flex; } .hb { margin-left: 8px; }
+  .hero { padding-top: 50px; } .hgrid { grid-template-columns: 1fr 1fr; align-items: end; } .hgrid > div:first-child { padding-bottom: 50px; }
+  .facts { grid-template-columns: repeat(4, 1fr); }
+  .course { grid-template-columns: 1.2fr 1fr; align-items: start; }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .fac { grid-template-columns: repeat(4, 1fr); }
+  .demo { grid-template-columns: 1.1fr 1fr; } .visit { grid-template-columns: 1fr 1.2fr; }
 }
-</style></head>
+</style>
+</head>
 <body>
-<div class="demo-bar">Concept demo website by <a href="../../index.html">Devansh — Your Growth Partner</a> · Bright Path Classes is not a real business · <a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Coaching%20institute%20demo%20website%20%28Bright%20Path%20Classes%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Get a website like this</a></div>
-<nav><div class="wrap"><a class="logo" href="#">Bright Path Classes<small>Classes 9–12 · JEE · NEET</small></a>
-  <div class="nl"><a href="#menu">Courses &amp; batches</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></div>
-  <a class="btn btn-wa btn-sm" href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Coaching%20institute%20demo%20website%20%28Bright%20Path%20Classes%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>WhatsApp</a></div></nav>
-<main>
-<section class="hero hero-split"><div class="wrap"><div><p class="eyebrow">Classes 9–12 · JEE · NEET · Jaipur</p>
-  <h1>New batches start every month.</h1><p class="sub">Small batches, weekly tests and doubt sessions every day. Get the course details on WhatsApp in one tap.</p>
-  <div class="acts"><a class="btn btn-wa" href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Coaching%20institute%20demo%20website%20%28Bright%20Path%20Classes%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>Get course details</a><a class="btn btn-line" href="#menu">See courses</a></div>
-  <ul class="badges"><li>Max 25 students a batch</li><li>Weekly tests</li><li>Daily doubt classes</li></ul></div><div class="hero-pic"><img src="img/5212345.jpg" alt="" /></div></div></section>
-<section class="blk"><div class="wrap"><div class="feats"><div class="ft"><span class="fi">👥</span><b>Small batches</b><p>Every student gets attention.</p></div><div class="ft"><span class="fi">📝</span><b>Weekly tests</b><p>Progress report sent to parents on WhatsApp.</p></div><div class="ft"><span class="fi">❓</span><b>Daily doubt class</b><p>No question goes unanswered.</p></div></div></div></section>
-<section class="blk alt" id="menu"><div class="wrap"><div class="bh"><h2>Courses &amp; batches</h2><p>Prices shown are sample prices for this demo.</p></div><div class="menu"><div class="mi"><div><b>Class 9–10 Foundation</b><small>Maths + Science · Mon/Wed/Fri 4–6 PM</small></div><span>₹2,500/mo</span></div><div class="mi"><div><b>Class 11–12 PCM</b><small>Physics, Chemistry, Maths · 5–8 PM</small></div><span>₹3,500/mo</span></div><div class="mi"><div><b>Class 11–12 PCB</b><small>Physics, Chemistry, Biology · 5–8 PM</small></div><span>₹3,500/mo</span></div><div class="mi"><div><b>JEE Main crash course</b><small>60 days · Weekend + daily tests</small></div><span>₹12,000</span></div><div class="mi"><div><b>NEET crash course</b><small>60 days · Daily MCQ practice</small></div><span>₹12,000</span></div><div class="mi"><div><b>Spoken English</b><small>Weekend batch · 2 hrs</small></div><span>₹1,500/mo</span></div></div></div></section>
-<section class="blk" id="gallery"><div class="wrap"><div class="bh"><h2>Gallery</h2></div><div class="gal"><img src="img/8613089.jpg" alt="" loading="lazy" /><img src="img/5427648.jpg" alt="" loading="lazy" /><img src="img/289737.jpg" alt="" loading="lazy" /></div></div></section>
-<section class="blk alt" id="reviews"><div class="wrap"><div class="bh"><h2>What customers say <span class="tag">sample reviews</span></h2></div><div class="rvs"><figure class="rv"><div class="st">★★★★★</div><blockquote>“The weekly report on WhatsApp keeps us updated.”</blockquote><figcaption>Parent of Class 10 student</figcaption></figure><figure class="rv"><div class="st">★★★★★</div><blockquote>“Doubt classes helped me a lot in Physics.”</blockquote><figcaption>Aman</figcaption></figure><figure class="rv"><div class="st">★★★★★</div><blockquote>“Teachers explain slowly and clearly.”</blockquote><figcaption>Kavya</figcaption></figure></div></div></section>
-<section class="blk" id="visit"><div class="wrap visit">
-  <div class="map" role="img" aria-label="Map"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice"><rect width="600" height="340" fill="#e8eaed"/><rect x="420" y="20" width="150" height="110" rx="14" fill="#c3ecb2"/><rect x="30" y="210" width="170" height="100" rx="14" fill="#c3ecb2"/><path d="M-10 190 L 610 150" stroke="#fff" stroke-width="26"/><path d="M-10 190 L 610 150" stroke="#fde293" stroke-width="12"/><path d="M230 -10 L 270 350" stroke="#fff" stroke-width="20"/><path d="M470 -10 L 440 350" stroke="#fff" stroke-width="16"/></svg>
-    <svg class="pin" viewBox="0 0 24 34"><path fill="#EA4335" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 34 12 34s12-13.5 12-22.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.7" r="4.4" fill="#A50E0E"/></svg>
-    <a href="#visit">Open in Google Maps</a></div>
-  <form class="bk" data-wa="919636396321" data-demo="Bright Path Classes"><h3>Send an enquiry</h3>
-  <label>Name<input name="n" required autocomplete="name" /></label><label>Phone<input name="p" required inputmode="tel" autocomplete="tel" /></label>
-  <label>Preferred day<input name="d" type="date" /></label><button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>Send on WhatsApp</button>
-  <small>Demo form: opens WhatsApp with your details.</small></form>
-</div><div class="wrap" style="margin-top:24px"><div class="info"><h3>Timings</h3><ul class="hrs"><li><span>Mon – Sat</span><b>7:00 AM – 9:00 PM</b></li><li><span>Sunday</span><b>Tests only</b></li></ul><p>Main Market Road, Jaipur (demo address)</p></div></div></section>
-</main>
-<footer><div class="wrap"><a class="logo" href="#">Bright Path Classes<small style="color:#bbb">Classes 9–12 · JEE · NEET</small></a>
-  <div class="soc"><a href="#" aria-label="Instagram"><img src="../../assets/logos/instagram.svg" alt="" /></a><a href="#" aria-label="Facebook"><img src="../../assets/logos/facebook.svg" alt="" /></a><a href="#" aria-label="Google"><img src="../../assets/logos/google-g.svg" alt="" /></a><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Coaching%20institute%20demo%20website%20%28Bright%20Path%20Classes%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." aria-label="WhatsApp"><img src="../../assets/logos/whatsapp.svg" alt="" /></a></div>
-  <p class="made">Concept demo · Bright Path Classes is a fictional business · Photos: Pexels · Website by <a href="../../index.html">Devansh — Your Growth Partner</a></p></div></footer>
-<a class="float" href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Coaching%20institute%20demo%20website%20%28Bright%20Path%20Classes%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg></a>
-<script>
-document.querySelectorAll('form.bk').forEach(f => f.addEventListener('submit', ev => { ev.preventDefault();
-  const d = new FormData(f); const t = `Hi Devansh, I filled the ${f.dataset.demo} demo form. Name: ${d.get('n')}, Phone: ${d.get('p')}${d.get('d') ? ', Day: ' + d.get('d') : ''}. I want a website like this.`;
-  window.open('https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(t), '_blank', 'noopener'); }));
+<div class="demo-bar"><b>SAMPLE</b>Demo website by <a href="../">Devansh — Your Growth Partner</a> · Bright Path Classes is not a real institute · <a class="wa" href="#">Get a website like this</a></div>
+<header class="top"><div class="wrap hbar">
+  <a class="logo" href="#"><i>✦</i>Bright Path</a>
+  <nav class="nav" aria-label="Main"><a href="#courses">Courses</a><a href="#scholarship">Scholarship</a><a href="#timetable">Timetable</a><a href="#visit">Visit</a></nav>
+  <a class="hb" href="#demo">Free demo class</a>
+</div></header>
+
+<section class="hero">
+  <div class="doodles" aria-hidden="true"><span style="left:6%;top:12%">E = mc²</span><span style="left:70%;top:8%;animation-delay:-3s">∫ f(x) dx</span><span style="left:46%;top:44%;animation-delay:-5s">H₂O</span><span style="left:84%;top:52%;animation-delay:-1s">sin²θ + cos²θ = 1</span><span style="left:12%;top:70%;animation-delay:-6s">F = ma</span></div>
+  <div class="wrap hgrid">
+    <div>
+      <span class="pill"><i></i>New batches start every month</span>
+      <h1>Crack JEE &amp; NEET with teachers who <span class="hl">know your name.<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 C80 2, 200 2, 298 8" /></svg></span></h1>
+      <p>Small batches of 30, weekly tests, and a doubt desk open 7 days a week. Classes 8 to 12, JEE, NEET and Boards.</p>
+      <div class="acts"><a class="btn" href="#demo">Book a free demo class</a><a class="btn ghost" href="#scholarship">Check scholarship</a></div>
+    </div>
+    <div class="hpic"><img src="img/class.webp" alt="Students in a Bright Path physics class" fetchpriority="high" />
+      <span class="chip c1">📝 <span><b>Weekly</b><br />test &amp; report</span></span><span class="chip c2">👥 <span><b>30</b> max<br />per batch</span></span></div>
+  </div>
+</section>
+
+<div class="wrap"><div class="facts">
+  <div class="rv"><b data-count="30">0</b><span>students max per batch</span></div>
+  <div class="rv d1"><b data-count="7" data-suf=" days">0</b><span>doubt desk open</span></div>
+  <div class="rv d2"><b data-count="52" data-suf=" tests">0</b><span>in a year-long course</span></div>
+  <div class="rv d3"><b>Monthly</b><span>parent progress meeting</span></div>
+</div></div>
+
+<section class="sec" id="courses"><div class="wrap">
+  <p class="k rv">Courses</p><h2 class="rv">Pick your <em>goal.</em></h2><p class="lead rv">Sample courses, timings and fees for this demo.</p>
+  <div class="ctabs" role="tablist" aria-label="Courses"></div>
+  <div class="cbox"></div>
+</div></section>
+
+<section class="sec"><div class="wrap tools">
+  <div id="scholarship"><p class="k rv">Scholarship</p><h2 class="rv">Good marks? <em>Pay less.</em></h2><p class="lead rv">Move the slider to your last exam percentage and see your scholarship.</p>
+    <div class="sch rv">
+      <label for="sc-c">Course</label><select id="sc-c"></select>
+      <label for="sc-m">Your last exam marks: <b class="mv" style="color:var(--sun)">80%</b></label><input id="sc-m" type="range" min="40" max="100" value="80" />
+      <div class="sres"><div class="big"><span>Your scholarship</span><b class="sp">0%</b></div><div><span>Course fee</span><b class="sf">₹0</b></div><div><span>You pay</span><b class="sy">₹0</b></div></div>
+      <a class="btn sgo" href="#" target="_blank" rel="noopener">Claim on WhatsApp</a>
+    </div></div>
+  <div id="timetable"><p class="k rv">Timetable</p><h2 class="rv">A week at <em>Bright Path.</em></h2><p class="lead rv">Sample JEE batch timetable. Switch batches to compare.</p>
+    <div class="tt-tabs rv" role="tablist"><button type="button" role="tab" aria-selected="true" data-b="m">Morning batch</button><button type="button" role="tab" aria-selected="false" data-b="e">Evening batch</button></div>
+    <div class="tt rv"><table><thead><tr><th>Time</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead><tbody></tbody></table></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <p class="k rv">Faculty</p><h2 class="rv">Teachers, not <em>lecturers.</em></h2>
+  <div class="fac">
+    <div class="rv"><i style="background:#2563eb">RK</i><b>R. K. Sir</b><span>Physics · 14 yrs</span></div>
+    <div class="rv d1"><i style="background:#d97706">SM</i><b>S. M. Ma'am</b><span>Chemistry · 11 yrs</span></div>
+    <div class="rv d2"><i style="background:#db2777">AJ</i><b>A. J. Sir</b><span>Maths · 12 yrs</span></div>
+    <div class="rv d3"><i style="background:#16a34a">NP</i><b>N. P. Ma'am</b><span>Biology · 9 yrs</span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="demo"><div class="wrap">
+  <p class="k rv">Free demo class</p><h2 class="rv">Sit in one class. <em>Then decide.</em></h2>
+  <div class="demo">
+    <form class="form rv" onsubmit="return false">
+      <h3>Book your free demo</h3>
+      <div class="f"><label for="d-n">Student's name</label><input id="d-n" type="text" placeholder="e.g. Ishaan" autocomplete="off" /></div>
+      <div class="f"><label for="d-c">Current class</label><select id="d-c"><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option selected>Class 12</option><option>12th pass (dropper)</option></select></div>
+      <div class="f"><label for="d-g">Goal</label><select id="d-g"><option>JEE Main + Advanced</option><option>NEET</option><option>Foundation (8–10)</option><option>Boards (11–12)</option></select></div>
+      <div class="f"><label for="d-t">Demo slot</label><select id="d-t"><option>Tomorrow, 7 AM (morning batch)</option><option>Tomorrow, 4 PM (evening batch)</option><option>Saturday, 10 AM</option><option>Sunday, 11 AM</option></select></div>
+      <a class="btn go" href="#" target="_blank" rel="noopener">Book on WhatsApp</a><p class="note">Demo form — nothing is stored. It only opens WhatsApp.</p>
+    </form>
+    <div class="side"><div class="ph rv"><img src="img/289737.jpg" alt="Study material and tablet" loading="lazy" /></div>
+      <div class="quote rv"><p>“In my old coaching nobody noticed when I stopped asking doubts. Here R. K. Sir called my father in week two.”</p><small>Class 12 student · sample review</small></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="visit"><div class="wrap">
+  <p class="k rv">Visit us</p><h2 class="rv">Come for a <em>campus tour.</em></h2>
+  <div class="visit">
+    <div class="box rv"><h3>Bright Path Classes</h3><p style="color:var(--muted);margin-top:6px">2nd floor, Gupta Complex, near Bus Stand (demo address)</p><p style="margin-top:10px"><b>Office:</b> 8 AM – 8 PM, all days</p><p><b>AC classrooms · library · CCTV</b></p>
+      <div class="cb"><a class="c1" href="tel:+919636396321">📞 Call</a><a class="c2 wa" href="#">WhatsApp</a></div></div>
+    <div class="map rv d1" role="img" aria-label="Map showing the institute location"><svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice"><rect width="600" height="300" fill="#ecebf6"/><rect x="40" y="30" width="160" height="90" rx="12" fill="#d6f0d4"/><path d="M-10 190 L610 150" stroke="#fff" stroke-width="26"/><path d="M-10 190 L610 150" stroke="#ffe08a" stroke-width="10"/><path d="M360 -10 L330 320" stroke="#fff" stroke-width="18"/></svg><svg class="pin" width="38" height="54" viewBox="0 0 24 34" aria-hidden="true"><path fill="#ff5a5f" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 34 12 34s12-13.5 12-22.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.7" r="4.4" fill="#fff"/></svg></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Sample website made by <a href="../">Devansh — Your Growth Partner</a>. Bright Path Classes is a fictional institute; courses, fees, faculty and reviews are for demonstration only.</div></footer>
+<a class="wa-float wa" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 00-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1012.05 2zm5.4 13.9c-.23.64-1.33 1.23-1.84 1.27-.5.05-.97.23-3.26-.68-2.75-1.08-4.5-3.9-4.63-4.08-.13-.18-1.1-1.47-1.1-2.8 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.47.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.35-.41.47-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.93 1.93 1.22 2.2 1.36.28.14.44.11.6-.07.17-.18.7-.82.9-1.1.18-.27.37-.23.62-.14.25.1 1.6.75 1.87.89.27.14.46.2.52.32.07.11.07.66-.16 1.3z"/></svg></a>
+
+<script type="module">
+import { $, $$, inr, waLinks, reveal, counters, stickyHeader, tabs } from '../_shared/lite.js';
+const msg = waLinks('Coaching institute', 'Bright Path Classes');
+stickyHeader(); reveal(); counters();
+
+const C = [
+  ['jee', 'JEE (Main + Adv)', 'For Class 11, 12 and droppers', '2 years', 'Morning & evening', '₹1,10,000 / yr', '30 students', ['Physics, Chemistry, Maths from basics to Advanced level', 'Weekly part tests, monthly full-length mocks', 'Daily practice sheets and video solutions', 'Mentor call with parents every month'], 110000],
+  ['neet', 'NEET', 'For Class 11, 12 and droppers', '2 years', 'Morning & evening', '₹95,000 / yr', '30 students', ['NCERT-first teaching for Biology, Physics, Chemistry', 'OMR-based weekly tests like the real exam', 'Diagram and revision notes for Biology', 'Doubt desk 7 days a week'], 95000],
+  ['fnd', 'Foundation', 'Class 8, 9 and 10', '1 year', 'Evening', '₹45,000 / yr', '25 students', ['School syllabus + Olympiad and NTSE preparation', 'Mental maths and reasoning', 'Concept labs on Saturdays', 'Board-pattern tests for Class 10'], 45000],
+  ['brd', 'Boards (11–12)', 'Science and Commerce', '1 year', 'Evening', '₹38,000 / yr', '30 students', ['Chapter-wise notes and sample papers', 'Pre-board tests in December', 'Practical file help', 'Last-month revision crash batch'], 38000],
+];
+const tl = $('.ctabs'), box = $('.cbox');
+tl.innerHTML = C.map((c, i) => `<button type="button" role="tab" data-tab="${c[0]}" aria-selected="${i === 0}">${c[1]}</button>`).join('');
+const show = id => { const [, n, tg, dur, bt, fee, size, li] = C.find(c => c[0] === id);
+  box.innerHTML = `<div class="course"><div><h3>${n}</h3><p class="tg">${tg}</p><div class="meta" style="margin-top:12px"><div><span>Duration</span><b>${dur}</b></div><div><span>Batches</span><b>${bt}</b></div><div><span>Fee</span><b>${fee}</b></div><div><span>Batch size</span><b>${size}</b></div></div></div>
+  <div><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul><a class="btn" style="margin-top:14px" href="${msg(`Demo enquiry: ${n} course.`)}" target="_blank" rel="noopener">Ask about ${n}</a></div></div>`; };
+tabs(tl, show); show('jee');
+
+// scholarship
+const sel = $('#sc-c'); sel.innerHTML = C.map((c, i) => `<option value="${i}">${c[1]}</option>`).join('');
+const pct = m => m >= 95 ? 50 : m >= 90 ? 40 : m >= 85 ? 30 : m >= 75 ? 20 : m >= 60 ? 10 : 0;
+function sch() { const c = C[+sel.value], m = +$('#sc-m').value, p = pct(m), pay = c[8] * (1 - p / 100);
+  $('.mv').textContent = m + '%'; $('.sp').textContent = p + '%'; $('.sf').textContent = inr(c[8]); $('.sy').textContent = inr(pay);
+  $('.sgo').href = msg(`Demo scholarship check: ${c[1]}, ${m}% marks → ${p}% scholarship (pay ${inr(pay)}).`); }
+sel.addEventListener('change', sch); $('#sc-m').addEventListener('input', sch); sch();
+
+// timetable
+const TT = { m: ['7:00 – 8:30', '8:45 – 10:15', '10:30 – 11:15'], e: ['3:30 – 5:00', '5:15 – 6:45', '7:00 – 7:45'] };
+const G = [['p', 'c', 'm', 'p', 'c', 't'], ['m', 'p', 'c', 'm', 'p', 't'], ['b', 'b', 'b', 'b', 'b', 'b']];
+const L = { p: ['s-p', 'Physics'], c: ['s-c', 'Chemistry'], m: ['s-m', 'Maths'], b: ['s-b', 'Doubt desk'], t: ['s-t', 'Weekly test'] };
+const tb = $('.tt tbody');
+const drawTT = k => { tb.innerHTML = TT[k].map((t, r) => `<tr><td><b>${t}</b></td>${G[r].map(s => `<td><span class="${L[s][0]}">${L[s][1]}</span></td>`).join('')}</tr>`).join(''); };
+$$('.tt-tabs button').forEach(b => b.addEventListener('click', () => { $$('.tt-tabs button').forEach(x => x.setAttribute('aria-selected', x === b)); drawTT(b.dataset.b); }));
+drawTT('m');
+
+// demo booking
+const upd = () => { const n = $('#d-n').value.trim(); $('.go').href = msg(`Demo class booking: ${n || 'a student'}, ${$('#d-c').value}, goal ${$('#d-g').value}, slot ${$('#d-t').value}.`); };
+['#d-n', '#d-c', '#d-g', '#d-t'].forEach(s => $(s).addEventListener('input', upd)); upd();
 </script>
-</body></html>
+</body>
+</html>
