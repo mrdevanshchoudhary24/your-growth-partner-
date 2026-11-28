@@ -295,6 +295,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(poin
 '''
 
 if __name__ == '__main__':
-    for s in SITES:
+    for s in [x for x in SITES if x['id'] != 'gym']:  # gym is hand-built 3D (samples/gym/index.html)
         d = os.path.join(ROOT, s['id']); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w').write(page(s)); print('built', s['id'])

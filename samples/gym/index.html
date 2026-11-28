@@ -1,162 +1,494 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Iron Republic — Fitness Club (concept demo)</title><meta name="robots" content="noindex" />
-<meta name="description" content="Concept demo website for a fitness club, designed by Devansh — Your Growth Partner. Not a real business." />
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Iron Republic — Fitness Club (concept demo)</title>
+<meta name="robots" content="noindex" />
+<meta name="description" content="Concept demo website for a gym, designed by Devansh — Your Growth Partner. Iron Republic is not a real business." />
 <meta name="theme-color" content="#0b0d0a" />
 <style>
-@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; src: url("../_shared/fonts/inter-400.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Inter"; font-weight: 600; font-style: normal; src: url("../_shared/fonts/inter-600.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Inter"; font-weight: 700; font-style: normal; src: url("../_shared/fonts/inter-700.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Anton"; font-weight: 400; font-style: normal; src: url("../_shared/fonts/anton-400.woff2") format("woff2"); font-display: swap; }
-:root { --bg:#0b0d0a; --band:#c6ff3d; --text:#f2f5ec; --accent:#c6ff3d; --soft:#121510; --ink:#f2f5ec; --muted:#a2a993; --card:#171b14;
-  --head:"Anton", Georgia, serif; --body:"Inter", system-ui, sans-serif; --ease:cubic-bezier(.2,.7,.2,1); }
-* { box-sizing:border-box; margin:0; padding:0; } html { scroll-behavior:smooth; }
-body { font-family:var(--body); color:var(--ink); background:var(--soft); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-a { color:inherit; text-decoration:none; } img { display:block; max-width:100%; }
-.wrap { max-width:1240px; margin:0 auto; padding:0 clamp(18px,4vw,48px); }
-.demo { position:relative; z-index:30; background:#111; color:#eee; font:500 12.5px/1.4 system-ui,sans-serif; text-align:center; padding:8px 12px; } .demo a { color:#e2c47c; text-decoration:underline; }
+@font-face { font-family: "Anton"; src: url("../_shared/fonts/anton-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Inter"; font-weight: 400; src: url("../_shared/fonts/inter-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("../_shared/fonts/inter-600.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Inter"; font-weight: 700; src: url("../_shared/fonts/inter-700.woff2") format("woff2"); font-display: swap; }
+:root { --bg: #0a0c09; --lime: #c6ff3d; --text: #eef2e6; --muted: #8d9583; --line: rgba(238,242,230,.12); --head: "Anton", Impact, sans-serif; --body: "Inter", system-ui, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html.lenis, html.lenis body { height: auto; }
+body { background: var(--bg); color: var(--text); font-family: var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--lime); color: #000; }
+
+/* fixed layers */
+#gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.grain { position: fixed; inset: -50%; z-index: 40; pointer-events: none; opacity: .07; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); animation: grain 1s steps(6) infinite; }
+@keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-4%)} 60%{transform:translate(-4%,3%)} 80%{transform:translate(3%,1%)} 100%{transform:translate(0,0)} }
+.vignette { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0,0,0,.75)); }
+
+.demo { position: relative; z-index: 50; background: #000; color: #ddd; font: 500 12.5px/1.4 system-ui, sans-serif; text-align: center; padding: 8px 12px; }
+.demo a { color: var(--lime); text-decoration: underline; }
+
+/* loader */
+.loader { position: fixed; inset: 0; z-index: 100; background: #050604; display: flex; align-items: flex-end; justify-content: space-between; padding: 4vw; }
+.loader .n { font: 400 clamp(90px, 18vw, 260px)/.8 var(--head); color: var(--lime); }
+.loader .t { font: 600 12px/1.4 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); text-align: right; }
+.loader .bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--lime); }
+
+/* nav */
+nav.top { position: fixed; z-index: 30; left: 0; right: 0; top: 34px; display: flex; align-items: center; justify-content: space-between; padding: 18px clamp(18px, 4vw, 48px); mix-blend-mode: normal; transition: top .3s; }
+nav.top.stuck { top: 0; background: linear-gradient(rgba(10,12,9,.85), rgba(10,12,9,0)); }
+.logo { font: 400 22px/1 var(--head); letter-spacing: .04em; display: flex; align-items: center; gap: 10px; }
+.logo i { width: 10px; height: 10px; background: var(--lime); transform: rotate(45deg); box-shadow: 0 0 16px var(--lime); }
+nav.top .links { display: flex; gap: 34px; font: 600 12px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; }
+nav.top .links a { opacity: .7; transition: opacity .2s, color .2s; } nav.top .links a:hover { opacity: 1; color: var(--lime); }
+.btn { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 22px; border-radius: 999px; font: 700 13px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; background: var(--lime); color: #0a0c09; box-shadow: 0 0 0 rgba(198,255,61,0); transition: box-shadow .3s; will-change: transform; }
+.btn:hover { box-shadow: 0 0 40px rgba(198,255,61,.45); }
+.btn svg { width: 18px; height: 18px; }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.btn.ghost:hover { border-color: var(--lime); color: var(--lime); box-shadow: none; }
+
+main { position: relative; z-index: 3; }
+.kick { font: 600 12px/1 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--lime); display: flex; align-items: center; gap: 12px; }
+.kick::before { content: ""; width: 28px; height: 1px; background: var(--lime); }
+h2 { font: 400 clamp(48px, 7vw, 112px)/.92 var(--head); text-transform: uppercase; letter-spacing: .005em; }
+h2 em { font-style: normal; color: var(--lime); }
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; }
+.split .w > span { display: inline-block; will-change: transform; }
+
 /* hero */
-.hero { position:relative; min-height:max(640px, calc(100svh - 34px)); background:var(--bg); color:var(--text); overflow:hidden; display:flex; flex-direction:column; }
-.top { position:relative; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px clamp(18px,4vw,48px); }
-.logo { display:flex; align-items:center; gap:10px; font:600 15px/1 var(--body); letter-spacing:.14em; text-transform:uppercase; }
-.logo i { font-style:normal; width:34px; height:34px; border-radius:50%; border:1.5px solid currentColor; display:flex; align-items:center; justify-content:center; font-size:15px; letter-spacing:0; }
-.top nav { display:flex; gap:34px; font:500 13px/1 var(--body); letter-spacing:.16em; text-transform:uppercase; opacity:.85; }
-.top nav a:hover { color:var(--accent); }
-.pill { display:inline-flex; align-items:center; gap:9px; min-height:44px; padding:0 20px; border-radius:999px; font:600 14px/1 var(--body); background:#25d366; color:#fff; transition:transform .2s, box-shadow .2s; box-shadow:0 10px 24px rgba(0,0,0,.18); }
-.pill:hover { transform:translateY(-2px); } .pill svg { width:19px; height:19px; }
-.stage { position:relative; flex:1; display:flex; align-items:center; justify-content:center; }
-.shape { position:absolute; left:0; right:0; bottom:0; width:100%; height:46%; z-index:0; }
-.shape.full { top:0; height:100%; }
-.petals i { position:absolute; border-radius:50%; filter:blur(30px); opacity:.65; }
-.petals i:nth-child(1) { width:520px; height:520px; left:-120px; top:-80px; background:#fff; }
-.petals i:nth-child(2) { width:460px; height:460px; right:-100px; bottom:-120px; background:#c6ff3d; }
-.petals i:nth-child(3) { width:300px; height:300px; left:40%; top:20%; background:#ffe9e2; }
-.words { position:relative; z-index:2; width:100%; display:flex; justify-content:center; gap:min(33vw,500px); align-items:center; padding:0 clamp(10px,3vw,40px); font:600 clamp(76px,10.6vw,190px)/.9 var(--head); letter-spacing:-.02em;  pointer-events:none; }
-.words { font-weight:400; letter-spacing:.01em; text-transform:uppercase; font-style:normal; } .words span:last-child { color:transparent; -webkit-text-stroke:2px var(--accent); }
-.obj { position:absolute; z-index:3; left:50%; top:50%; width:min(35vw, 508px); transform:translate(-50%,-52%); filter:drop-shadow(0 40px 50px rgba(0,0,0,.35)); }
-.obj img { width:100%; }
-.foot { position:relative; z-index:5; display:grid; grid-template-columns:1fr auto 1fr; align-items:end; gap:24px; padding:0 clamp(18px,4vw,48px) 30px; }
-.foot p { max-width:300px; font:400 14.5px/1.6 var(--body); opacity:.9; }
-.stat { justify-self:end; text-align:right; } .stat b { display:block; font:600 clamp(40px,4.4vw,64px)/1 var(--head); color:var(--accent);  }
-.stat span { font:500 11.5px/1.4 var(--body); letter-spacing:.18em; text-transform:uppercase; opacity:.8; }
+.hero { position: relative; height: 100svh; min-height: 640px; overflow: hidden; }
+.crack { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.crack path { fill: none; stroke: var(--lime); stroke-width: 2.2; filter: drop-shadow(0 0 6px var(--lime)) drop-shadow(0 0 18px rgba(198,255,61,.6)); stroke-linecap: round; stroke-linejoin: round; }
+.hero .words { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(16px, 3.5vw, 56px); font: 400 clamp(110px, 20vw, 330px)/.8 var(--head); letter-spacing: -.005em; pointer-events: none; }
+.hero .words .b { color: transparent; -webkit-text-stroke: 2px var(--lime); }
+.hero .words .ch { display: inline-block; }
+.hero .foot { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 24px; padding: 0 clamp(18px, 4vw, 48px) 34px; }
+.hero .foot p { max-width: 320px; font-size: 15px; line-height: 1.6; color: #c9cfbf; }
+.hero .scroll { justify-self: end; font: 600 11px/1 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 12px; }
+.hero .scroll span { width: 1px; height: 46px; background: linear-gradient(var(--lime), transparent); animation: sc 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes sc { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* anatomy (sticky) */
+.anat { position: relative; height: 420vh; }
+.anat .stick { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.anat .copy { position: absolute; left: clamp(18px, 6vw, 96px); top: 50%; transform: translateY(-50%); width: min(430px, 40vw); }
+.anat .copy h2 { margin-top: 18px; }
+.anat .copy p { margin-top: 20px; color: var(--muted); line-height: 1.65; font-size: 15.5px; }
+.prog { margin-top: 30px; display: flex; gap: 26px; }
+.prog div b { display: block; font: 400 40px/1 var(--head); }
+.prog div span { font: 600 10.5px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.rail { position: absolute; right: clamp(14px, 2.4vw, 34px); top: 50%; transform: translateY(-50%); width: 2px; height: 180px; background: var(--line); }
+.rail i { position: absolute; left: 0; top: 0; width: 100%; height: 0; background: var(--lime); box-shadow: 0 0 12px var(--lime); }
+.tag { position: absolute; left: 0; top: 0; z-index: 4; display: flex; align-items: center; opacity: 0; pointer-events: none; }
+.tag .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--lime); background: #0a0c09; box-shadow: 0 0 14px var(--lime); flex: none; transform: translateX(-6px); }
+.tag .ln { height: 1px; width: 0; background: linear-gradient(90deg, var(--lime), rgba(198,255,61,.25)); }
+.tag .lb { padding-left: 14px; width: 250px; }
+.tag .lb small { font: 600 10.5px/1 var(--body); letter-spacing: .24em; color: var(--lime); }
+.tag .lb b { display: block; margin-top: 6px; font: 400 22px/1.05 var(--head); letter-spacing: .03em; text-transform: uppercase; }
+.tag .lb p { margin-top: 6px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+/* stats */
+.stats { position: relative; min-height: 120vh; display: flex; align-items: center; }
+.stats .in { margin-left: auto; width: min(620px, 52vw); padding-right: clamp(18px, 6vw, 96px); }
+.stats .grid { margin-top: 42px; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.stats .grid div { padding: 26px 0 24px; border-bottom: 1px solid var(--line); }
+.stats .grid div:nth-child(odd) { padding-right: 20px; border-right: 1px solid var(--line); }
+.stats .grid div:nth-child(even) { padding-left: 26px; }
+.stats .grid b { display: block; font: 400 clamp(54px, 6vw, 84px)/1 var(--head); color: var(--lime); }
+.stats .grid span { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
+
 /* marquee */
-.mq { background:var(--accent); color:#0b0d0a; overflow:hidden; white-space:nowrap; }
-.mq div { display:inline-block; padding:16px 0; font:600 15px/1 var(--body); letter-spacing:.14em; text-transform:uppercase; animation:mq 32s linear infinite; }
-.mq i { font-style:normal; margin:0 22px; opacity:.6; }
-@keyframes mq { to { transform:translateX(-50%); } }
-/* sections */
-.sec { padding:clamp(70px,9vw,120px) 0; }
-.kick { font:600 12px/1 var(--body); letter-spacing:.22em; text-transform:uppercase; color:var(--accent);  }
-h2 { font:600 clamp(36px,4.6vw,66px)/1.02 var(--head); margin-top:16px; letter-spacing:-.01em;  }
-h2 { font-weight:400; text-transform:uppercase; letter-spacing:.01em; }
-.story { display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(30px,6vw,90px); align-items:center; }
-.story p.lead { font:400 18px/1.7 var(--body); color:var(--muted); margin-top:20px; max-width:34em; }
-.story ul { list-style:none; margin-top:26px; display:grid; gap:12px; }
-.story li { display:flex; gap:12px; align-items:center; font:600 15.5px/1.4 var(--body); }
-.story li::before { content:""; width:22px; height:22px; border-radius:50%; flex:none; background:var(--accent) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/14px no-repeat; }
-.story-vis { position:relative; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 50% 45%, var(--card) 0%, color-mix(in srgb, var(--bg) 22%, var(--soft)) 70%); display:flex; align-items:center; justify-content:center; }
-.story-vis img { width:82%; filter:drop-shadow(0 30px 40px rgba(0,0,0,.25)); }
-.products { background:color-mix(in srgb, var(--bg) 10%, var(--soft)); }
-.ph { display:flex; justify-content:space-between; align-items:end; gap:20px; flex-wrap:wrap; margin-bottom:40px; }
-.ph p { color:var(--muted); max-width:28em; line-height:1.6; }
-.grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
-.pc { background:var(--card); border-radius:24px; overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,.08); transition:transform .3s var(--ease), box-shadow .3s; display:flex; flex-direction:column; }
-.pc:hover { transform:translateY(-4px); box-shadow:0 26px 50px rgba(0,0,0,.14); }
-.pc-img { aspect-ratio:1/.8; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 22%, var(--card)), var(--card) 70%); padding:18px; }
-.pc-img img { max-height:100%; object-fit:contain; transition:transform .5s var(--ease); } .pc:hover .pc-img img { transform:scale(1.05) rotate(-2deg); }
-.pc-mark { font-size:64px; color:var(--accent); }
-.pc-b { padding:20px 20px 22px; display:flex; flex-direction:column; flex:1; }
-.pc h3 { font:600 21px/1.2 var(--head);  } .pc h3 { font-weight:400; text-transform:uppercase; letter-spacing:.02em; }
-.pc p { color:var(--muted); font-size:14px; margin-top:6px; line-height:1.5; }
-.pc-f { display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:16px; } .pc-f b { font:700 19px/1 var(--body); }
-.pc-f a { font:600 13.5px/1 var(--body); color:var(--accent);  min-height:40px; display:inline-flex; align-items:center; }
-.steps { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:46px; border-top:1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
-.steps li { padding:28px 24px 0 0; } .steps span { font:600 46px/1 var(--head); color:var(--accent);  }
-.steps h3 { font:600 20px/1.2 var(--body); margin-top:14px; } .steps p { color:var(--muted); margin-top:6px; font-size:14.5px; line-height:1.5; }
-.quote { background:var(--bg); color:var(--text); text-align:center; }
-.quote blockquote { font:600 clamp(28px,3.6vw,50px)/1.2 var(--head); max-width:900px; margin:18px auto 0;  }
-.quote cite { display:block; margin-top:22px; font:500 13px/1 var(--body); letter-spacing:.18em; text-transform:uppercase; font-style:normal; opacity:.8; }
-.quote .tag { display:inline-block; padding:6px 12px; border-radius:999px; border:1px solid currentColor; font:600 11px/1 var(--body); letter-spacing:.14em; text-transform:uppercase; opacity:.7; }
-.visit { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-.vc { border-radius:28px; padding:clamp(28px,4vw,48px); background:var(--card); box-shadow:0 18px 40px rgba(0,0,0,.08); }
-.vc h2 { margin-top:10px; font-size:clamp(32px,3.6vw,52px); } .vc p { color:var(--muted); margin-top:14px; line-height:1.6; }
-.vc .pill { margin-top:26px; min-height:54px; padding:0 26px; font-size:15.5px; }
-.map { position:relative; border-radius:28px; overflow:hidden; min-height:320px; background:#e8eaed; }
-.map svg { position:absolute; inset:0; width:100%; height:100%; } .map .pin { position:absolute; left:50%; top:48%; width:42px; height:60px; transform:translate(-50%,-100%); }
-.map span { position:absolute; left:18px; bottom:18px; background:#fff; color:#1a73e8; font:600 14px/1 Arial,sans-serif; padding:12px 16px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,.2); }
-footer { background:var(--bg); color:var(--text); padding:40px 0 28px; }
-footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px; align-items:center; }
-footer small { width:100%; opacity:.6; font-size:12.5px; border-top:1px solid color-mix(in srgb, var(--text) 18%, transparent); padding-top:16px; } footer small a { color:var(--accent); }
-.soc { display:flex; gap:10px; } .soc a { width:44px; height:44px; border-radius:12px; background:#fff; display:flex; align-items:center; justify-content:center; } .soc img { width:22px; height:22px; }
-.float { opacity:0; pointer-events:none; transition:opacity .3s; position:fixed; right:18px; bottom:18px; z-index:20; width:58px; height:58px; border-radius:50%; background:#25d366; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 26px rgba(0,0,0,.3); } .float svg { width:30px; height:30px; }
-body { background:var(--soft); color:var(--ink); } .products { background:#0e110c; } .vc, .pc { box-shadow:none; border:1px solid rgba(255,255,255,.08); } .map { filter:grayscale(.3) brightness(.85); }
-/* motion */
-@media (prefers-reduced-motion: no-preference) {
-  .obj { animation:in 1.2s var(--ease) both .15s; } .obj img { animation:float 6s ease-in-out infinite 1.4s; }
-  .words span { animation:wd 1s var(--ease) both; } .words span:last-child { animation-delay:.12s; }
-  .js .rise { opacity:0; transform:translateY(26px); } .js .rise.in { opacity:1; transform:none; transition:opacity .8s var(--ease), transform .8s var(--ease); }
-  .shape { animation:sh 1.4s var(--ease) both; }
+.mq { position: relative; padding: 40px 0; overflow: hidden; border-block: 1px solid var(--line); background: rgba(10,12,9,.7); backdrop-filter: blur(6px); }
+.mq .row { display: flex; white-space: nowrap; font: 400 clamp(70px, 10vw, 150px)/1 var(--head); text-transform: uppercase; will-change: transform; }
+.mq .row span { padding-right: .4em; }
+.mq .row span:nth-child(even) { color: transparent; -webkit-text-stroke: 1.5px var(--lime); }
+
+/* plans */
+.plans { position: relative; padding: clamp(90px, 12vw, 160px) clamp(18px, 6vw, 96px); background: linear-gradient(rgba(10,12,9,.0), rgba(10,12,9,.92) 22%); }
+.plans .hd { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; }
+.plans .hd p { max-width: 360px; color: var(--muted); line-height: 1.6; }
+.cards { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; perspective: 1200px; }
+.card { position: relative; border-radius: 26px; padding: 34px 30px 30px; background: linear-gradient(160deg, #151912, #0d100b); border: 1px solid var(--line); transform-style: preserve-3d; transition: border-color .3s; overflow: hidden; }
+.card::after { content: ""; position: absolute; inset: 0; background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(198,255,61,.13), transparent 45%); pointer-events: none; }
+.card:hover { border-color: rgba(198,255,61,.5); }
+.card.hot { border-color: rgba(198,255,61,.55); background: linear-gradient(160deg, #1b2312, #0d100b); }
+.card .badge { position: absolute; top: 22px; right: 22px; font: 700 10.5px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; background: var(--lime); color: #000; padding: 7px 10px; border-radius: 999px; }
+.card h3 { font: 400 30px/1 var(--head); letter-spacing: .03em; text-transform: uppercase; transform: translateZ(30px); }
+.card .price { margin-top: 22px; font: 400 64px/1 var(--head); transform: translateZ(50px); }
+.card .price small { font: 500 14px/1 var(--body); color: var(--muted); margin-left: 6px; }
+.card ul { list-style: none; margin-top: 24px; display: grid; gap: 12px; transform: translateZ(20px); }
+.card li { display: flex; gap: 10px; font-size: 14.5px; color: #cfd5c6; }
+.card li::before { content: "+"; color: var(--lime); font-weight: 700; }
+.card .btn { margin-top: 30px; width: 100%; justify-content: center; transform: translateZ(40px); }
+.note { margin-top: 22px; font-size: 13px; color: var(--muted); }
+
+/* review */
+.review { position: relative; padding: clamp(90px, 12vw, 170px) clamp(18px, 6vw, 96px); text-align: center; background: rgba(10,12,9,.92); }
+.review .tagline { display: inline-block; font: 600 11px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px; color: var(--muted); }
+.review blockquote { margin: 30px auto 0; max-width: 1050px; font: 400 clamp(40px, 5.6vw, 88px)/1 var(--head); text-transform: uppercase; }
+.review blockquote .wd { display: inline-block; opacity: .12; transition: none; }
+.review cite { display: block; margin-top: 28px; font: 600 12px/1 var(--body); letter-spacing: .3em; text-transform: uppercase; font-style: normal; color: var(--lime); }
+
+/* cta */
+.cta { position: relative; height: 100vh; min-height: 680px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 15vh; text-align: center; overflow: hidden; }
+.cta h2 { font-size: clamp(64px, 9.5vw, 160px); position: relative; z-index: 2; }
+.cta p { position: relative; z-index: 2; margin-top: 18px; color: #c9cfbf; max-width: 460px; line-height: 1.6; }
+.cta .btn { position: relative; z-index: 2; margin-top: 30px; min-height: 62px; padding: 0 34px; font-size: 14px; }
+.cta .info { position: absolute; left: 0; right: 0; bottom: 30px; z-index: 2; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 0 clamp(18px, 4vw, 48px); font-size: 13px; color: var(--muted); }
+
+footer { position: relative; z-index: 3; background: #050604; padding: 60px clamp(18px, 4vw, 48px) 26px; overflow: hidden; }
+footer .big { font: 400 clamp(80px, 17vw, 280px)/.8 var(--head); color: transparent; -webkit-text-stroke: 1px rgba(198,255,61,.35); white-space: nowrap; text-align: center; }
+footer .row { margin-top: 34px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
+footer .row a { color: var(--lime); }
+
+.float { position: fixed; right: 18px; bottom: 18px; z-index: 35; width: 58px; height: 58px; border-radius: 50%; background: #25d366; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.float.on { opacity: 1; pointer-events: auto; } .float svg { width: 30px; height: 30px; }
+.cursor { position: fixed; left: 0; top: 0; z-index: 60; width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1px solid var(--lime); border-radius: 50%; pointer-events: none; mix-blend-mode: difference; transition: width .25s, height .25s, margin .25s, background .25s; }
+.cursor.big { width: 80px; height: 80px; margin: -40px 0 0 -40px; background: rgba(198,255,61,.15); }
+@media (pointer: coarse) { .cursor { display: none; } }
+
+@media (max-width: 900px) {
+  nav.top .links { display: none; }
+  .hero .words { flex-direction: column; justify-content: center; gap: 46vw; font-size: clamp(96px, 30vw, 190px); }
+  .hero .foot { grid-template-columns: 1fr; } .hero .scroll { display: none; }
+  .anat .copy { top: auto; bottom: 26px; transform: none; width: auto; right: 18px; }
+  .anat .copy h2 { font-size: 46px; } .anat .copy p { display: none; } .prog { margin-top: 16px; }
+  .tag .lb { width: 150px; padding-left: 8px; } .tag .lb p { display: none; } .tag .lb b { font-size: 17px; }
+  .stats { align-items: flex-end; padding-bottom: 60px; } .stats .in { width: auto; padding: 0 18px; }
+  .cards { grid-template-columns: 1fr; }
 }
-@keyframes in { from { opacity:0; transform:translate(-50%,-40%) scale(.85) rotate(-6deg); } to { opacity:1; transform:translate(-50%,-52%); } }
-@keyframes float { 0%,100% { transform:translateY(0) rotate(0); } 50% { transform:translateY(-14px) rotate(1.2deg); } }
-@keyframes wd { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:none; } }
-@keyframes sh { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:none; } }
-@media (max-width:900px) {
-  .top nav { display:none; }
-  .stage { flex-direction:column; padding:20px 0; min-height:520px; }
-  .words { flex-direction:column; gap:min(62vw,360px); font-size:clamp(64px,19vw,120px); text-align:center; }
-  .obj { width:min(86vw,460px); }
-  .foot { grid-template-columns:1fr; text-align:left; } .foot .pill { justify-self:start; } .stat { justify-self:start; text-align:left; }
-  .story, .visit { grid-template-columns:1fr; } .grid { grid-template-columns:1fr 1fr; } .steps { grid-template-columns:1fr 1fr; gap:10px; }
-}
-@media (max-width:520px) { .grid { grid-template-columns:1fr; } .logo b { display:none; } }
+@media (prefers-reduced-motion: reduce) { .grain, .hero .scroll span { animation: none; } }
 </style>
-<script>document.documentElement.classList.add('js');</script></head>
+</head>
 <body>
-<div class="demo">Concept demo by <a href="../../index.html">Devansh — Your Growth Partner</a> · Iron Republic is not a real business · <a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Fitness%20Club%20demo%20website%20%28Iron%20Republic%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Get a website like this</a></div>
-<header class="hero">
-  <div class="top"><a class="logo" href="#"><i>▲</i><b>Iron Republic</b></a>
-    <nav aria-label="Main"><a href="#story">Plans</a><a href="#products">Coaches</a><a href="#visit">Visit</a></nav>
-    <a class="pill" href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Fitness%20Club%20demo%20website%20%28Iron%20Republic%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>Claim free trial</a></div>
-  <div class="stage"><svg class="shape full" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><path d="M200 0 L-100 900" stroke="#c6ff3d" stroke-opacity=".10" stroke-width="40"/><path d="M360 0 L60 900" stroke="#c6ff3d" stroke-opacity=".10" stroke-width="40"/><path d="M520 0 L220 900" stroke="#c6ff3d" stroke-opacity=".10" stroke-width="40"/><path d="M680 0 L380 900" stroke="#c6ff3d" stroke-opacity=".10" stroke-width="40"/><path d="M840 0 L540 900" stroke="#c6ff3d" stroke-opacity=".10" stroke-width="40"/><path d="M1000 0 L700 900" stroke="#c6ff3d" stroke-opacity=".10" stroke-width="40"/><path d="M1160 0 L860 900" stroke="#c6ff3d" stroke-opacity=".10" stroke-width="40"/><path d="M1320 0 L1020 900" stroke="#c6ff3d" stroke-opacity=".10" stroke-width="40"/><path d="M1480 0 L1180 900" stroke="#c6ff3d" stroke-opacity=".10" stroke-width="40"/><path d="M1640 0 L1340 900" stroke="#c6ff3d" stroke-opacity=".10" stroke-width="40"/><path d="M1800 0 L1500 900" stroke="#c6ff3d" stroke-opacity=".10" stroke-width="40"/></svg>
-    <h1 class="words"><span>LIFT</span><span>HARD</span></h1>
-    <div class="obj"><img src="img/hero.webp" alt="Iron Republic — Fitness Club" fetchpriority="high" /></div>
-  </div>
-  <div class="foot"><p>Strength floor, cardio deck and coaches who actually correct your form. Your first day is on us.</p><a class="pill" href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Fitness%20Club%20demo%20website%20%28Iron%20Republic%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>Claim free trial</a><div class="stat"><b>5 AM</b><span>Doors open</span></div></div>
-</header>
-<div class="mq" aria-hidden="true"><div>Free trial day <i>✦</i> Certified coaches <i>✦</i> Diet plan included <i>✦</i> Open 5 AM – 11 PM <i>✦</i> Free trial day <i>✦</i> Certified coaches <i>✦</i> Diet plan included <i>✦</i> Open 5 AM – 11 PM <i>✦</i> </div></div>
+<div class="loader" aria-hidden="true"><div class="n">0</div><div class="t">Iron Republic<br />Loading the floor</div><div class="bar"></div></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<div class="demo">Concept demo by <a href="../../index.html">Devansh — Your Growth Partner</a> · Iron Republic is not a real business · <a class="wa" href="#" target="_blank" rel="noopener">Get a website like this</a></div>
+
+<nav class="top" aria-label="Main">
+  <a class="logo" href="#"><i></i>IRON REPUBLIC</a>
+  <div class="links"><a href="#program">Program</a><a href="#plans">Plans</a><a href="#visit">Visit</a></div>
+  <a class="btn mag wa" href="#" target="_blank" rel="noopener">Free trial</a>
+</nav>
+
 <main>
-<section class="sec" id="story"><div class="wrap story">
-  <div class="rise"><p class="kick">Plans</p><h2>No mirrors-only workouts. Real progress.</h2><p class="lead">Every member gets a starting assessment, a written plan and a coach who checks in every week. We track your lifts so you can see the numbers go up.</p><ul><li>Personal plan from day one</li><li>Strength, cardio &amp; functional zones</li><li>Monthly body analysis</li></ul></div>
-  <div class="story-vis rise"><img src="img/alt1.webp" alt="" loading="lazy" /></div>
-</div>
-<div class="wrap"><ol class="steps"><li class="rise"><span>01</span><h3>Trial</h3><p>One free day</p></li><li class="rise"><span>02</span><h3>Assess</h3><p>Body &amp; strength check</p></li><li class="rise"><span>03</span><h3>Plan</h3><p>Written plan + diet</p></li><li class="rise"><span>04</span><h3>Track</h3><p>Weekly check-ins</p></li></ol></div></section>
-<section class="sec products" id="products"><div class="wrap">
-  <div class="ph rise"><div><p class="kick">Coaches</p><h2>Membership</h2></div><p>Prices in this demo are sample prices. Order anything on WhatsApp.</p></div>
-  <div class="grid"><article class="pc rise"><div class="pc-img"><span class="pc-mark">▲</span></div>
-      <div class="pc-b"><h3>Monthly</h3><p>Full gym access</p><div class="pc-f"><b>₹1,500</b><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Fitness%20Club%20demo%20website%20%28Iron%20Republic%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Join →</a></div></div></article><article class="pc rise"><div class="pc-img"><img src="img/alt1.webp" alt="" loading="lazy" /></div>
-      <div class="pc-b"><h3>Quarterly</h3><p>Access + diet plan</p><div class="pc-f"><b>₹4,000</b><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Fitness%20Club%20demo%20website%20%28Iron%20Republic%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Join →</a></div></div></article><article class="pc rise"><div class="pc-img"><img src="img/hero.webp" alt="" loading="lazy" /></div>
-      <div class="pc-b"><h3>Yearly</h3><p>Everything + 4 PT sessions</p><div class="pc-f"><b>₹12,000</b><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Fitness%20Club%20demo%20website%20%28Iron%20Republic%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Join →</a></div></div></article><article class="pc rise"><div class="pc-img"><span class="pc-mark">▲</span></div>
-      <div class="pc-b"><h3>Personal Training</h3><p>12 sessions / month</p><div class="pc-f"><b>₹6,000</b><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Fitness%20Club%20demo%20website%20%28Iron%20Republic%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Join →</a></div></div></article></div></div></section>
-<section class="sec quote"><div class="wrap rise"><span class="tag">Sample review</span><blockquote>“Coaches here actually care. Down 8 kg and my deadlift doubled.”</blockquote><cite>Arjun M.</cite></div></section>
-<section class="sec" id="visit"><div class="wrap visit">
-  <div class="vc rise"><p class="kick">Visit</p><h2>Come by, or just message us.</h2><p>Mon – Sat 5 AM – 11 PM · Sun 6 AM – 12 PM<br />Ring Road, near Metro (demo address)</p><a class="pill" href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Fitness%20Club%20demo%20website%20%28Iron%20Republic%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>Claim free trial</a></div>
-  <div class="map rise" role="img" aria-label="Map"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice"><rect width="600" height="340" fill="#e8eaed"/><rect x="420" y="20" width="150" height="110" rx="14" fill="#c3ecb2"/><rect x="30" y="210" width="170" height="100" rx="14" fill="#c3ecb2"/><path d="M-10 190 L 610 150" stroke="#fff" stroke-width="26"/><path d="M-10 190 L 610 150" stroke="#fde293" stroke-width="12"/><path d="M230 -10 L 270 350" stroke="#fff" stroke-width="20"/><path d="M470 -10 L 440 350" stroke="#fff" stroke-width="16"/></svg>
-    <svg class="pin" viewBox="0 0 24 34"><path fill="#EA4335" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 34 12 34s12-13.5 12-22.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.7" r="4.4" fill="#A50E0E"/></svg><span>Open in Google Maps</span></div>
-</div></section>
+  <section class="hero" id="top">
+    <svg class="crack" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M140 -10 L190 120 L160 210 L230 330 L205 420 L290 540 L262 640 L330 760 L300 910" />
+      <path d="M205 420 L120 470 L60 450" />
+      <path d="M1300 -10 L1250 90 L1290 200 L1210 300 L1235 410 L1160 520 L1190 600 L1120 720 L1150 910" />
+      <path d="M1235 410 L1330 470 L1410 455" />
+      <path d="M1190 600 L1080 640" />
+    </svg>
+    <h1 class="words"><span class="a">LIFT</span><span class="b">HARD</span></h1>
+    <div class="foot">
+      <p class="hp">Strength floor, cardio deck and coaches who actually fix your form. Your first day is on us.</p>
+      <a class="btn mag wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 00-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1012.05 2zm5.4 13.9c-.23.64-1.33 1.23-1.84 1.27-.5.05-.97.23-3.26-.68-2.75-1.08-4.5-3.9-4.63-4.08-.13-.18-1.1-1.47-1.1-2.8 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.47.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.35-.41.47-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.93 1.93 1.22 2.2 1.36.28.14.44.11.6-.07.17-.18.7-.82.9-1.1.18-.27.37-.23.62-.14.25.1 1.6.75 1.87.89.27.14.46.2.52.32.07.11.07.66-.16 1.3z"/></svg>Claim free day</a>
+      <div class="scroll"><span></span>Scroll</div>
+    </div>
+  </section>
+
+  <section class="anat" id="program">
+    <div class="stick">
+      <div class="copy">
+        <p class="kick">02 — The program</p>
+        <h2 class="split">Four parts.<br /><em>One</em> result.</h2>
+        <p>Every membership is built from the same four parts. Scroll to take it apart and see what you actually get.</p>
+        <div class="prog"><div><b class="pn">01</b><span>Part</span></div><div><b>04</b><span>Parts</span></div><div><b>1</b><span>Plan for you</span></div></div>
+      </div>
+      <div class="rail"><i></i></div>
+      <div class="tag" data-i="0"><span class="dot"></span><span class="ln"></span><div class="lb"><small>01</small><b>Assessment</b><p>Body and strength check on day one. Your starting numbers.</p></div></div>
+      <div class="tag" data-i="1"><span class="dot"></span><span class="ln"></span><div class="lb"><small>02</small><b>Written plan</b><p>Training split and diet chart made for your goal.</p></div></div>
+      <div class="tag" data-i="2"><span class="dot"></span><span class="ln"></span><div class="lb"><small>03</small><b>Coach on the floor</b><p>Form checks every session. No guessing.</p></div></div>
+      <div class="tag" data-i="3"><span class="dot"></span><span class="ln"></span><div class="lb"><small>04</small><b>Weekly tracking</b><p>Lifts and body numbers logged so you see progress.</p></div></div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="in">
+      <p class="kick">03 — The floor</p>
+      <h2 class="split" style="margin-top:18px">Built for <em>heavy</em> days.</h2>
+      <div class="grid">
+        <div><b data-c="5" data-s=" AM">0</b><span>Doors open, every day</span></div>
+        <div><b data-c="3">0</b><span>Zones: strength, cardio, functional</span></div>
+        <div><b data-c="1">0</b><span>Free trial day, no card needed</span></div>
+        <div><b data-c="4">0</b><span>PT sessions in the yearly plan</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="mq" aria-hidden="true"><div class="row"><span>No excuses</span><span>Lift hard</span><span>No excuses</span><span>Lift hard</span><span>No excuses</span><span>Lift hard</span></div></div>
+
+  <section class="plans" id="plans">
+    <div class="hd"><div><p class="kick">04 — Membership</p><h2 class="split" style="margin-top:18px">Pick your <em>plan.</em></h2></div><p>Sample prices for this demo. Every plan starts with a free trial day.</p></div>
+    <div class="cards">
+      <article class="card"><h3>Monthly</h3><div class="price">₹1,500<small>/ month</small></div><ul><li>Full gym access</li><li>Day-one assessment</li><li>Locker &amp; shower</li></ul><a class="btn ghost wa" href="#" target="_blank" rel="noopener">Join monthly</a></article>
+      <article class="card hot"><span class="badge">Best value</span><h3>Yearly</h3><div class="price">₹12,000<small>/ year</small></div><ul><li>Everything in quarterly</li><li>4 personal training sessions</li><li>Monthly body analysis</li></ul><a class="btn wa" href="#" target="_blank" rel="noopener">Join yearly</a></article>
+      <article class="card"><h3>Quarterly</h3><div class="price">₹4,000<small>/ 3 months</small></div><ul><li>Full gym access</li><li>Written diet plan</li><li>Weekly check-ins</li></ul><a class="btn ghost wa" href="#" target="_blank" rel="noopener">Join quarterly</a></article>
+    </div>
+    <p class="note">Personal training: ₹6,000 for 12 sessions a month.</p>
+  </section>
+
+  <section class="review">
+    <span class="tagline">Sample review</span>
+    <blockquote class="rq">Coaches here actually care. Down 8 kg and my deadlift doubled.</blockquote>
+    <cite>— Arjun M.</cite>
+  </section>
+
+  <section class="cta" id="visit">
+    <p class="kick">05 — Your first day</p>
+    <h2 class="split" style="margin-top:18px">Day one<br /><em>is free.</em></h2>
+    <p>Message us on WhatsApp, pick a time, walk in. We'll handle the rest.</p>
+    <a class="btn mag wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 00-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1012.05 2zm5.4 13.9c-.23.64-1.33 1.23-1.84 1.27-.5.05-.97.23-3.26-.68-2.75-1.08-4.5-3.9-4.63-4.08-.13-.18-1.1-1.47-1.1-2.8 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.47.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.35-.41.47-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.93 1.93 1.22 2.2 1.36.28.14.44.11.6-.07.17-.18.7-.82.9-1.1.18-.27.37-.23.62-.14.25.1 1.6.75 1.87.89.27.14.46.2.52.32.07.11.07.66-.16 1.3z"/></svg>Claim free trial</a>
+    <div class="info"><span>Mon – Sat 5 AM – 11 PM · Sun 6 AM – 12 PM</span><span>Ring Road, near Metro (demo address)</span></div>
+  </section>
 </main>
-<footer><div class="wrap"><a class="logo" href="#"><i>▲</i>Iron Republic</a>
-  <div class="soc"><a href="#" aria-label="Instagram"><img src="../../assets/logos/instagram.svg" alt="" /></a><a href="#" aria-label="Facebook"><img src="../../assets/logos/facebook.svg" alt="" /></a><a href="#" aria-label="Google"><img src="../../assets/logos/google-g.svg" alt="" /></a><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Fitness%20Club%20demo%20website%20%28Iron%20Republic%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." aria-label="WhatsApp"><img src="../../assets/logos/whatsapp.svg" alt="" /></a></div>
-  <small>Concept demo · Iron Republic is a fictional business · Product render made with AI · Website by <a href="../../index.html">Devansh — Your Growth Partner</a></small></div></footer>
-<a class="float" href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Fitness%20Club%20demo%20website%20%28Iron%20Republic%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg></a>
-<script>
-const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
-document.querySelectorAll('.rise').forEach(el => io.observe(el));
-const fl = document.querySelector('.float'); const tf = () => { const on = scrollY > innerHeight * .7; fl.style.opacity = on ? 1 : 0; fl.style.pointerEvents = on ? 'auto' : 'none'; }; addEventListener('scroll', tf, { passive: true }); tf();
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(pointer:fine)').matches) {
-  const o = document.querySelector('.obj'); document.querySelector('.hero').addEventListener('mousemove', ev => {
-    const x = (ev.clientX / innerWidth - .5) * 18, y = (ev.clientY / innerHeight - .5) * 12;
-    o.style.translate = x + 'px ' + y + 'px'; });
+
+<footer>
+  <div class="big">IRON REPUBLIC</div>
+  <div class="row"><span>Concept demo · Iron Republic is a fictional business · 3D built in code</span><span>Website by <a href="../../index.html">Devansh — Your Growth Partner</a></span></div>
+</footer>
+<a class="float wa" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 00-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1012.05 2zm5.4 13.9c-.23.64-1.33 1.23-1.84 1.27-.5.05-.97.23-3.26-.68-2.75-1.08-4.5-3.9-4.63-4.08-.13-.18-1.1-1.47-1.1-2.8 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.47.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.35-.41.47-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.93 1.93 1.22 2.2 1.36.28.14.44.11.6-.07.17-.18.7-.82.9-1.1.18-.27.37-.23.62-.14.25.1 1.6.75 1.87.89.27.14.46.2.52.32.07.11.07.66-.16 1.3z"/></svg></a>
+
+<script src="../_shared/vendor/gsap.min.js"></script>
+<script src="../_shared/vendor/ScrollTrigger.min.js"></script>
+<script src="../_shared/vendor/lenis.min.js"></script>
+<script type="module">
+import * as THREE from '../_shared/vendor/three.module.min.js';
+import { RoomEnvironment } from '../_shared/vendor/RoomEnvironment.js';
+
+const WA = 'https://wa.me/919636396321?text=' + encodeURIComponent('Hi Devansh, I saw the Gym demo website (Iron Republic). I want a website like this for my business.');
+document.querySelectorAll('a.wa').forEach(a => a.href = WA);
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile = innerWidth < 900;
+gsap.registerPlugin(ScrollTrigger);
+
+/* ---------- smooth scroll ---------- */
+let lenis = null;
+if (!reduce) {
+  lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
 }
+
+/* ---------- split words ---------- */
+document.querySelectorAll('.split').forEach(el => {
+  el.innerHTML = el.innerHTML.split(/(<br\s*\/?>)/).map(part => part.startsWith('<br') ? part :
+    part.replace(/(<em>)?([^<\s]+)(<\/em>)?/g, (m, a, w, b) => `<span class="w"><span>${a || ''}${w}${b || ''}</span></span>`)).join('');
+});
+document.querySelectorAll('.hero .words > span').forEach(s => s.innerHTML = [...s.textContent].map(c => `<span class="ch">${c}</span>`).join(''));
+const rq = document.querySelector('.rq'); rq.innerHTML = rq.textContent.split(' ').map(w => `<span class="wd">${w}</span>`).join(' ');
+
+/* ---------- three.js scene ---------- */
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 0, 10);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-4, 5, 6); scene.add(key);
+const rim = new THREE.PointLight(0xc6ff3d, 40, 14); rim.position.set(3, -1.5, 2.5); scene.add(rim);
+const rim2 = new THREE.PointLight(0xc6ff3d, 20, 12); rim2.position.set(-3.5, 2, -2); scene.add(rim2);
+
+// knurling texture for the handle
+const kc = document.createElement('canvas'); kc.width = kc.height = 128; const kx = kc.getContext('2d');
+kx.fillStyle = '#808080'; kx.fillRect(0, 0, 128, 128); kx.strokeStyle = '#000'; kx.lineWidth = 3;
+for (let i = -128; i < 256; i += 10) { kx.beginPath(); kx.moveTo(i, 0); kx.lineTo(i + 128, 128); kx.stroke(); kx.beginPath(); kx.moveTo(i + 128, 0); kx.lineTo(i, 128); kx.stroke(); }
+const knurl = new THREE.CanvasTexture(kc); knurl.wrapS = knurl.wrapT = THREE.RepeatWrapping; knurl.repeat.set(10, 2);
+
+const chrome = new THREE.MeshStandardMaterial({ color: 0xd9dcd6, metalness: 1, roughness: 0.18 });
+const chromeK = new THREE.MeshStandardMaterial({ color: 0xc9ccc4, metalness: 1, roughness: 0.35, bumpMap: knurl, bumpScale: 0.6 });
+const rubber = new THREE.MeshStandardMaterial({ color: 0x0c0d0c, metalness: 0.2, roughness: 0.62, envMapIntensity: 0.45 });
+const neon = new THREE.MeshStandardMaterial({ color: 0xc6ff3d, emissive: 0xc6ff3d, emissiveIntensity: 2.2, roughness: 0.4 });
+
+const db = new THREE.Group(); scene.add(db);
+const along = g => { g.rotateZ(Math.PI / 2); return g; };   // cylinders along X
+function hexPlate(r, len) {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(along(new THREE.CylinderGeometry(r, r, len, 6, 1)), rubber);
+  const bev = new THREE.Mesh(along(new THREE.CylinderGeometry(r * 0.9, r, 0.06, 6, 1)), rubber);
+  const ringO = new THREE.Mesh(along(new THREE.CylinderGeometry(r * 1.012, r * 1.012, 0.035, 6, 1)), neon);
+  const hub = new THREE.Mesh(along(new THREE.CylinderGeometry(r * 0.32, r * 0.32, len + 0.02, 32)), chrome);
+  g.add(body, hub, ringO); ringO.position.x = len / 2 - 0.02; bev.position.x = len / 2 + 0.02;
+  const ringI = ringO.clone(); ringI.position.x = -len / 2 + 0.02; g.add(ringI);
+  g.rotation.x = Math.PI / 6;
+  return g;
+}
+const parts = {};
+parts.handle = new THREE.Group();
+const grip = new THREE.Mesh(along(new THREE.CylinderGeometry(0.15, 0.15, 1.5, 48)), chromeK);
+const shaftL = new THREE.Mesh(along(new THREE.CylinderGeometry(0.17, 0.17, 0.45, 48)), chrome); shaftL.position.x = -0.97;
+const shaftR = shaftL.clone(); shaftR.position.x = 0.97;
+parts.handle.add(grip, shaftL, shaftR);
+parts.collarL = new THREE.Mesh(along(new THREE.CylinderGeometry(0.27, 0.27, 0.14, 48)), chrome);
+parts.collarR = parts.collarL.clone();
+parts.innerL = hexPlate(0.62, 0.32); parts.innerR = hexPlate(0.62, 0.32);
+parts.outerL = hexPlate(0.74, 0.42); parts.outerR = hexPlate(0.74, 0.42);
+const base = { handle: 0, collarL: -0.86, collarR: 0.86, innerL: -1.1, innerR: 1.1, outerL: -1.48, outerR: 1.48 };
+for (const k in parts) { parts[k].position.x = base[k]; db.add(parts[k]); }
+// exploded offsets (in model space, along X which becomes vertical in the anatomy view)
+const boom = { handle: 0, collarL: -0.45, collarR: 0.45, innerL: -0.95, innerR: 0.95, outerL: -1.5, outerR: 1.5 };
+
+// glow sprite under the model
+const gc = document.createElement('canvas'); gc.width = gc.height = 256; const gx = gc.getContext('2d');
+const gr = gx.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(198,255,61,.55)'); gr.addColorStop(.4, 'rgba(198,255,61,.12)'); gr.addColorStop(1, 'rgba(198,255,61,0)');
+gx.fillStyle = gr; gx.fillRect(0, 0, 256, 256);
+const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+glow.scale.set(7, 7, 1); glow.position.z = -2; scene.add(glow);
+
+// dust / spark particles
+const N = mobile ? 260 : 600, pos = new Float32Array(N * 3), spd = new Float32Array(N);
+for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - .5) * 16; pos[i * 3 + 1] = (Math.random() - .5) * 10; pos[i * 3 + 2] = (Math.random() - .5) * 8 - 1; spd[i] = .2 + Math.random() * .8; }
+const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+const sc = document.createElement('canvas'); sc.width = sc.height = 64; const sx = sc.getContext('2d');
+const sg = sx.createRadialGradient(32, 32, 0, 32, 32, 32); sg.addColorStop(0, 'rgba(230,255,170,1)'); sg.addColorStop(.3, 'rgba(198,255,61,.6)'); sg.addColorStop(1, 'rgba(198,255,61,0)'); sx.fillStyle = sg; sx.fillRect(0, 0, 64, 64);
+const pm = new THREE.PointsMaterial({ size: .07, map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .8 });
+const pts = new THREE.Points(pg, pm); scene.add(pts);
+
+/* ---------- state driven by scroll ---------- */
+const S = { x: 0, y: -6, z: 0, rx: 0.35, ry: -0.5, rz: -0.38, s: 1, ex: 0, spin: 1, glow: 1 };
+const M = { x: 0, y: 0 };
+addEventListener('pointermove', e => { M.x = e.clientX / innerWidth - .5; M.y = e.clientY / innerHeight - .5; });
+const k = mobile ? 0.62 : 1;      // scale on phones
+const X = v => mobile ? v * 0.25 : v;
+
+/* ---------- tag projection ---------- */
+const tags = [...document.querySelectorAll('.tag')];
+const tagParts = ['outerR', 'innerR', 'handle', 'outerL'];
+const v3 = new THREE.Vector3();
+
+let spinA = 0, last = performance.now();
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, .05); last = now;
+  spinA += dt * 0.6 * S.spin;
+  db.position.set(S.x + M.x * .25, S.y - M.y * .2, S.z);
+  db.rotation.set(S.rx + M.y * .15, S.ry + spinA + M.x * .3, S.rz);
+  db.scale.setScalar(S.s * k);
+  for (const p in parts) parts[p].position.x = base[p] + boom[p] * S.ex;
+  glow.position.set(db.position.x, db.position.y - .2, -2); glow.material.opacity = S.glow;
+  rim.position.set(db.position.x + 3, db.position.y - 1.5, 2.5);
+  const a = pg.attributes.position.array;
+  for (let i = 0; i < N; i++) { a[i * 3 + 1] += spd[i] * dt * .35; if (a[i * 3 + 1] > 5) a[i * 3 + 1] = -5; }
+  pg.attributes.position.needsUpdate = true;
+  pts.rotation.y = M.x * .15;
+  renderer.render(scene, camera);
+  // anatomy tags follow the 3D parts
+  if (tagVis > 0.001) {
+    db.updateMatrixWorld(true);
+    tags.forEach((t, i) => {
+      parts[tagParts[i]].getWorldPosition(v3); v3.project(camera);
+      const sx = (v3.x * .5 + .5) * innerWidth, sy = (-v3.y * .5 + .5) * innerHeight;
+      const lineW = mobile ? 30 : Math.max(60, innerWidth * .62 - sx);
+      t.style.transform = `translate(${sx}px, ${sy - 6}px)`;
+      t.querySelector('.ln').style.width = lineW * tagP[i] + 'px';
+      t.style.opacity = Math.min(1, tagP[i] * 1.4) * tagVis;
+    });
+  }
+  requestAnimationFrame(frame);
+}
+let tagVis = 0; const tagP = [0, 0, 0, 0];
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight);
+});
+
+/* ---------- intro ---------- */
+const crack = [...document.querySelectorAll('.crack path')];
+crack.forEach(p => { const l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = l; });
+const loaderN = document.querySelector('.loader .n');
+const intro = gsap.timeline({ paused: true });
+intro.to({ v: 0 }, { v: 100, duration: reduce ? .2 : 1.4, ease: 'power2.inOut', onUpdate() { loaderN.textContent = Math.round(this.targets()[0].v); document.querySelector('.loader .bar').style.width = this.targets()[0].v + '%'; } })
+  .to('.loader', { yPercent: -100, duration: .9, ease: 'expo.inOut' })
+  .from('.hero .words .ch', { yPercent: 110, opacity: 0, duration: 1, stagger: .05, ease: 'expo.out' }, '-=.35')
+  .to(crack, { strokeDashoffset: 0, duration: 1.1, stagger: .12, ease: 'power2.inOut' }, '<')
+  .fromTo(S, { y: -6, rz: -1.4, s: .4 }, { y: 0, rz: -0.38, s: 1, duration: 1.6, ease: 'expo.out' }, '<.1')
+  .from('nav.top, .hero .foot > *', { y: 24, opacity: 0, duration: .8, stagger: .08, ease: 'power3.out' }, '<.4')
+  .add(() => document.querySelector('.loader').remove());
+requestAnimationFrame(frame);
+addEventListener('load', () => intro.play());
+setTimeout(() => intro.play(), 2500);
+
+/* ---------- scroll story ---------- */
+const st = (trigger, start, end) => ({ trigger, start, end, scrub: 1 });
+// hero -> anatomy: move right, turn vertical, open up
+gsap.timeline({ scrollTrigger: st('.hero', 'top top', 'bottom top') })
+  .to(S, { x: mobile ? -0.62 : 1.5, rx: 0.5, ry: 0.2, rz: Math.PI / 2, s: 0.66, spin: 0, ease: 'none' }, 0)
+  .to('.hero .words .a', { xPercent: -40, opacity: 0, ease: 'none' }, 0)
+  .to('.hero .words .b', { xPercent: 40, opacity: 0, ease: 'none' }, 0)
+  .to('.crack', { opacity: 0, ease: 'none' }, 0)
+  .to('.hero .foot', { y: -60, opacity: 0, ease: 'none' }, 0);
+
+const pn = document.querySelector('.pn'), railI = document.querySelector('.rail i');
+gsap.timeline({ scrollTrigger: { ...st('.anat', 'top top', 'bottom bottom'), onUpdate(self) {
+    const p = self.progress; railI.style.height = p * 100 + '%';
+    tagVis = p < .06 ? p / .06 : p > .9 ? Math.max(0, (1 - p) / .1) : 1;
+    tags.forEach((t, i) => { tagP[i] = gsap.utils.clamp(0, 1, (p - .12 - i * .16) / .14); });
+    pn.textContent = '0' + Math.max(1, Math.min(4, Math.ceil((p - .1) / .18)));
+  } } })
+  .to(S, { ex: 1, duration: .45, ease: 'power2.inOut' }, .05)
+  .to(S, { ry: Math.PI * 2 + 0.2, duration: .9, ease: 'none' }, 0)
+  .to(S, { y: -0.1, duration: .5 }, 0);
+gsap.from('.anat .copy > *', { y: 50, opacity: 0, stagger: .1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.anat', start: 'top 60%' } });
+
+// anatomy -> stats: close up, swing to the left
+gsap.timeline({ scrollTrigger: st('.stats', 'top bottom', 'center center') })
+  .to(S, { ex: 0, x: X(-2.1), y: mobile ? 2.05 : 0, rx: 0.3, rz: -0.5, s: mobile ? 0.7 : 1.05, spin: .6, ease: 'none' }, 0);
+document.querySelectorAll('[data-c]').forEach(b => {
+  const n = +b.dataset.c, suf = b.dataset.s || '';
+  ScrollTrigger.create({ trigger: b, start: 'top 85%', once: true, onEnter: () => gsap.to({ v: 0 }, { v: n, duration: 1.4, ease: 'power3.out', onUpdate() { b.textContent = Math.round(this.targets()[0].v) + suf; } }) });
+});
+
+// stats -> plans: dumbbell drops away
+gsap.timeline({ scrollTrigger: st('.plans', 'top bottom', 'top top') })
+  .to(S, { y: -5.5, x: 0, rz: -1.2, s: .7, glow: 0, ease: 'none' }, 0);
+// cta: it comes back, big and spinning
+gsap.timeline({ scrollTrigger: st('.cta', 'top bottom', 'center center') })
+  .fromTo(S, { y: 6, x: 0, rz: .6, s: .6, glow: 0 }, { y: mobile ? 2.0 : 1.25, x: 0, rx: .45, rz: -.25, s: mobile ? .75 : .82, spin: 2.2, glow: .8, ease: 'none', immediateRender: false }, 0);
+
+// marquee moves with scroll
+gsap.to('.mq .row', { xPercent: -30, ease: 'none', scrollTrigger: { trigger: '.mq', start: 'top bottom', end: 'bottom top', scrub: true } });
+// headings reveal
+document.querySelectorAll('.split').forEach(h => gsap.from(h.querySelectorAll('.w > span'), { yPercent: 110, duration: 1, stagger: .06, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 82%' } }));
+// cards fly in with 3D tilt
+gsap.from('.card', { y: 120, rotateX: -35, opacity: 0, duration: 1.2, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.cards', start: 'top 80%' } });
+// review: words light up as you scroll
+gsap.to('.rq .wd', { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.review', start: 'top 70%', end: 'bottom 70%', scrub: true } });
+// footer big text
+gsap.from('footer .big', { yPercent: 40, opacity: 0, ease: 'none', scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+
+// nav + float button
+const nav = document.querySelector('nav.top'), fl = document.querySelector('.float');
+ScrollTrigger.create({ start: 80, onUpdate: s => { nav.classList.toggle('stuck', s.scroll() > 40); fl.classList.toggle('on', s.scroll() > innerHeight * .8); } });
+
+/* ---------- pointer details ---------- */
+if (matchMedia('(pointer: fine)').matches && !reduce) {
+  const cur = document.querySelector('.cursor'); const cp = { x: innerWidth / 2, y: innerHeight / 2 };
+  const qx = gsap.quickTo(cur, 'x', { duration: .35, ease: 'power3' }), qy = gsap.quickTo(cur, 'y', { duration: .35, ease: 'power3' });
+  addEventListener('pointermove', e => { qx(e.clientX); qy(e.clientY); });
+  document.querySelectorAll('a, .card').forEach(el => { el.addEventListener('mouseenter', () => cur.classList.add('big')); el.addEventListener('mouseleave', () => cur.classList.remove('big')); });
+  document.querySelectorAll('.mag').forEach(b => {
+    b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .3, y: (e.clientY - r.top - r.height / 2) * .4, duration: .4 }); });
+    b.addEventListener('mouseleave', () => gsap.to(b, { x: 0, y: 0, duration: .6, ease: 'elastic.out(1,.4)' }));
+  });
+  document.querySelectorAll('.card').forEach(c => {
+    c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--mx', px * 100 + '%'); c.style.setProperty('--my', py * 100 + '%');
+      gsap.to(c, { rotateY: (px - .5) * 14, rotateX: (.5 - py) * 12, duration: .5 }); });
+    c.addEventListener('mouseleave', () => gsap.to(c, { rotateY: 0, rotateX: 0, duration: .8, ease: 'elastic.out(1,.5)' }));
+  });
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = a.getAttribute('href'); if (t.length > 1 && lenis) { e.preventDefault(); lenis.scrollTo(t, { duration: 1.6 }); } }));
 </script>
-</body></html>
+</body>
+</html>
