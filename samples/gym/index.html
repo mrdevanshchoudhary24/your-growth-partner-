@@ -15,13 +15,15 @@
 :root { --bg: #0a0c09; --lime: #c6ff3d; --text: #eef2e6; --muted: #8d9583; --line: rgba(238,242,230,.12); --head: "Anton", Impact, sans-serif; --body: "Inter", system-ui, sans-serif; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html.lenis, html.lenis body { height: auto; }
-body { background: var(--bg); color: var(--text); font-family: var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+html, body { overflow-x: clip; }
+body { background: var(--bg); color: var(--text); font-family: var(--body); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 ::selection { background: var(--lime); color: #000; }
 
 /* fixed layers */
 #gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-.grain { position: fixed; inset: -50%; z-index: 40; pointer-events: none; opacity: .07; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); animation: grain 1s steps(6) infinite; }
+.grain { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: .06; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+@media (pointer: coarse), (max-width: 900px) { .grain { display: none; } .crack path { filter: none; } .vignette { display: none; } }
 @keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-4%)} 60%{transform:translate(-4%,3%)} 80%{transform:translate(3%,1%)} 100%{transform:translate(0,0)} }
 .vignette { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0,0,0,.75)); }
 
@@ -98,7 +100,7 @@ h2 em { font-style: normal; color: var(--lime); }
 .stats .grid span { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
 
 /* marquee */
-.mq { position: relative; padding: 40px 0; overflow: hidden; border-block: 1px solid var(--line); background: rgba(10,12,9,.7); backdrop-filter: blur(6px); }
+.mq { position: relative; padding: 40px 0; overflow: hidden; border-block: 1px solid var(--line); background: rgba(10,12,9,.7); }
 .mq .row { display: flex; white-space: nowrap; font: 400 clamp(70px, 10vw, 150px)/1 var(--head); text-transform: uppercase; will-change: transform; }
 .mq .row span { padding-right: .4em; }
 .mq .row span:nth-child(even) { color: transparent; -webkit-text-stroke: 1.5px var(--lime); }
@@ -123,7 +125,7 @@ h2 em { font-style: normal; color: var(--lime); }
 .note { margin-top: 22px; font-size: 13px; color: var(--muted); }
 
 /* review */
-.review { position: relative; padding: clamp(90px, 12vw, 170px) clamp(18px, 6vw, 96px); text-align: center; background: rgba(10,12,9,.92); }
+.review { position: relative; z-index: 4; padding: clamp(90px, 12vw, 170px) clamp(18px, 6vw, 96px); text-align: center; background: rgba(10,12,9,.92); }
 .review .tagline { display: inline-block; font: 600 11px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px; color: var(--muted); }
 .review blockquote { margin: 30px auto 0; max-width: 1050px; font: 400 clamp(40px, 5.6vw, 88px)/1 var(--head); text-transform: uppercase; }
 .review blockquote .wd { display: inline-block; opacity: .12; transition: none; }
@@ -159,6 +161,9 @@ footer .row a { color: var(--lime); }
 }
 @media (prefers-reduced-motion: reduce) { .grain, .hero .scroll span { animation: none; } }
 </style>
+<link rel="modulepreload" href="../_shared/vendor/three.module.min.js" />
+<link rel="modulepreload" href="../_shared/engine.js" />
+<link rel="preload" href="../_shared/vendor/gsap.min.js" as="script" />
 </head>
 <body>
 <div class="loader" aria-hidden="true"><div class="n">0</div><div class="t">Iron Republic<br />Loading the floor</div><div class="bar"></div></div>
@@ -233,7 +238,7 @@ footer .row a { color: var(--lime); }
     <p class="note">Personal training: ₹6,000 for 12 sessions a month.</p>
   </section>
 
-  <section class="review">
+  <section class="review" data-cover>
     <span class="tagline">Sample review</span>
     <blockquote class="rq">Coaches here actually care. Down 8 kg and my deadlift doubled.</blockquote>
     <cite>— Arjun M.</cite>
@@ -259,22 +264,13 @@ footer .row a { color: var(--lime); }
 <script src="../_shared/vendor/lenis.min.js"></script>
 <script type="module">
 import * as THREE from '../_shared/vendor/three.module.min.js';
-import { RoomEnvironment } from '../_shared/vendor/RoomEnvironment.js';
+import { makeStage, smooth, mobile, reduce } from '../_shared/engine.js';
 
 const WA = 'https://wa.me/919636396321?text=' + encodeURIComponent('Hi Devansh, I saw the Gym demo website (Iron Republic). I want a website like this for my business.');
 document.querySelectorAll('a.wa').forEach(a => a.href = WA);
 
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mobile = innerWidth < 900;
-gsap.registerPlugin(ScrollTrigger);
-
-/* ---------- smooth scroll ---------- */
-let lenis = null;
-if (!reduce) {
-  lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
-}
+/* ---------- smooth scroll (desktop only; phones scroll natively) ---------- */
+const lenis = smooth(.09);
 
 /* ---------- split words ---------- */
 document.querySelectorAll('.split').forEach(el => {
@@ -286,16 +282,8 @@ const rq = document.querySelector('.rq'); rq.innerHTML = rq.textContent.split(' 
 
 /* ---------- three.js scene ---------- */
 const canvas = document.getElementById('gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
-renderer.setSize(innerWidth, innerHeight);
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 100);
-camera.position.set(0, 0, 10);
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+const { scene, camera, onFrame, idleWhen } = makeStage(canvas, { exposure: 1.05 });
+idleWhen(() => S.y < -5.2 || S.s < .01);
 
 const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-4, 5, 6); scene.add(key);
 const rim = new THREE.PointLight(0xc6ff3d, 40, 14); rim.position.set(3, -1.5, 2.5); scene.add(rim);
@@ -348,7 +336,7 @@ const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTe
 glow.scale.set(7, 7, 1); glow.position.z = -2; scene.add(glow);
 
 // dust / spark particles
-const N = mobile ? 260 : 600, pos = new Float32Array(N * 3), spd = new Float32Array(N);
+const N = mobile ? 140 : 500, pos = new Float32Array(N * 3), spd = new Float32Array(N);
 for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - .5) * 16; pos[i * 3 + 1] = (Math.random() - .5) * 10; pos[i * 3 + 2] = (Math.random() - .5) * 8 - 1; spd[i] = .2 + Math.random() * .8; }
 const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
 const sc = document.createElement('canvas'); sc.width = sc.height = 64; const sx = sc.getContext('2d');
@@ -368,9 +356,8 @@ const tags = [...document.querySelectorAll('.tag')];
 const tagParts = ['outerR', 'innerR', 'handle', 'outerL'];
 const v3 = new THREE.Vector3();
 
-let spinA = 0, last = performance.now();
-function frame(now) {
-  const dt = Math.min((now - last) / 1000, .05); last = now;
+let spinA = 0;
+onFrame(dt => {
   spinA += dt * 0.6 * S.spin;
   db.position.set(S.x + M.x * .25, S.y - M.y * .2, S.z);
   db.rotation.set(S.rx + M.y * .15, S.ry + spinA + M.x * .3, S.rz);
@@ -382,26 +369,21 @@ function frame(now) {
   for (let i = 0; i < N; i++) { a[i * 3 + 1] += spd[i] * dt * .35; if (a[i * 3 + 1] > 5) a[i * 3 + 1] = -5; }
   pg.attributes.position.needsUpdate = true;
   pts.rotation.y = M.x * .15;
-  renderer.render(scene, camera);
   // anatomy tags follow the 3D parts
   if (tagVis > 0.001) {
     db.updateMatrixWorld(true);
     tags.forEach((t, i) => {
       parts[tagParts[i]].getWorldPosition(v3); v3.project(camera);
-      const sx = (v3.x * .5 + .5) * innerWidth, sy = (-v3.y * .5 + .5) * innerHeight;
+      const sx = (v3.x * .5 + .5) * innerWidth, sy = (-v3.y * .5 + .5) * canvas.clientHeight;
       const lineW = mobile ? 30 : Math.max(60, innerWidth * .62 - sx);
       t.style.transform = `translate(${sx}px, ${sy - 6}px)`;
       t.querySelector('.ln').style.width = lineW * tagP[i] + 'px';
       t.style.opacity = Math.min(1, tagP[i] * 1.4) * tagVis;
     });
   }
-  requestAnimationFrame(frame);
-}
+});
 let tagVis = 0; const tagP = [0, 0, 0, 0];
 
-addEventListener('resize', () => {
-  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight);
-});
 
 /* ---------- intro ---------- */
 const crack = [...document.querySelectorAll('.crack path')];
@@ -415,7 +397,6 @@ intro.to({ v: 0 }, { v: 100, duration: reduce ? .2 : 1.4, ease: 'power2.inOut', 
   .fromTo(S, { y: -6, rz: -1.4, s: .4 }, { y: 0, rz: -0.38, s: 1, duration: 1.6, ease: 'expo.out' }, '<.1')
   .from('nav.top, .hero .foot > *', { y: 24, opacity: 0, duration: .8, stagger: .08, ease: 'power3.out' }, '<.4')
   .add(() => document.querySelector('.loader').remove());
-requestAnimationFrame(frame);
 addEventListener('load', () => intro.play());
 setTimeout(() => intro.play(), 2500);
 
@@ -488,7 +469,6 @@ if (matchMedia('(pointer: fine)').matches && !reduce) {
     c.addEventListener('mouseleave', () => gsap.to(c, { rotateY: 0, rotateX: 0, duration: .8, ease: 'elastic.out(1,.5)' }));
   });
 }
-document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = a.getAttribute('href'); if (t.length > 1 && lenis) { e.preventDefault(); lenis.scrollTo(t, { duration: 1.6 }); } }));
 </script>
 </body>
 </html>

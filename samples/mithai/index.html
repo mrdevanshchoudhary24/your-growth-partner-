@@ -58,7 +58,7 @@ header.top { position: absolute; z-index: 30; left: 0; right: 0; top: 34px; disp
 
 /* box builder */
 .builder { position: relative; z-index: 4; min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; padding: 10vh clamp(18px, 5vw, 80px); }
-.panel { grid-column: 2; background: rgba(51,8,26,.82); border: 1px solid rgba(232,185,104,.35); border-radius: 28px; padding: clamp(24px, 3vw, 40px); backdrop-filter: blur(10px); }
+.panel { grid-column: 2; background: rgba(51,8,26,.94); border: 1px solid rgba(232,185,104,.35); border-radius: 28px; padding: clamp(24px, 3vw, 40px); }
 .panel h2 { font: 600 clamp(36px, 3.6vw, 54px)/1 var(--serif); letter-spacing: -.02em; } .panel h2 em { font-style: normal; color: var(--gold); }
 .panel > p { margin-top: 10px; color: var(--muted); font-size: 14.5px; }
 .opts { margin-top: 24px; display: grid; gap: 10px; }
@@ -110,6 +110,9 @@ footer a { color: var(--gold); }
   .occ .card { grid-template-columns: 1fr; } .visit { grid-template-columns: 1fr; }
 }
 </style>
+<link rel="modulepreload" href="../_shared/vendor/three.module.min.js" />
+<link rel="modulepreload" href="../_shared/engine.js" />
+<link rel="preload" href="../_shared/vendor/gsap.min.js" as="script" />
 </head>
 <body>
 <div class="loader" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" /><circle cx="100" cy="100" r="60" /><circle cx="100" cy="100" r="20" /><path d="M100 10 L115 40 L100 70 L85 40Z M190 100 L160 115 L130 100 L160 85Z M100 190 L85 160 L100 130 L115 160Z M10 100 L40 85 L70 100 L40 115Z M164 36 L150 66 L120 80 L134 50Z M164 164 L134 150 L120 120 L150 134Z M36 164 L50 134 L80 120 L66 150Z M36 36 L66 50 L80 80 L50 66Z" /></svg></div>
@@ -158,16 +161,16 @@ footer a { color: var(--gold); }
     </div>
   </section>
 
-  <section class="occ">
+  <section class="occ" data-cover>
     <h2 class="split">For every <em>occasion.</em></h2>
     <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-o="0">Diwali</button><button role="tab" aria-selected="false" data-o="1">Weddings</button><button role="tab" aria-selected="false" data-o="2">Rakhi</button></div>
     <div class="card"><div class="im"><img src="img/alt1.webp" alt="Gift box of sweets" /></div><div><h3 class="oh">Diwali Gift Box</h3><p class="op">1 kg, four sweets, gold-printed box. Order 20+ boxes and we print your name on the lid.</p><b class="ob">₹1,450</b><a class="btn ow" href="#">Ask on WhatsApp</a></div></div>
     <p class="note">Sample prices for this demo.</p>
   </section>
 
-  <section class="review"><div class="orn">✦ ✦ ✦</div><blockquote>“Our whole wedding order came from here. Every guest asked where the katli was from.”</blockquote><cite>The Agarwal family</cite><small>Sample review</small></section>
+  <section class="review" data-cover><div class="orn">✦ ✦ ✦</div><blockquote>“Our whole wedding order came from here. Every guest asked where the katli was from.”</blockquote><cite>The Agarwal family</cite><small>Sample review</small></section>
 
-  <section class="visit"><div><small>Open</small><p>Every day<br />8 AM – 10 PM</p></div><div><small>Shop</small><p>Johari Bazaar<br />(demo address)</p></div><div><small>Delivery</small><p>Across the city<br />Same day</p></div></section>
+  <section class="visit" data-cover><div><small>Open</small><p>Every day<br />8 AM – 10 PM</p></div><div><small>Shop</small><p>Johari Bazaar<br />(demo address)</p></div><div><small>Delivery</small><p>Across the city<br />Same day</p></div></section>
 </main>
 <footer><span>Concept demo · Shree Mithai Bhandar is a fictional business · 3D built in code</span><span>Website by <a href="../../index.html">Devansh — Your Growth Partner</a></span></footer>
 <a class="float wa" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 00-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1012.05 2zm5.4 13.9c-.23.64-1.33 1.23-1.84 1.27-.5.05-.97.23-3.26-.68-2.75-1.08-4.5-3.9-4.63-4.08-.13-.18-1.1-1.47-1.1-2.8 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.47.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.35-.41.47-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.93 1.93 1.22 2.2 1.36.28.14.44.11.6-.07.17-.18.7-.82.9-1.1.18-.27.37-.23.62-.14.25.1 1.6.75 1.87.89.27.14.46.2.52.32.07.11.07.66-.16 1.3z"/></svg></a>

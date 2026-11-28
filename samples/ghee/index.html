@@ -112,6 +112,9 @@ footer a { color: var(--gold); }
   .prods { grid-template-columns: 1fr; } .promise { grid-template-columns: 1fr 1fr; }
 }
 </style>
+<link rel="modulepreload" href="../_shared/vendor/three.module.min.js" />
+<link rel="modulepreload" href="../_shared/engine.js" />
+<link rel="preload" href="../_shared/vendor/gsap.min.js" as="script" />
 </head>
 <body>
 <div class="loader" aria-hidden="true"><div class="fill"></div><p>Gau Amrit</p></div>
@@ -157,7 +160,7 @@ footer a { color: var(--gold); }
     </div>
   </section>
 
-  <section class="shop" id="shop">
+  <section class="shop" id="shop" data-cover>
     <div class="hd"><div><p class="kick" style="color:#9a6a12">The shop</p><h2 class="split" style="margin-top:14px">Take a jar <em>home.</em></h2></div>
       <div class="toggle" role="group" aria-label="Purchase type"><button type="button" aria-pressed="true" data-m="once">One-time</button><button type="button" aria-pressed="false" data-m="sub">Monthly · save 10%</button></div></div>
     <div class="prods">
@@ -169,7 +172,7 @@ footer a { color: var(--gold); }
     <div class="promise"><div><b>A2 only</b><p>Milk from desi Gir cows.</p></div><div><b>No additives</b><p>No colour, no preservatives.</p></div><div><b>Lab tested</b><p>Every batch, report on request.</p></div><div><b>Glass jars</b><p>Never plastic.</p></div></div>
   </section>
 
-  <section class="review"><span class="tg">Sample review</span><blockquote>“The smell when you open the jar — that is real ghee.”</blockquote><cite>Neha S.</cite></section>
+  <section class="review" data-cover><span class="tg">Sample review</span><blockquote>“The smell when you open the jar — that is real ghee.”</blockquote><cite>Neha S.</cite></section>
 
   <section class="cta">
     <div class="stick">

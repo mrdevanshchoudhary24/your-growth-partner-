@@ -9,6 +9,8 @@ export const mobile = innerWidth < 900;
 export const fine = matchMedia('(pointer: fine)').matches;
 const gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
 gsap.registerPlugin(ScrollTrigger);
+// phones: the address bar showing/hiding must not trigger a full recalculation
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export function waLinks(kind, brand) {
   const url = 'https://wa.me/919636396321?text=' + encodeURIComponent(`Hi Devansh, I saw the ${kind} demo website (${brand}). I want a website like this for my business.`);
@@ -19,7 +21,7 @@ export function waTo(text) { return 'https://wa.me/919636396321?text=' + encodeU
 
 export let lenis = null;
 export function smooth(lerp = 0.09) {
-  if (reduce) return null;
+  if (reduce || !fine) return null;   // touch devices: native scrolling is the smoothest
   lenis = new window.Lenis({ lerp, smoothWheel: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
@@ -40,21 +42,58 @@ export function splitWords(sel = '.split') {
 export function splitChars(el) { el.innerHTML = [...el.textContent].map(c => c === ' ' ? ' ' : `<span class="ch">${c}</span>`).join(''); return el.querySelectorAll('.ch'); }
 
 export function makeStage(canvas, { exposure = 1, fov = 32, z = 10, envBlur = 0.04, alpha = true } = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
-  renderer.setSize(innerWidth, innerHeight);
+  // quality: phones start at 1x pixels, desktops up to 1.75x; adapts to the device's real speed
+  const maxDpr = Math.min(devicePixelRatio, mobile ? 1.25 : 1.75), minDpr = mobile ? .6 : .8;
+  let dpr = mobile ? Math.min(1, maxDpr) : maxDpr;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, alpha, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(dpr);
+  let W = innerWidth, H = mobile ? Math.max(innerHeight, screen.height || 0) : innerHeight;   // phones: size once to the tallest viewport so the URL bar never forces a resize
+  renderer.setSize(W, H, false); canvas.style.height = mobile ? H + 'px' : '100%';
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = exposure;
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.debug.checkShaderErrors = false;
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(fov, innerWidth / innerHeight, 0.1, 100);
+  let VH = innerHeight;   // the framing height; on phones the canvas extends below it
+  const camera = new THREE.PerspectiveCamera(fov, W / VH, 0.1, 100);
   camera.position.set(0, 0, z);
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), envBlur).texture;
-  addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
-  const fns = []; let last = performance.now();
-  const loop = now => { const dt = Math.min((now - last) / 1000, .05); last = now; fns.forEach(f => f(dt, now / 1000)); renderer.render(scene, camera); requestAnimationFrame(loop); };
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), envBlur).texture; pmrem.dispose();
+  const fit = () => { camera.aspect = W / VH; if (mobile) camera.setViewOffset(W, VH, 0, 0, W, H); camera.updateProjectionMatrix(); };
+  fit();
+  addEventListener('resize', () => {
+    if (mobile && innerWidth === W) return;            // height-only change = URL bar, ignore
+    W = innerWidth; VH = innerHeight; H = mobile ? Math.max(innerHeight, screen.height || 0) : innerHeight;
+    renderer.setSize(W, H, false); canvas.style.height = mobile ? H + 'px' : '100%'; fit();
+  });
+  // pause while a solid section covers the screen ([data-cover]) or the site says nothing is on screen
+  let covers = 0, idleFn = null, idleDrawn = false;
+  document.querySelectorAll('[data-cover]').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top top', end: 'bottom bottom', onToggle: s => { covers += s.isActive ? 1 : -1; } }));
+  const fns = []; let last = performance.now(), first = true, acc = 0, n = 0, calm = 0;
+  const loop = now => {
+    requestAnimationFrame(loop);
+    const dt = Math.min((now - last) / 1000, .05), raw = now - last; last = now;
+    if (document.hidden) return;
+    if (first) {   // compile every shader and upload every texture up front, so nothing stutters mid-scroll
+      first = false; scene.traverse(o => { const ms = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
+        ms.forEach(m => ['map', 'bumpMap', 'alphaMap'].forEach(k => m[k] && renderer.initTexture(m[k]))); });
+      renderer.compile(scene, camera);
+      // draw once with culling off so every program is linked now, not when an object first scrolls into view
+      const culled = []; scene.traverse(o => { if (o.frustumCulled) { culled.push(o); o.frustumCulled = false; } });
+      renderer.render(scene, camera); culled.forEach(o => o.frustumCulled = true);
+    }
+    const idle = covers > 0 || (idleFn && idleFn());
+    if (idle && idleDrawn) return;
+    fns.forEach(f => f(dt, now / 1000));
+    renderer.render(scene, camera); idleDrawn = idle;
+    // adaptive resolution: drop pixels when frames are slow, add them back when there is headroom
+    acc += raw; n++;
+    if (acc > 1000) { const avg = acc / n; acc = 0; n = 0;
+      calm = avg < 12 ? calm + 1 : 0;      // only add pixels back after 3 smooth seconds in a row
+      const next = avg > 24 ? Math.max(minDpr, dpr * .8) : calm >= 3 ? Math.min(maxDpr, dpr * 1.1) : dpr;
+      if (next > dpr) calm = 0;
+      if (Math.abs(next - dpr) > .04) { dpr = next; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); canvas.style.height = mobile ? H + 'px' : '100%'; } }
+  };
   requestAnimationFrame(loop);
-  return { renderer, scene, camera, onFrame: f => fns.push(f) };
+  return { renderer, scene, camera, onFrame: f => fns.push(f), idleWhen: f => { idleFn = f; } };
 }
 
 // soft radial texture, stops = [[0,'rgba(..)'],[1,'rgba(..)']]
@@ -71,7 +110,7 @@ export function canvasTex(w, h, draw, repeat) {
   return t;
 }
 // lathe from [[radius, y], ...]
-export function lathe(points, seg = 96) { return new THREE.LatheGeometry(points.map(([r, y]) => new THREE.Vector2(r, y)), seg); }
+export function lathe(points, seg = mobile ? 48 : 96) { return new THREE.LatheGeometry(points.map(([r, y]) => new THREE.Vector2(r, y)), seg); }
 
 export const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
 addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; });
@@ -101,7 +140,7 @@ export function tilt(sel, max = 12) {
 }
 export function floatButton(sel = '.float') {
   const fl = document.querySelector(sel); if (!fl) return;
-  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => fl.classList.toggle('on', s.scroll() > innerHeight * .8) });
+  let on = false; ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { const v = s.scroll() > innerHeight * .8; if (v !== on) { on = v; fl.classList.toggle('on', v); } } });
 }
 export function counters(sel = '[data-c]') {
   document.querySelectorAll(sel).forEach(b => {

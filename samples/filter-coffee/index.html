@@ -21,7 +21,7 @@ body { background: var(--esp); color: var(--cream); font-family: var(--sans); }
 
 header.top { position: absolute; z-index: 30; left: 0; right: 0; top: 34px; display: flex; align-items: center; justify-content: space-between; padding: 26px clamp(18px, 4vw, 56px); }
 .logo { font: 700 22px/1 var(--serif); letter-spacing: .01em; } .logo em { color: var(--brass); }
-header nav { display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(242,230,209,.07); border: 1px solid rgba(242,230,209,.12); backdrop-filter: blur(8px); }
+header nav { display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(242,230,209,.07); border: 1px solid rgba(242,230,209,.12); }
 header nav a { padding: 10px 16px; border-radius: 999px; font: 600 12.5px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #d9c8ad; }
 header nav a:hover { background: var(--cream); color: var(--esp); }
 .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--cream); color: var(--esp); font: 600 14px/1 var(--sans); }
@@ -93,6 +93,9 @@ footer a { color: var(--brass); }
   .visit { grid-template-columns: 1fr; } .peek { display: none; }
 }
 </style>
+<link rel="modulepreload" href="../_shared/vendor/three.module.min.js" />
+<link rel="modulepreload" href="../_shared/engine.js" />
+<link rel="preload" href="../_shared/vendor/gsap.min.js" as="script" />
 </head>
 <body>
 <div class="loader" aria-hidden="true"><svg viewBox="0 0 90 120"><path d="M25 110 C10 85 40 70 25 45 C12 25 30 15 28 5" /><path d="M45 110 C30 85 60 70 45 45 C32 25 50 15 48 5" /><path d="M65 110 C50 85 80 70 65 45 C52 25 70 15 68 5" /></svg><p>Davara &amp; Co.</p></div>
@@ -127,7 +130,7 @@ footer a { color: var(--brass); }
     </div>
   </section>
 
-  <section class="menu" id="menu">
+  <section class="menu" id="menu" data-cover>
     <div class="hd"><h2 class="split">The <em>menu.</em></h2><p>Sample prices for this demo. Tap order and your item is already written into the WhatsApp message.</p></div>
     <div class="rows">
       <div class="row hov" data-img="img/alt1.webp"><span class="i">i.</span><div><h3>Classic Filter Coffee</h3><small>Our signature, served in brass davara</small></div><b>₹40</b><a class="buy" data-n="Classic Filter Coffee" href="#">Order</a></div>
@@ -137,9 +140,9 @@ footer a { color: var(--brass); }
     </div>
   </section>
 
-  <section class="quote"><small>Sample review</small><blockquote>“Tastes exactly like my grandmother's coffee in Mysore.”</blockquote><cite>— Lakshmi R.</cite></section>
+  <section class="quote" data-cover><small>Sample review</small><blockquote>“Tastes exactly like my grandmother's coffee in Mysore.”</blockquote><cite>— Lakshmi R.</cite></section>
 
-  <section class="visit" id="visit">
+  <section class="visit" id="visit" data-cover>
     <h2 class="split">Come for<br />one <em>cup.</em></h2>
     <dl><div><dt>Open</dt><dd>Every day, 6 AM – 10 PM</dd></div><div><dt>Find us</dt><dd>Temple Street, Malleswaram<br />(demo address)</dd></div><div><dt>Fresh decoction</dt><dd>Every 2 hours</dd></div></dl>
   </section>
@@ -194,7 +197,7 @@ const knob = new THREE.Mesh(new THREE.SphereGeometry(.12, 24, 16), steel); knob.
 const lidF = new THREE.Mesh(new THREE.CylinderGeometry(.66, .68, .1, 48), steel); lidF.position.y = 1.18; filter.add(lidF);
 
 // coffee beans (instanced, with a crease)
-const bg = new THREE.SphereGeometry(.13, 20, 14); const bp = bg.attributes.position;
+const bg = new THREE.SphereGeometry(.13, mobile ? 12 : 20, mobile ? 9 : 14); const bp = bg.attributes.position;
 for (let i = 0; i < bp.count; i++) { let x = bp.getX(i), y = bp.getY(i), z = bp.getZ(i); x *= .72; z *= .55; if (z > 0) z -= .035 * Math.exp(-(x * x) / .0006); bp.setXYZ(i, x, y, z); }
 bg.computeVertexNormals();
 const B = mobile ? 44 : 70;
@@ -203,19 +206,20 @@ const beans = new THREE.InstancedMesh(bg, beanMat, B); scene.add(beans);
 const bd = [...Array(B)].map((_, i) => ({ a: i / B * Math.PI * 2, r: 2.1 + Math.random() * .5, y: (Math.random() - .5) * .5, sp: .2 + Math.random() * .2, rx: Math.random() * 6, ry: Math.random() * 6, dir: new THREE.Vector3().randomDirection(), dist: .3 + Math.random() * .6, out: 3 + Math.random() * 4 }));
 
 // powder + decoction drops + stream
-const PN = 500, pw = new Float32Array(PN * 3), pwv = [...Array(PN)].map(() => new THREE.Vector3((Math.random() - .5) * .6, Math.random(), (Math.random() - .5) * .6));
+const PN = mobile ? 220 : 500, pw = new Float32Array(PN * 3), pwv = [...Array(PN)].map(() => new THREE.Vector3((Math.random() - .5) * .6, Math.random(), (Math.random() - .5) * .6));
 const powderG = new THREE.BufferGeometry(); powderG.setAttribute('position', new THREE.BufferAttribute(pw, 3));
 const powder = new THREE.Points(powderG, new THREE.PointsMaterial({ color: 0x6b3a1c, size: .035, transparent: true, opacity: .95 })); scene.add(powder);
 const drops = new THREE.InstancedMesh(new THREE.SphereGeometry(.05, 12, 10), coffeeMat, 6); scene.add(drops);
 const stream = new THREE.Mesh(new THREE.CylinderGeometry(.045, .06, 1, 16, 1, true), new THREE.MeshPhysicalMaterial({ color: 0x8a4e22, roughness: .2, clearcoat: 1, transparent: true, opacity: .95 })); scene.add(stream);
 const steamTex = radial([[0, 'rgba(255,240,220,.35)'], [1, 'rgba(255,240,220,0)']], 64);
-const steam = [...Array(10)].map(() => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: steamTex, transparent: true, depthWrite: false })); scene.add(s); return { s, o: Math.random() }; });
+const steam = [...Array(mobile ? 5 : 10)].map(() => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: steamTex, transparent: true, depthWrite: false })); scene.add(s); return { s, o: Math.random() }; });
 const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial([[0, 'rgba(255,170,80,.45)'], [.5, 'rgba(211,155,69,.1)'], [1, 'rgba(211,155,69,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); glow.scale.set(7, 7, 1); scene.add(glow);
 
 /* ---------- state ---------- */
 const S = { x: 0, y: .25, s: 0, ring: 1, chap: -1, burst: 0, cx: 0 };   // chap -1 = hero, 0..3 chapters
 const HX = mobile ? 0 : 2.4, HY = mobile ? 1.05 : -.1, k = mobile ? .72 : 1;
 const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), v = new THREE.Vector3(), vs = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+const bpv = new THREE.Vector3(), bdir = new THREE.Vector3(), lip = new THREE.Vector3(), cup = new THREE.Vector3();
 const green = new THREE.Color(0x8aa05a), roast = new THREE.Color(0x4a2612);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 let rot = 0;
@@ -239,7 +243,7 @@ onFrame((dt, t) => {
   dSurf.position.y = -.5 + pw8 * .32; dSurf.scale.setScalar(.75 + pw8 * .25); dSurf.material = pw8 > .9 ? froth : coffeeMat;
   // stream from tumbler lip to the davara
   set.updateMatrixWorld(true);
-  const lip = new THREE.Vector3(-.78, .92, 0).applyMatrix4(tumbler.matrixWorld), cup = new THREE.Vector3(0, -.2, 0).applyMatrix4(davara.matrixWorld);
+  lip.set(-.78, .92, 0).applyMatrix4(tumbler.matrixWorld); cup.set(0, -.2, 0).applyMatrix4(davara.matrixWorld);
   const len = lip.distanceTo(cup), show = pw8 > .6 && S.s > .2;
   stream.visible = show; if (show) { stream.position.copy(lip).add(cup).multiplyScalar(.5); stream.quaternion.setFromUnitVectors(up, v.copy(lip).sub(cup).normalize()); stream.scale.set(k, len * Math.min(1, (pw8 - .6) * 3), k); }
   // filter
@@ -251,7 +255,7 @@ onFrame((dt, t) => {
   for (let i = 0; i < B; i++) {
     const d = bd[i], a = d.a + t * d.sp;
     const ringP = v.set(S.x + Math.cos(a) * d.r * k * S.ring, (c < -.5 ? S.y : HY) + d.y + Math.sin(a) * .35 * k, Math.sin(a) * d.r * .45 * k);
-    const ballP = new THREE.Vector3(HX, HY, 0).addScaledVector(d.dir.clone().applyAxisAngle(up, t * .8), d.dist * k * (1 + .08 * Math.sin(t * 3 + i)));
+    const ballP = bpv.set(HX, HY, 0).addScaledVector(bdir.copy(d.dir).applyAxisAngle(up, t * .8), d.dist * k * (1 + .08 * Math.sin(t * 3 + i)));
     const w = Math.min(1, roastW + grindW);
     v.lerp(ballP, w);
     e3.set(d.rx + t * (.5 + w * 2), d.ry + t * .7, 0); q.setFromEuler(e3);
@@ -261,8 +265,8 @@ onFrame((dt, t) => {
   beans.instanceMatrix.needsUpdate = true;
   // powder falls while grinding
   const pa = powderG.attributes.position.array, pv = grindW;
-  for (let i = 0; i < PN; i++) { const p = pwv[i]; const f = (p.y + t * .35) % 1; pa[i * 3] = HX + p.x * k * (1 + f); pa[i * 3 + 1] = HY + .6 * k - f * 2.6 * k; pa[i * 3 + 2] = p.z; }
-  powderG.attributes.position.needsUpdate = true; powder.material.opacity = pv; powder.visible = pv > .01;
+  if (pv > .01) for (let i = 0; i < PN; i++) { const p = pwv[i]; const f = (p.y + t * .35) % 1; pa[i * 3] = HX + p.x * k * (1 + f); pa[i * 3 + 1] = HY + .6 * k - f * 2.6 * k; pa[i * 3 + 2] = p.z; }
+  if (pv > .01) powderG.attributes.position.needsUpdate = true; powder.material.opacity = pv; powder.visible = pv > .01;
   // steam over the cup
   steam.forEach((o, i) => { const f = (t * .18 + o.o) % 1; o.s.position.set(set.position.x + Math.sin(t + i) * .25 * k, set.position.y + (1.4 + f * 1.8) * k, .3); o.s.scale.setScalar((.6 + f * 1.4) * k); o.s.material.opacity = Math.sin(f * Math.PI) * .55 * S.s * Math.max(heroW, pourW); });
   glow.position.set(set.position.x, set.position.y, -2); glow.material.opacity = S.s;

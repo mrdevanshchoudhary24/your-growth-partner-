@@ -120,6 +120,9 @@ footer a { color: var(--green); font-weight: 600; }
   .area { grid-template-columns: 1fr; }
 }
 </style>
+<link rel="modulepreload" href="../_shared/vendor/three.module.min.js" />
+<link rel="modulepreload" href="../_shared/engine.js" />
+<link rel="preload" href="../_shared/vendor/gsap.min.js" as="script" />
 </head>
 <body>
 <div class="loader" aria-hidden="true"><div class="ball"></div><p>Packing your order</p></div>
@@ -161,7 +164,7 @@ footer a { color: var(--green); font-weight: 600; }
     </div>
   </section>
 
-  <section class="bento" id="offers">
+  <section class="bento" id="offers" data-cover>
     <h2 class="split">Today's <em>offers.</em></h2>
     <div class="grid">
       <a class="tile t1 hov wa" href="#"><span class="tag">Best seller</span><div><h3>Vegetable<br />combo</h3><p>Onion, tomato, potato · 1 kg each</p><div class="pr" style="margin-top:14px">₹99 <s>₹130</s></div></div><img src="img/hero.webp" alt="" loading="lazy" /></a>
@@ -195,7 +198,7 @@ const BRAND = 'Hi Devansh, I saw the Grocery store demo website (Daily Fresh Mar
 waLinks('Grocery store', 'Daily Fresh Mart'); smooth(.1); splitWords();
 
 /* ---------- scene ---------- */
-const { scene, camera, onFrame } = makeStage(document.getElementById('gl'), { exposure: 1.05, envBlur: .06 });
+const { scene, camera, onFrame, idleWhen } = makeStage(document.getElementById('gl'), { exposure: 1.05, envBlur: .04 });
 scene.add(new THREE.HemisphereLight(0xffffff, 0x9fc28a, 1.1));
 const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-4, 6, 5); scene.add(key);
 const shine = (color, rough = .3, cc = 1) => new THREE.MeshPhysicalMaterial({ color, roughness: rough, clearcoat: cc, clearcoatRoughness: .2 });
@@ -262,6 +265,8 @@ onFrame((dt, t) => {
     it.m.scale.setScalar(Math.max(.0001, it.base * k * vis * S.os * (S.s > .01 ? 1 : 0)));
   });
 });
+
+idleWhen(() => S.drive > .995);
 
 /* ---------- intro ---------- */
 const intro = gsap.timeline({ paused: true })
