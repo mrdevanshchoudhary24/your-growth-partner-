@@ -1,6 +1,11 @@
-# Devansh — Your Growth Partner (website)
+# Devansh — Your Growth Partner · Website Building landing page
 
-Static one-page site (HTML + CSS, no build step). `index.html` is the page; fonts, logos, images and reels are in `assets/`.
+Static site (HTML + CSS, no build step).
 
-Deploy on Vercel: import this repo → Framework preset **Other** → no build command → output directory `.` (root).
-Source of truth / brief: `agency-hq/brand/our-agency/website/`.
+- `index.html` — Website Building landing page (samples, what you get, packages, process, FAQ).
+- `samples/<id>/` — 6 concept demo websites (café, clinic, coaching, salon, gym, grocery store). Fictional businesses, clearly labelled "Concept demo". Their WhatsApp buttons open Devansh's WhatsApp with a message naming the demo.
+- `samples/_build.py` — regenerates the demo sites from data: `python3 samples/_build.py`.
+- `agency.html` — previous full-agency page (growth system, reels, ads).
+- Photos in samples: Pexels (free licence).
+
+Hosting: GitHub Pages (Settings → Pages → Deploy from branch `main` / root) or Vercel (Framework: Other, no build).
