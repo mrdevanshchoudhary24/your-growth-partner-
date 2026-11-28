@@ -1,162 +1,361 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Gau Amrit — A2 Bilona Ghee (concept demo)</title><meta name="robots" content="noindex" />
-<meta name="description" content="Concept demo website for a a2 bilona ghee, designed by Devansh — Your Growth Partner. Not a real business." />
-<meta name="theme-color" content="#1f3a28" />
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gau Amrit — A2 Bilona Ghee (concept demo)</title>
+<meta name="robots" content="noindex" />
+<meta name="description" content="Concept demo website for an A2 bilona ghee brand, designed by Devansh — Your Growth Partner. Gau Amrit is not a real business." />
+<meta name="theme-color" content="#11241a" />
+<link rel="stylesheet" href="../_shared/base.css" />
 <style>
-@font-face { font-family: "DM Sans"; font-weight: 400; font-style: normal; src: url("../_shared/fonts/dmsans-400.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "DM Sans"; font-weight: 700; font-style: normal; src: url("../_shared/fonts/dmsans-700.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-style: normal; src: url("../_shared/fonts/cormorant-600.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-style: italic; src: url("../_shared/fonts/cormorant-600i.woff2") format("woff2"); font-display: swap; }
-:root { --bg:#1f3a28; --band:#f0b43c; --text:#fdf3dc; --accent:#f2b33d; --soft:#faf5e6; --ink:#1c2e20; --muted:#5f6b5c; --card:#fffdf6;
-  --head:"Cormorant Garamond", Georgia, serif; --body:"DM Sans", system-ui, sans-serif; --ease:cubic-bezier(.2,.7,.2,1); }
-* { box-sizing:border-box; margin:0; padding:0; } html { scroll-behavior:smooth; }
-body { font-family:var(--body); color:var(--ink); background:var(--soft); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-a { color:inherit; text-decoration:none; } img { display:block; max-width:100%; }
-.wrap { max-width:1240px; margin:0 auto; padding:0 clamp(18px,4vw,48px); }
-.demo { position:relative; z-index:30; background:#111; color:#eee; font:500 12.5px/1.4 system-ui,sans-serif; text-align:center; padding:8px 12px; } .demo a { color:#e2c47c; text-decoration:underline; }
+@font-face { font-family: "Cormorant"; font-weight: 600; src: url("../_shared/fonts/cormorant-600.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cormorant"; font-weight: 600; font-style: italic; src: url("../_shared/fonts/cormorant-600i.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Sans"; font-weight: 400; src: url("../_shared/fonts/dmsans-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Sans"; font-weight: 700; src: url("../_shared/fonts/dmsans-700.woff2") format("woff2"); font-display: swap; }
+:root { --g: #11241a; --g2: #0b1912; --gold: #f2b33d; --gold2: #ffd27a; --cream: #f7f0de; --ink: #1b2b20; --muted: #9fb0a2; --serif: "Cormorant", Georgia, serif; --sans: "DM Sans", system-ui, sans-serif; }
+body { background: var(--g); color: var(--cream); font-family: var(--sans); }
+.cursor { color: var(--gold); }
+
+/* loader: the screen fills with ghee */
+.loader { position: fixed; inset: 0; z-index: 100; background: var(--g2); overflow: hidden; display: grid; place-items: center; }
+.loader .fill { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; background: linear-gradient(var(--gold2), var(--gold)); transform-origin: bottom; transform: scaleY(0); }
+.loader .fill::before { content: ""; position: absolute; left: -10%; right: -10%; top: -38px; height: 40px; background: radial-gradient(40px 22px at 40px 40px, var(--gold2) 98%, transparent) 0 0 / 80px 40px repeat-x; animation: wave 1.2s linear infinite; }
+@keyframes wave { to { transform: translateX(80px); } }
+.loader p { position: relative; z-index: 2; font: italic 600 clamp(40px, 6vw, 80px)/1 var(--serif); color: var(--cream); mix-blend-mode: difference; }
+
+nav.top { position: absolute; z-index: 30; left: 0; right: 0; top: 34px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 22px clamp(18px, 4vw, 52px); }
+nav.top .links { display: flex; gap: 30px; font: 500 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+nav.top .links a { opacity: .75; } nav.top .links a:hover { opacity: 1; color: var(--gold); }
+.logo { justify-self: center; text-align: center; font: italic 600 30px/1 var(--serif); letter-spacing: .02em; }
+.logo small { display: block; font: 700 9.5px/1 var(--sans); letter-spacing: .34em; text-transform: uppercase; color: var(--gold); margin-top: 6px; font-style: normal; }
+.pill { justify-self: end; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 22px; border-radius: 999px; background: var(--gold); color: var(--g2); font: 700 13.5px/1 var(--sans); box-shadow: 0 12px 30px rgba(242,179,61,.25); }
+.pill.dark { background: var(--g2); color: var(--cream); }
+
 /* hero */
-.hero { position:relative; min-height:max(640px, calc(100svh - 34px)); background:var(--bg); color:var(--text); overflow:hidden; display:flex; flex-direction:column; }
-.top { position:relative; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px clamp(18px,4vw,48px); }
-.logo { display:flex; align-items:center; gap:10px; font:600 15px/1 var(--body); letter-spacing:.14em; text-transform:uppercase; }
-.logo i { font-style:normal; width:34px; height:34px; border-radius:50%; border:1.5px solid currentColor; display:flex; align-items:center; justify-content:center; font-size:15px; letter-spacing:0; }
-.top nav { display:flex; gap:34px; font:500 13px/1 var(--body); letter-spacing:.16em; text-transform:uppercase; opacity:.85; }
-.top nav a:hover { color:var(--accent); }
-.pill { display:inline-flex; align-items:center; gap:9px; min-height:44px; padding:0 20px; border-radius:999px; font:600 14px/1 var(--body); background:#25d366; color:#fff; transition:transform .2s, box-shadow .2s; box-shadow:0 10px 24px rgba(0,0,0,.18); }
-.pill:hover { transform:translateY(-2px); } .pill svg { width:19px; height:19px; }
-.stage { position:relative; flex:1; display:flex; align-items:center; justify-content:center; }
-.shape { position:absolute; left:0; right:0; bottom:0; width:100%; height:46%; z-index:0; }
-.shape.full { top:0; height:100%; }
-.petals i { position:absolute; border-radius:50%; filter:blur(30px); opacity:.65; }
-.petals i:nth-child(1) { width:520px; height:520px; left:-120px; top:-80px; background:#fff; }
-.petals i:nth-child(2) { width:460px; height:460px; right:-100px; bottom:-120px; background:#f0b43c; }
-.petals i:nth-child(3) { width:300px; height:300px; left:40%; top:20%; background:#ffe9e2; }
-.words { position:relative; z-index:2; width:100%; display:flex; justify-content:center; gap:min(33vw,500px); align-items:center; padding:0 clamp(10px,3vw,40px); font:600 clamp(76px,10.6vw,190px)/.9 var(--head); letter-spacing:-.02em; font-style: italic; pointer-events:none; }
+.hero { position: relative; height: 100svh; min-height: 680px; overflow: hidden; }
+.drip { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 46%; }
+.drip .band { transform-origin: top; }
+.drop { position: absolute; width: 14px; height: 18px; background: var(--gold); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; opacity: 0; }
+.hero .words { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-38%); display: flex; justify-content: center; gap: min(30vw, 440px); font: italic 600 clamp(96px, 15vw, 250px)/.85 var(--serif); letter-spacing: -.02em; pointer-events: none; }
+.hero .words .ch { display: inline-block; }
+.corner { position: absolute; font: 500 12px/1.6 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.corner b { color: var(--gold); font-weight: 700; }
+.c1 { left: clamp(18px, 4vw, 52px); bottom: 34px; max-width: 300px; text-transform: none; letter-spacing: 0; font-size: 15px; color: #d7dccf; }
+.c2 { right: clamp(18px, 4vw, 52px); bottom: 34px; text-align: right; }
+.c3 { left: 50%; bottom: 30px; transform: translateX(-50%); }
 
-.obj { position:absolute; z-index:3; left:50%; top:50%; width:min(40vw, 580px); transform:translate(-50%,-52%); filter:drop-shadow(0 40px 50px rgba(0,0,0,.35)); }
-.obj img { width:100%; }
-.foot { position:relative; z-index:5; display:grid; grid-template-columns:1fr auto 1fr; align-items:end; gap:24px; padding:0 clamp(18px,4vw,48px) 30px; }
-.foot p { max-width:300px; font:400 14.5px/1.6 var(--body); opacity:.9; }
-.stat { justify-self:end; text-align:right; } .stat b { display:block; font:600 clamp(40px,4.4vw,64px)/1 var(--head); color:var(--accent); font-style: italic; }
-.stat span { font:500 11.5px/1.4 var(--body); letter-spacing:.18em; text-transform:uppercase; opacity:.8; }
-/* marquee */
-.mq { background:var(--accent); color:#f0b43c; overflow:hidden; white-space:nowrap; }
-.mq div { display:inline-block; padding:16px 0; font:600 15px/1 var(--body); letter-spacing:.14em; text-transform:uppercase; animation:mq 32s linear infinite; }
-.mq i { font-style:normal; margin:0 22px; opacity:.6; }
-@keyframes mq { to { transform:translateX(-50%); } }
-/* sections */
-.sec { padding:clamp(70px,9vw,120px) 0; }
-.kick { font:600 12px/1 var(--body); letter-spacing:.22em; text-transform:uppercase; color:var(--accent);  }
-h2 { font:600 clamp(36px,4.6vw,66px)/1.02 var(--head); margin-top:16px; letter-spacing:-.01em; font-style: italic; }
+/* merge: 30 drops -> 1 */
+.merge { position: relative; height: 380vh; }
+.merge .stick { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+.merge .txt { grid-column: 2; padding-right: clamp(18px, 7vw, 120px); }
+.kick { font: 700 11.5px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+h2 { font: 600 clamp(46px, 6vw, 96px)/.95 var(--serif); letter-spacing: -.01em; }
+h2 em { color: var(--gold); }
+.big { font: italic 600 clamp(150px, 20vw, 300px)/.8 var(--serif); color: var(--gold); margin-top: 10px; font-variant-numeric: tabular-nums; }
+.big small { font: 700 14px/1 var(--sans); letter-spacing: .25em; color: var(--cream); font-style: normal; margin-left: 10px; }
+.merge .lines { margin-top: 26px; position: relative; height: 3.2em; font: 600 clamp(26px, 2.6vw, 38px)/1.1 var(--serif); }
+.merge .lines span { position: absolute; left: 0; top: 0; opacity: 0; }
+.merge .bar { margin-top: 30px; height: 2px; background: rgba(247,240,222,.15); max-width: 420px; } .merge .bar i { display: block; height: 100%; width: 0; background: var(--gold); }
 
-.story { display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(30px,6vw,90px); align-items:center; }
-.story p.lead { font:400 18px/1.7 var(--body); color:var(--muted); margin-top:20px; max-width:34em; }
-.story ul { list-style:none; margin-top:26px; display:grid; gap:12px; }
-.story li { display:flex; gap:12px; align-items:center; font:600 15.5px/1.4 var(--body); }
-.story li::before { content:""; width:22px; height:22px; border-radius:50%; flex:none; background:var(--accent) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/14px no-repeat; }
-.story-vis { position:relative; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 50% 45%, var(--card) 0%, color-mix(in srgb, var(--bg) 22%, var(--soft)) 70%); display:flex; align-items:center; justify-content:center; }
-.story-vis img { width:82%; filter:drop-shadow(0 30px 40px rgba(0,0,0,.25)); }
-.products { background:color-mix(in srgb, var(--bg) 10%, var(--soft)); }
-.ph { display:flex; justify-content:space-between; align-items:end; gap:20px; flex-wrap:wrap; margin-bottom:40px; }
-.ph p { color:var(--muted); max-width:28em; line-height:1.6; }
-.grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
-.pc { background:var(--card); border-radius:24px; overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,.08); transition:transform .3s var(--ease), box-shadow .3s; display:flex; flex-direction:column; }
-.pc:hover { transform:translateY(-4px); box-shadow:0 26px 50px rgba(0,0,0,.14); }
-.pc-img { aspect-ratio:1/.8; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 22%, var(--card)), var(--card) 70%); padding:18px; }
-.pc-img img { max-height:100%; object-fit:contain; transition:transform .5s var(--ease); } .pc:hover .pc-img img { transform:scale(1.05) rotate(-2deg); }
-.pc-mark { font-size:64px; color:var(--accent); }
-.pc-b { padding:20px 20px 22px; display:flex; flex-direction:column; flex:1; }
-.pc h3 { font:600 21px/1.2 var(--head); font-style: italic; } 
-.pc p { color:var(--muted); font-size:14px; margin-top:6px; line-height:1.5; }
-.pc-f { display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:16px; } .pc-f b { font:700 19px/1 var(--body); }
-.pc-f a { font:600 13.5px/1 var(--body); color:var(--accent);  min-height:40px; display:inline-flex; align-items:center; }
-.steps { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:46px; border-top:1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
-.steps li { padding:28px 24px 0 0; } .steps span { font:600 46px/1 var(--head); color:var(--accent); font-style: italic; }
-.steps h3 { font:600 20px/1.2 var(--body); margin-top:14px; } .steps p { color:var(--muted); margin-top:6px; font-size:14.5px; line-height:1.5; }
-.quote { background:var(--bg); color:var(--text); text-align:center; }
-.quote blockquote { font:600 clamp(28px,3.6vw,50px)/1.2 var(--head); max-width:900px; margin:18px auto 0; font-style: italic; }
-.quote cite { display:block; margin-top:22px; font:500 13px/1 var(--body); letter-spacing:.18em; text-transform:uppercase; font-style:normal; opacity:.8; }
-.quote .tag { display:inline-block; padding:6px 12px; border-radius:999px; border:1px solid currentColor; font:600 11px/1 var(--body); letter-spacing:.14em; text-transform:uppercase; opacity:.7; }
-.visit { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-.vc { border-radius:28px; padding:clamp(28px,4vw,48px); background:var(--card); box-shadow:0 18px 40px rgba(0,0,0,.08); }
-.vc h2 { margin-top:10px; font-size:clamp(32px,3.6vw,52px); } .vc p { color:var(--muted); margin-top:14px; line-height:1.6; }
-.vc .pill { margin-top:26px; min-height:54px; padding:0 26px; font-size:15.5px; }
-.map { position:relative; border-radius:28px; overflow:hidden; min-height:320px; background:#e8eaed; }
-.map svg { position:absolute; inset:0; width:100%; height:100%; } .map .pin { position:absolute; left:50%; top:48%; width:42px; height:60px; transform:translate(-50%,-100%); }
-.map span { position:absolute; left:18px; bottom:18px; background:#fff; color:#1a73e8; font:600 14px/1 Arial,sans-serif; padding:12px 16px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,.2); }
-footer { background:var(--bg); color:var(--text); padding:40px 0 28px; }
-footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px; align-items:center; }
-footer small { width:100%; opacity:.6; font-size:12.5px; border-top:1px solid color-mix(in srgb, var(--text) 18%, transparent); padding-top:16px; } footer small a { color:var(--accent); }
-.soc { display:flex; gap:10px; } .soc a { width:44px; height:44px; border-radius:12px; background:#fff; display:flex; align-items:center; justify-content:center; } .soc img { width:22px; height:22px; }
-.float { opacity:0; pointer-events:none; transition:opacity .3s; position:fixed; right:18px; bottom:18px; z-index:20; width:58px; height:58px; border-radius:50%; background:#25d366; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 26px rgba(0,0,0,.3); } .float svg { width:30px; height:30px; }
+/* process: bilona */
+.process { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+.process .steps { grid-column: 2; padding: 10vh clamp(18px, 7vw, 120px) 20vh 0; }
+.step { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; opacity: .25; transition: opacity .5s; }
+.step.on { opacity: 1; }
+.step .n { font: italic 600 92px/1 var(--serif); color: var(--gold); }
+.step h3 { font: 600 clamp(38px, 4vw, 58px)/1 var(--serif); margin-top: 6px; }
+.step p { margin-top: 14px; color: #c9d2c4; max-width: 30em; line-height: 1.7; font-size: 16px; }
 
-/* motion */
-@media (prefers-reduced-motion: no-preference) {
-  .obj { animation:in 1.2s var(--ease) both .15s; } .obj img { animation:float 6s ease-in-out infinite 1.4s; }
-  .words span { animation:wd 1s var(--ease) both; } .words span:last-child { animation-delay:.12s; }
-  .js .rise { opacity:0; transform:translateY(26px); } .js .rise.in { opacity:1; transform:none; transition:opacity .8s var(--ease), transform .8s var(--ease); }
-  .shape { animation:sh 1.4s var(--ease) both; }
+/* shop */
+.shop { position: relative; z-index: 4; background: var(--cream); color: var(--ink); padding: clamp(90px, 11vw, 150px) clamp(18px, 5vw, 80px); border-radius: 40px 40px 0 0; }
+.shop .hd { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+.toggle { display: inline-flex; padding: 5px; border-radius: 999px; background: #ece2c8; }
+.toggle button { min-height: 44px; padding: 0 20px; border-radius: 999px; font: 700 13.5px/1 var(--sans); color: #6b6249; transition: background .3s, color .3s; }
+.toggle button[aria-pressed="true"] { background: var(--g); color: var(--cream); }
+.prods { margin-top: 50px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; perspective: 1200px; }
+.prod { position: relative; border-radius: 30px; background: #fffaf0; padding: 22px 22px 26px; transform-style: preserve-3d; box-shadow: 0 20px 50px rgba(30,40,20,.08); }
+.prod .im { aspect-ratio: 1/.9; border-radius: 22px; background: radial-gradient(circle at 50% 45%, #fff3cf, #f3e6c2 70%); display: grid; place-items: center; overflow: hidden; transform: translateZ(40px); }
+.prod .im img { width: 82%; transition: transform .6s cubic-bezier(.2,.7,.2,1); } .prod:hover .im img { transform: scale(1.07) rotate(-3deg); }
+.prod h3 { margin-top: 20px; font: 600 28px/1.1 var(--serif); }
+.prod p { margin-top: 6px; color: #6f735f; font-size: 14.5px; }
+.prod .row { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+.prod .price { font: 700 22px/1 var(--sans); } .prod .price s { font-size: 14px; color: #9a9580; margin-left: 8px; font-weight: 400; }
+.prod .row a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 999px; background: var(--g); color: var(--cream); font: 700 13px/1 var(--sans); }
+.shop .note { margin-top: 24px; font-size: 13px; color: #7d7a66; }
+.promise { margin-top: 70px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #e3d9bd; }
+.promise div { padding: 26px 20px 0 0; } .promise b { font: italic 600 30px/1 var(--serif); color: #9a6a12; } .promise p { margin-top: 8px; font-size: 14px; color: #6f735f; line-height: 1.5; }
+
+/* review band */
+.review { position: relative; z-index: 4; background: var(--gold); color: var(--g2); padding: clamp(80px, 10vw, 130px) clamp(18px, 6vw, 96px); text-align: center; }
+.review .tg { display: inline-block; font: 700 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; border: 1px solid; padding: 8px 14px; border-radius: 999px; opacity: .7; }
+.review blockquote { margin: 26px auto 0; max-width: 1000px; font: italic 600 clamp(40px, 5.4vw, 84px)/1 var(--serif); }
+.review cite { display: block; margin-top: 22px; font: 700 12px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; font-style: normal; }
+
+/* cta */
+.cta { position: relative; height: 150vh; }
+.cta .stick { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; padding-bottom: 12vh; }
+.cta h2 { font-size: clamp(56px, 8vw, 130px); }
+.cta p { margin-top: 14px; color: #cfd6c8; }
+.cta .pill { justify-self: auto; margin-top: 28px; min-height: 58px; padding: 0 30px; font-size: 15px; }
+footer { background: var(--g2); padding: 44px clamp(18px, 4vw, 52px) 26px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+footer a { color: var(--gold); }
+
+@media (max-width: 900px) {
+  nav.top { grid-template-columns: auto 1fr; } nav.top .links { display: none; } .logo { justify-self: start; text-align: left; }
+  .hero .words { flex-direction: column; align-items: center; gap: 52vw; top: 46%; font-size: clamp(90px, 27vw, 150px); }
+  .c2, .c3 { display: none; }
+  .merge .stick { grid-template-columns: 1fr; align-items: end; } .merge .txt { grid-column: 1; padding: 0 20px 8vh; }
+  .big { font-size: 120px; } .merge .lines { font-size: 24px; }
+  .process { grid-template-columns: 1fr; } .process .steps { grid-column: 1; padding: 50vh 20px 20vh; }
+  .step { min-height: 60vh; justify-content: flex-end; } .step p { background: rgba(11,25,18,.6); }
+  .prods { grid-template-columns: 1fr; } .promise { grid-template-columns: 1fr 1fr; }
 }
-@keyframes in { from { opacity:0; transform:translate(-50%,-40%) scale(.85) rotate(-6deg); } to { opacity:1; transform:translate(-50%,-52%); } }
-@keyframes float { 0%,100% { transform:translateY(0) rotate(0); } 50% { transform:translateY(-14px) rotate(1.2deg); } }
-@keyframes wd { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:none; } }
-@keyframes sh { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:none; } }
-@media (max-width:900px) {
-  .top nav { display:none; }
-  .stage { flex-direction:column; padding:20px 0; min-height:520px; }
-  .words { flex-direction:column; gap:min(62vw,360px); font-size:clamp(64px,19vw,120px); text-align:center; }
-  .obj { width:min(86vw,460px); }
-  .foot { grid-template-columns:1fr; text-align:left; } .foot .pill { justify-self:start; } .stat { justify-self:start; text-align:left; }
-  .story, .visit { grid-template-columns:1fr; } .grid { grid-template-columns:1fr 1fr; } .steps { grid-template-columns:1fr 1fr; gap:10px; }
-}
-@media (max-width:520px) { .grid { grid-template-columns:1fr; } .logo b { display:none; } }
 </style>
-<script>document.documentElement.classList.add('js');</script></head>
+</head>
 <body>
-<div class="demo">Concept demo by <a href="../../index.html">Devansh — Your Growth Partner</a> · Gau Amrit is not a real business · <a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20A2%20Bilona%20Ghee%20demo%20website%20%28Gau%20Amrit%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Get a website like this</a></div>
-<header class="hero">
-  <div class="top"><a class="logo" href="#"><i>◈</i><b>Gau Amrit</b></a>
-    <nav aria-label="Main"><a href="#story">Our Process</a><a href="#products">Shop</a><a href="#visit">Contact</a></nav>
-    <a class="pill" href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20A2%20Bilona%20Ghee%20demo%20website%20%28Gau%20Amrit%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>Order on WhatsApp</a></div>
-  <div class="stage"><svg class="shape" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true"><path fill="#f0b43c" d="M0 0 H1440 V120 C1400 120 1395 150 1392 210 C1389 262 1356 262 1353 210 C1350 160 1340 120 1290 120 C1230 120 1228 165 1225 300 C1222 360 1180 360 1177 300 C1174 170 1170 120 1110 120 C1050 120 1046 150 1043 190 C1040 232 1008 232 1005 190 C1002 150 995 120 930 120 C860 120 856 170 853 340 C850 400 808 400 805 340 C802 175 798 120 730 120 C670 120 667 150 664 230 C661 286 625 286 622 230 C619 150 612 120 540 120 C480 120 476 160 473 260 C470 320 430 320 427 260 C424 160 418 120 350 120 C290 120 286 140 283 180 C280 220 246 220 243 180 C240 140 232 120 170 120 C110 120 106 170 103 320 C100 380 58 380 55 320 C52 170 46 120 0 120 Z"/></svg>
-    <h1 class="words"><span>Desi</span><span>Ghee</span></h1>
-    <div class="obj"><img src="img/hero.webp" alt="Gau Amrit — A2 Bilona Ghee" fetchpriority="high" /></div>
-  </div>
-  <div class="foot"><p>Hand-churned A2 bilona ghee from grass-fed desi cows. Golden, grainy and full of aroma — the way it should be.</p><a class="pill" href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20A2%20Bilona%20Ghee%20demo%20website%20%28Gau%20Amrit%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>Order on WhatsApp</a><div class="stat"><b>100%</b><span>Bilona, no shortcuts</span></div></div>
-</header>
-<div class="mq" aria-hidden="true"><div>A2 milk from desi cows <i>✦</i> Bilona hand-churned <i>✦</i> Lab-tested purity <i>✦</i> Ships across India <i>✦</i> A2 milk from desi cows <i>✦</i> Bilona hand-churned <i>✦</i> Lab-tested purity <i>✦</i> Ships across India <i>✦</i> </div></div>
+<div class="loader" aria-hidden="true"><div class="fill"></div><p>Gau Amrit</p></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+<div class="demo">Concept demo by <a href="../../index.html">Devansh — Your Growth Partner</a> · Gau Amrit is not a real business · <a class="wa" href="#">Get a website like this</a></div>
+
+<nav class="top" aria-label="Main">
+  <div class="links"><a href="#process">Process</a><a href="#shop">Shop</a></div>
+  <a class="logo" href="#">Gau Amrit<small>A2 Bilona Ghee</small></a>
+  <a class="pill mag wa" href="#"><svg class="wa-ic" viewBox="0 0 24 24"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 00-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1012.05 2z"/></svg>Order now</a>
+</nav>
+
 <main>
-<section class="sec" id="story"><div class="wrap story">
-  <div class="rise"><p class="kick">Our Process</p><h2>30 litres of milk. One litre of ghee.</h2><p class="lead">We set curd overnight, churn it by hand with a wooden bilona, and slow-cook the butter on a wood fire. It takes time, and you can taste it.</p><ul><li>Grass-fed Gir cows</li><li>No preservatives, no colour</li><li>Glass jars, never plastic</li></ul></div>
-  <div class="story-vis rise"><img src="img/alt1.webp" alt="" loading="lazy" /></div>
-</div>
-<div class="wrap"><ol class="steps"><li class="rise"><span>01</span><h3>Milk</h3><p>From grass-fed Gir cows</p></li><li class="rise"><span>02</span><h3>Curd</h3><p>Set overnight in clay pots</p></li><li class="rise"><span>03</span><h3>Churn</h3><p>Bilona, by hand</p></li><li class="rise"><span>04</span><h3>Cook</h3><p>Slow, on a wood fire</p></li></ol></div></section>
-<section class="sec products" id="products"><div class="wrap">
-  <div class="ph rise"><div><p class="kick">Shop</p><h2>Shop</h2></div><p>Prices in this demo are sample prices. Order anything on WhatsApp.</p></div>
-  <div class="grid"><article class="pc rise"><div class="pc-img"><img src="img/hero.webp" alt="" loading="lazy" /></div>
-      <div class="pc-b"><h3>A2 Bilona Ghee 500 ml</h3><p>Glass jar</p><div class="pc-f"><b>₹950</b><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20A2%20Bilona%20Ghee%20demo%20website%20%28Gau%20Amrit%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Order →</a></div></div></article><article class="pc rise"><div class="pc-img"><img src="img/alt1.webp" alt="" loading="lazy" /></div>
-      <div class="pc-b"><h3>A2 Bilona Ghee 1 L</h3><p>Glass jar</p><div class="pc-f"><b>₹1,800</b><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20A2%20Bilona%20Ghee%20demo%20website%20%28Gau%20Amrit%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Order →</a></div></div></article><article class="pc rise"><div class="pc-img"><img src="img/alt2.webp" alt="" loading="lazy" /></div>
-      <div class="pc-b"><h3>Gift Jar 250 ml</h3><p>With wooden spoon</p><div class="pc-f"><b>₹550</b><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20A2%20Bilona%20Ghee%20demo%20website%20%28Gau%20Amrit%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Order →</a></div></div></article><article class="pc rise"><div class="pc-img"><span class="pc-mark">◈</span></div>
-      <div class="pc-b"><h3>Monthly Subscription</h3><p>1 L every month</p><div class="pc-f"><b>₹1,700/mo</b><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20A2%20Bilona%20Ghee%20demo%20website%20%28Gau%20Amrit%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Order →</a></div></div></article></div></div></section>
-<section class="sec quote"><div class="wrap rise"><span class="tag">Sample review</span><blockquote>“The smell when you open the jar — that is real ghee.”</blockquote><cite>Neha S.</cite></div></section>
-<section class="sec" id="visit"><div class="wrap visit">
-  <div class="vc rise"><p class="kick">Contact</p><h2>Come by, or just message us.</h2><p>Orders on WhatsApp · 9 AM – 8 PM<br />Farm outlet, Ajmer Road (demo address)</p><a class="pill" href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20A2%20Bilona%20Ghee%20demo%20website%20%28Gau%20Amrit%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>Order on WhatsApp</a></div>
-  <div class="map rise" role="img" aria-label="Map"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice"><rect width="600" height="340" fill="#e8eaed"/><rect x="420" y="20" width="150" height="110" rx="14" fill="#c3ecb2"/><rect x="30" y="210" width="170" height="100" rx="14" fill="#c3ecb2"/><path d="M-10 190 L 610 150" stroke="#fff" stroke-width="26"/><path d="M-10 190 L 610 150" stroke="#fde293" stroke-width="12"/><path d="M230 -10 L 270 350" stroke="#fff" stroke-width="20"/><path d="M470 -10 L 440 350" stroke="#fff" stroke-width="16"/></svg>
-    <svg class="pin" viewBox="0 0 24 34"><path fill="#EA4335" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 34 12 34s12-13.5 12-22.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.7" r="4.4" fill="#A50E0E"/></svg><span>Open in Google Maps</span></div>
-</div></section>
+  <section class="hero">
+    <svg class="drip" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+      <path class="band" fill="#f2b33d" d="M0 0H1440V90C1400 90 1396 120 1393 170 1390 215 1356 215 1353 170 1350 125 1340 90 1290 90 1232 90 1228 135 1225 250 1222 305 1180 305 1177 250 1174 140 1170 90 1110 90 1050 90 1046 120 1043 160 1040 200 1008 200 1005 160 1002 120 995 90 930 90 862 90 856 140 853 290 850 345 808 345 805 290 802 145 798 90 730 90 670 90 667 120 664 190 661 240 625 240 622 190 619 120 612 90 540 90 480 90 476 130 473 220 470 275 430 275 427 220 424 130 418 90 350 90 290 90 286 110 283 150 280 188 246 188 243 150 240 110 232 90 170 90 110 90 106 140 103 270 100 325 58 325 55 270 52 140 46 90 0 90Z" />
+    </svg>
+    <h1 class="words"><span class="a">Desi</span><span class="b">Ghee</span></h1>
+    <p class="corner c1">Hand-churned A2 bilona ghee from grass-fed Gir cows. Golden, grainy and full of aroma.</p>
+    <p class="corner c3">Scroll to make a jar</p>
+    <p class="corner c2"><b>Bilona method</b><br />No preservatives<br />Glass jars only</p>
+  </section>
+
+  <section class="merge">
+    <div class="stick">
+      <div class="txt">
+        <p class="kick">Why it costs more</p>
+        <div class="big"><span class="cnt">30</span><small>LITRES</small></div>
+        <div class="lines"><span>of fresh A2 milk…</span><span>set into curd, churned by hand…</span><span>slow-cooked on a wood fire…</span><span>become <em style="color:var(--gold)">one litre</em> of ghee.</span></div>
+        <div class="bar"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="steps">
+      <div class="step"><span class="n">i.</span><h3>Milk from Gir cows</h3><p>Grass-fed desi cows, milked in the morning. A2 milk only, nothing mixed in.</p></div>
+      <div class="step"><span class="n">ii.</span><h3>Curd in clay pots</h3><p>The milk is boiled, cooled and set into curd overnight in earthen pots.</p></div>
+      <div class="step"><span class="n">iii.</span><h3>Churned by bilona</h3><p>A wooden bilona churns the curd by hand until the butter rises. Slow on purpose.</p></div>
+      <div class="step"><span class="n">iv.</span><h3>Cooked on wood fire</h3><p>The butter is slow-cooked until it turns golden and grainy, then filtered into glass.</p></div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="hd"><div><p class="kick" style="color:#9a6a12">The shop</p><h2 class="split" style="margin-top:14px">Take a jar <em>home.</em></h2></div>
+      <div class="toggle" role="group" aria-label="Purchase type"><button type="button" aria-pressed="true" data-m="once">One-time</button><button type="button" aria-pressed="false" data-m="sub">Monthly · save 10%</button></div></div>
+    <div class="prods">
+      <article class="prod hov"><div class="im"><img src="img/hero.webp" alt="500 ml jar of A2 bilona ghee" loading="lazy" /></div><h3>A2 Bilona Ghee</h3><p>500 ml · glass jar</p><div class="row"><span class="price" data-p="950">₹950</span><a class="buy" href="#" data-n="A2 Bilona Ghee 500 ml">Order</a></div></article>
+      <article class="prod hov"><div class="im"><img src="img/alt1.webp" alt="1 litre jar of A2 bilona ghee" loading="lazy" /></div><h3>A2 Bilona Ghee</h3><p>1 litre · glass jar</p><div class="row"><span class="price" data-p="1800">₹1,800</span><a class="buy" href="#" data-n="A2 Bilona Ghee 1 L">Order</a></div></article>
+      <article class="prod hov"><div class="im"><img src="img/alt2.webp" alt="Gift jar with wooden spoon" loading="lazy" /></div><h3>Gift Jar</h3><p>250 ml · with wooden spoon</p><div class="row"><span class="price" data-p="550">₹550</span><a class="buy" href="#" data-n="Gift Jar 250 ml">Order</a></div></article>
+    </div>
+    <p class="note">Sample prices for this demo. Orders open WhatsApp with the product already written in.</p>
+    <div class="promise"><div><b>A2 only</b><p>Milk from desi Gir cows.</p></div><div><b>No additives</b><p>No colour, no preservatives.</p></div><div><b>Lab tested</b><p>Every batch, report on request.</p></div><div><b>Glass jars</b><p>Never plastic.</p></div></div>
+  </section>
+
+  <section class="review"><span class="tg">Sample review</span><blockquote>“The smell when you open the jar — that is real ghee.”</blockquote><cite>Neha S.</cite></section>
+
+  <section class="cta">
+    <div class="stick">
+      <p class="kick">Open a jar</p>
+      <h2 class="split" style="margin-top:14px">Pure gold,<br /><em>slow made.</em></h2>
+      <p>Order on WhatsApp · Ships across India · 9 AM – 8 PM</p>
+      <a class="pill mag wa" href="#"><svg class="wa-ic" viewBox="0 0 24 24"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 00-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1012.05 2z"/></svg>Order on WhatsApp</a>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap"><a class="logo" href="#"><i>◈</i>Gau Amrit</a>
-  <div class="soc"><a href="#" aria-label="Instagram"><img src="../../assets/logos/instagram.svg" alt="" /></a><a href="#" aria-label="Facebook"><img src="../../assets/logos/facebook.svg" alt="" /></a><a href="#" aria-label="Google"><img src="../../assets/logos/google-g.svg" alt="" /></a><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20A2%20Bilona%20Ghee%20demo%20website%20%28Gau%20Amrit%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." aria-label="WhatsApp"><img src="../../assets/logos/whatsapp.svg" alt="" /></a></div>
-  <small>Concept demo · Gau Amrit is a fictional business · Product render made with AI · Website by <a href="../../index.html">Devansh — Your Growth Partner</a></small></div></footer>
-<a class="float" href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20A2%20Bilona%20Ghee%20demo%20website%20%28Gau%20Amrit%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg></a>
-<script>
-const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
-document.querySelectorAll('.rise').forEach(el => io.observe(el));
-const fl = document.querySelector('.float'); const tf = () => { const on = scrollY > innerHeight * .7; fl.style.opacity = on ? 1 : 0; fl.style.pointerEvents = on ? 'auto' : 'none'; }; addEventListener('scroll', tf, { passive: true }); tf();
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(pointer:fine)').matches) {
-  const o = document.querySelector('.obj'); document.querySelector('.hero').addEventListener('mousemove', ev => {
-    const x = (ev.clientX / innerWidth - .5) * 18, y = (ev.clientY / innerHeight - .5) * 12;
-    o.style.translate = x + 'px ' + y + 'px'; });
+<footer><span>Concept demo · Gau Amrit is a fictional business · 3D built in code · Farm outlet, Ajmer Road (demo address)</span><span>Website by <a href="../../index.html">Devansh — Your Growth Partner</a></span></footer>
+<a class="float wa" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 00-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1012.05 2zm5.4 13.9c-.23.64-1.33 1.23-1.84 1.27-.5.05-.97.23-3.26-.68-2.75-1.08-4.5-3.9-4.63-4.08-.13-.18-1.1-1.47-1.1-2.8 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.47.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.35-.41.47-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.93 1.93 1.22 2.2 1.36.28.14.44.11.6-.07.17-.18.7-.82.9-1.1.18-.27.37-.23.62-.14.25.1 1.6.75 1.87.89.27.14.46.2.52.32.07.11.07.66-.16 1.3z"/></svg></a>
+
+<script src="../_shared/vendor/gsap.min.js"></script>
+<script src="../_shared/vendor/ScrollTrigger.min.js"></script>
+<script src="../_shared/vendor/lenis.min.js"></script>
+<script type="module">
+import { THREE, mobile, reduce, waLinks, waTo, smooth, splitWords, splitChars, makeStage, radial, canvasTex, lathe, mouse, cursor, magnetic, tilt, floatButton, ready } from '../_shared/engine.js';
+waLinks('Ghee brand', 'Gau Amrit'); smooth(); splitWords();
+
+/* ---------- scene ---------- */
+const { scene, camera, onFrame } = makeStage(document.getElementById('gl'), { exposure: 1.05 });
+const warm = new THREE.DirectionalLight(0xffe2a8, 2.2); warm.position.set(-3, 4, 5); scene.add(warm);
+const back = new THREE.PointLight(0xf2b33d, 30, 12); back.position.set(2, 1, -2); scene.add(back);
+scene.add(new THREE.AmbientLight(0x406050, .5));
+
+// the jar
+const jar = new THREE.Group(); scene.add(jar);
+const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .04, metalness: 0, transparent: true, opacity: .09, clearcoat: 1, envMapIntensity: 3.2, side: THREE.DoubleSide, depthWrite: false });
+const shellPts = [[0, -1.12], [.78, -1.12], [.9, -1.02], [.93, -.8], [.93, .62], [.84, .82], [.74, .92], [.74, 1.12], [.7, 1.14]];
+const shell = new THREE.Mesh(lathe(shellPts), glass); shell.renderOrder = 2; jar.add(shell);
+const grainTex = canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#d98410'; x.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(255,${170 + Math.random() * 60 | 0},60,${Math.random() * .5})`; x.beginPath(); x.arc(Math.random() * w, Math.random() * h, Math.random() * 2.2, 0, 7); x.fill(); } }, [3, 2]);
+const gheeMat = new THREE.MeshPhysicalMaterial({ color: 0xffb02a, map: grainTex, roughness: .32, clearcoat: .6, emissive: 0x6a3200, emissiveIntensity: .5, sheen: .5, sheenColor: 0xffe0a0 });
+const ghee = new THREE.Mesh(new THREE.CylinderGeometry(.86, .86, 1, 64), gheeMat); jar.add(ghee);
+const gheeTop = new THREE.Mesh(new THREE.CircleGeometry(.86, 64), new THREE.MeshPhysicalMaterial({ color: 0xffb93a, roughness: .2, clearcoat: 1, emissive: 0x7a4000, emissiveIntensity: .45 }));
+gheeTop.rotation.x = -Math.PI / 2; jar.add(gheeTop);
+const woodTex = canvasTex(512, 64, (x, w, h) => { x.fillStyle = '#7a4a26'; x.fillRect(0, 0, w, h); for (let i = 0; i < 70; i++) { x.strokeStyle = `rgba(${40 + Math.random() * 40 | 0},20,8,${.2 + Math.random() * .35})`; x.lineWidth = Math.random() * 3; x.beginPath(); const y = Math.random() * h; x.moveTo(0, y); x.bezierCurveTo(w * .3, y + 6, w * .6, y - 6, w, y + 2); x.stroke(); } });
+const lid = new THREE.Group();
+const lidBody = new THREE.Mesh(new THREE.CylinderGeometry(.8, .8, .34, 64), new THREE.MeshStandardMaterial({ map: woodTex, roughness: .7 }));
+const lidTop = new THREE.Mesh(new THREE.CylinderGeometry(.74, .8, .06, 64), new THREE.MeshStandardMaterial({ color: 0x8a5530, roughness: .55 })); lidTop.position.y = .2;
+lid.add(lidBody, lidTop); jar.add(lid);
+const labelTex = canvasTex(1024, 256, (x, w, h) => {
+  x.fillStyle = '#efe2c2'; x.fillRect(0, 0, w, h); x.strokeStyle = '#1f3a28'; x.lineWidth = 6; x.strokeRect(14, 14, w - 28, h - 28);
+  x.fillStyle = '#1f3a28'; x.textAlign = 'center'; x.font = 'italic 600 96px Cormorant, Georgia'; x.fillText('Gau Amrit', w / 2, 128);
+  x.font = '700 30px "DM Sans", sans-serif'; x.fillText('A2  BILONA  GHEE  ·  500 ML', w / 2, 196);
+});
+const label = new THREE.Mesh(new THREE.CylinderGeometry(.945, .945, .78, 64, 1, true, -Math.PI * .45, Math.PI * .9), new THREE.MeshStandardMaterial({ map: labelTex, roughness: .8, side: THREE.DoubleSide }));
+label.position.y = -.2; jar.add(label);
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial([[0, 'rgba(255,200,90,.55)'], [.45, 'rgba(242,179,61,.12)'], [1, 'rgba(242,179,61,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+halo.scale.set(6.5, 6.5, 1); scene.add(halo);
+
+// 30 drops of milk + one golden drop
+const D = 30;
+const milk = new THREE.InstancedMesh(new THREE.SphereGeometry(.16, 24, 16), new THREE.MeshPhysicalMaterial({ color: 0xfdfbf4, roughness: .15, clearcoat: 1, sheen: 1, sheenColor: 0xffffff }), D);
+scene.add(milk);
+const seeds = [...Array(D)].map((_, i) => ({ r: .7 + Math.random() * 1.15, a: Math.random() * Math.PI * 2, y: (Math.random() - .5) * 3.2, z: (Math.random() - .5) * 2, sp: .3 + Math.random() * .6, s: .6 + Math.random() * .7 }));
+const dropGeo = lathe([...Array(25)].map((_, i) => { const t = i / 24, a = t * Math.PI; return [Math.sin(a) * (1 - t * .55) * .5 * Math.pow(Math.sin(a / 2 + .2), .6), -Math.cos(a) * .62]; }), 64);
+const gold = new THREE.Mesh(dropGeo, new THREE.MeshPhysicalMaterial({ color: 0xffa21a, roughness: .08, metalness: .3, clearcoat: 1, emissive: 0x7a3a00, emissiveIntensity: .55 }));
+gold.rotation.z = Math.PI; scene.add(gold);
+
+// clay pot + bilona churn
+const pot = new THREE.Group(); scene.add(pot);
+const clayTex = canvasTex(512, 256, (x, w, h) => { x.fillStyle = '#a9532b'; x.fillRect(0, 0, w, h); for (let i = 0; i < 3000; i++) { x.fillStyle = `rgba(${90 + Math.random() * 80 | 0},${40 + Math.random() * 30 | 0},20,.25)`; x.fillRect(Math.random() * w, Math.random() * h, 2, 2); } x.strokeStyle = 'rgba(240,210,170,.55)'; x.lineWidth = 5; [70, 90, 180].forEach(y => { x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); }); x.fillStyle = 'rgba(240,210,170,.6)'; for (let i = 0; i < 16; i++) { x.beginPath(); x.arc(16 + i * 32, 135, 7, 0, 7); x.fill(); } });
+const potMesh = new THREE.Mesh(lathe([[0, -1.25], [.55, -1.22], [1.05, -.9], [1.25, -.35], [1.18, .25], [.9, .7], [.66, .88], [.7, 1.02], [.62, 1.05]]), new THREE.MeshStandardMaterial({ map: clayTex, roughness: .85, side: THREE.DoubleSide }));
+pot.add(potMesh);
+const churn = new THREE.Group(); pot.add(churn);
+const stick = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, 3.4, 16), new THREE.MeshStandardMaterial({ map: woodTex, roughness: .6 })); stick.position.y = .9; churn.add(stick);
+for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.6, .5, .07), new THREE.MeshStandardMaterial({ map: woodTex, roughness: .6 })); b.position.y = -.55; b.rotation.y = i * Math.PI / 4; churn.add(b); }
+const butter = new THREE.InstancedMesh(new THREE.SphereGeometry(.12, 16, 12), new THREE.MeshPhysicalMaterial({ color: 0xfff1b8, roughness: .3, clearcoat: .5 }), 14); pot.add(butter);
+
+// rising sparkles
+const P = mobile ? 160 : 360, pp = new Float32Array(P * 3), pv = new Float32Array(P);
+for (let i = 0; i < P; i++) { pp[i * 3] = (Math.random() - .5) * 12; pp[i * 3 + 1] = (Math.random() - .5) * 8; pp[i * 3 + 2] = (Math.random() - .5) * 6 - 1; pv[i] = .15 + Math.random() * .5; }
+const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+const sparks = new THREE.Points(pg, new THREE.PointsMaterial({ size: .06, map: radial([[0, 'rgba(255,230,160,1)'], [.4, 'rgba(242,179,61,.5)'], [1, 'rgba(242,179,61,0)']], 64), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .7 }));
+scene.add(sparks);
+
+/* ---------- scroll state ---------- */
+const S = { jx: 0, jy: -.35, js: 0, jr: 0, fill: .78, lid: 0, merge: 0, fall: 0, mx: 0, milkOn: 0, pot: 0, px: 0, churn: 0, halo: 1 };
+const LX = mobile ? 0 : -2.3;                // left column centre
+const k = mobile ? .78 : 1;
+const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), vp = new THREE.Vector3(), vs = new THREE.Vector3();
+let spin = 0;
+onFrame((dt, t) => {
+  spin += dt * .35;
+  jar.position.set(S.jx + mouse.sx * .3, S.jy - mouse.sy * .2, 0);
+  jar.rotation.set(.12 + mouse.sy * .2, spin + S.jr + mouse.sx * .4, 0);
+  jar.scale.setScalar(S.js * k);
+  const h = Math.max(.001, S.fill * 1.7); ghee.scale.y = h; ghee.position.y = -1.06 + h / 2; gheeTop.position.y = -1.06 + h + .001;
+  gheeTop.visible = S.fill > .01;
+  lid.position.set(S.lid * .4, 1.2 + S.lid * 1.5, S.lid * .3); lid.rotation.set(S.lid * .5, S.lid * 2.4, S.lid * -.6);
+  halo.position.set(jar.position.x, jar.position.y, -2); halo.material.opacity = S.halo * Math.min(1, S.js);
+  // milk drops spiral in
+  const cx = S.mx, cy = mobile ? 1.95 : 1.25;
+  for (let i = 0; i < D; i++) {
+    const d = seeds[i], m = S.merge, a = d.a + t * d.sp * (1 + m * 3) + m * 4;
+    const r = d.r * (1 - m) * (mobile ? .55 : 1);
+    vp.set(cx + Math.cos(a) * r, cy + d.y * (1 - m) * .7 + Math.sin(t * d.sp + i) * .08 * (1 - m), Math.sin(a) * r * .6 + d.z * (1 - m));
+    vs.setScalar(S.milkOn * d.s * (1 - Math.pow(m, 3)) * k + .0001);
+    m4.compose(vp, q, vs); milk.setMatrixAt(i, m4);
+  }
+  milk.instanceMatrix.needsUpdate = true;
+  const gs = Math.min(1, Math.max(0, (S.merge - .55) / .45)) * (1 - Math.max(0, S.fall - .8) * 5) * k;
+  gold.scale.setScalar(Math.max(.0001, gs * 1.15));
+  gold.position.set(cx, cy - S.fall * (cy - (S.jy + .2)), .2); gold.rotation.y = t;
+  // pot + churn
+  pot.position.set(S.px + mouse.sx * .2, mobile ? 1.05 : -.3, 0); pot.scale.setScalar(Math.max(.0001, S.pot * k * (mobile ? .62 : .95))); pot.rotation.y = mouse.sx * .3; pot.rotation.x = .18;
+  churn.rotation.y = S.churn * 30 + t * .5 * S.pot; churn.position.y = Math.sin(S.churn * 40) * .05;
+  for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + S.churn * 12; e3.set(0, 0, 0); q.setFromEuler(e3); vp.set(Math.cos(a) * .45, .95 + Math.sin(i * 3.1 + t * 2) * .05 + S.churn * .1, Math.sin(a) * .45); vs.setScalar(Math.min(1, S.churn * 3) * (.6 + (i % 3) * .2)); m4.compose(vp, q, vs); butter.setMatrixAt(i, m4); }
+  butter.instanceMatrix.needsUpdate = true;
+  const a = pg.attributes.position.array; for (let i = 0; i < P; i++) { a[i * 3 + 1] += pv[i] * dt * .4; if (a[i * 3 + 1] > 4) a[i * 3 + 1] = -4; } pg.attributes.position.needsUpdate = true;
+});
+
+/* ---------- intro ---------- */
+const band = document.querySelector('.drip .band');
+const chars = [...document.querySelectorAll('.hero .words > span')].flatMap(s => [...splitChars(s)]);
+const intro = gsap.timeline({ paused: true })
+  .to('.loader .fill', { scaleY: 1, duration: reduce ? .2 : 1.3, ease: 'power2.inOut' })
+  .to('.loader', { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut' })
+  .from(band, { scaleY: 0, duration: 1.6, ease: 'elastic.out(1,.6)' }, '-=.6')
+  .from(chars, { yPercent: 60, opacity: 0, filter: 'blur(14px)', duration: 1.2, stagger: .05, ease: 'expo.out' }, '<.1')
+  .fromTo(S, { js: 0, jy: -3, jr: -2 }, { js: 1, jy: -.35, jr: 0, duration: 1.8, ease: 'expo.out' }, '<')
+  .from('nav.top, .corner', { opacity: 0, y: 20, duration: .8, stagger: .06 }, '<.5')
+  .add(() => { document.querySelector('.loader').remove(); drips(); });
+ready(() => intro.play());
+
+// little drops keep falling from the band
+function drips() {
+  if (reduce) return; const hero = document.querySelector('.hero');
+  const spots = [.04, .2, .44, .57, .82];
+  setInterval(() => {
+    if (scrollY > innerHeight) return;
+    const d = document.createElement('i'); d.className = 'drop'; const x = spots[Math.random() * spots.length | 0];
+    d.style.left = `calc(${x * 100}% + 18px)`; d.style.top = (hero.clientHeight * .46 * (.6 + Math.random() * .2)) + 'px'; hero.appendChild(d);
+    gsap.fromTo(d, { opacity: 1, y: 0, scaleY: .6 }, { y: innerHeight * .7, scaleY: 1.3, opacity: 0, duration: 1.8, ease: 'power2.in', onComplete: () => d.remove() });
+  }, 650);
 }
+
+/* ---------- scroll story ---------- */
+const st = (trigger, start, end, extra = {}) => ({ scrollTrigger: { trigger, start, end, scrub: 1, ...extra } });
+gsap.timeline(st('.hero', 'top top', 'bottom top'))
+  .to('.hero .words .a', { xPercent: -30, opacity: 0, ease: 'none' }, 0).to('.hero .words .b', { xPercent: 30, opacity: 0, ease: 'none' }, 0)
+  .to('.drip', { yPercent: -60, ease: 'none' }, 0).to('.corner', { opacity: 0, ease: 'none' }, 0)
+  .to(S, { jx: LX, jy: mobile ? -.05 : -1.1, js: mobile ? .62 : .72, lid: 1, fill: 0, halo: .5, ease: 'none' }, 0);
+
+const cnt = document.querySelector('.cnt'), lines = [...document.querySelectorAll('.merge .lines span')], barI = document.querySelector('.merge .bar i');
+S.mx = LX;
+gsap.timeline(st('.merge', 'top top', 'bottom bottom', { onUpdate(s) {
+    const p = s.progress; barI.style.width = p * 100 + '%';
+    cnt.textContent = Math.max(1, Math.round(30 - 29 * Math.min(1, Math.max(0, (p - .1) / .55))));
+    const li = Math.min(3, Math.floor(p * 4.2)); lines.forEach((l, i) => gsap.to(l, { opacity: i === li ? 1 : 0, y: i === li ? 0 : (i < li ? -16 : 16), duration: .4, overwrite: true }));
+  } }))
+  .to(S, { milkOn: 1, duration: .12 }, 0)
+  .to(S, { merge: 1, duration: .5, ease: 'power1.inOut' }, .1)
+  .to(S, { fall: 1, duration: .18, ease: 'power2.in' }, .64)
+  .to(S, { fill: .78, duration: .2, ease: 'power1.out' }, .78)
+  .to(S, { lid: 0, duration: .14, ease: 'back.out(1.6)' }, .86);
+
+// process: the jar steps aside, the clay pot churns
+const steps = [...document.querySelectorAll('.step')];
+gsap.timeline(st('.process', 'top bottom', 'top top'))
+  .to(S, { js: 0, jy: -3, halo: 0, ease: 'none' }, 0).fromTo(S, { pot: 0, px: LX }, { pot: 1, px: LX, ease: 'none', immediateRender: false }, .2);
+gsap.to(S, { churn: 1, ease: 'none', ...st('.process', 'top top', 'bottom bottom') });
+steps.forEach(s => ScrollTrigger.create({ trigger: s, start: 'top 60%', end: 'bottom 40%', toggleClass: 'on' }));
+gsap.to(S, { pot: 0, ease: 'none', ...st('.shop', 'top bottom', 'top 40%') });
+
+// shop toggle: one-time vs monthly
+const prices = [...document.querySelectorAll('.price')];
+document.querySelectorAll('.toggle button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.toggle button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const sub = b.dataset.m === 'sub';
+  prices.forEach(p => { const v = +p.dataset.p, nv = sub ? Math.round(v * .9 / 10) * 10 : v;
+    gsap.fromTo(p, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: .4 });
+    p.innerHTML = '₹' + nv.toLocaleString('en-IN') + (sub ? `<s>₹${v.toLocaleString('en-IN')}</s>` : ''); });
+  setBuy(sub);
+}));
+function setBuy(sub) { document.querySelectorAll('.buy').forEach(a => { a.href = waTo(`Hi Devansh, I saw the Ghee brand demo website (Gau Amrit). Demo order: ${a.dataset.n}${sub ? ' (monthly)' : ''}. I want a website like this for my business.`); a.target = '_blank'; }); }
+setBuy(false);
+gsap.from('.prod', { y: 100, rotateX: -25, opacity: 0, stagger: .12, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.prods', start: 'top 80%' } });
+
+// cta: jar comes back and opens
+gsap.timeline(st('.cta', 'top bottom', 'bottom bottom'))
+  .fromTo(S, { js: 0, jx: 0, jy: 3, lid: 0, jr: 0 }, { js: mobile ? .62 : .78, jx: 0, jy: mobile ? 1.45 : 1.05, jr: Math.PI, halo: 1, fill: .78, ease: 'none', immediateRender: false }, 0)
+  .to(S, { lid: 1, ease: 'power2.out' }, .55);
+
+cursor(); magnetic(); tilt('.prod', 10); floatButton();
 </script>
-</body></html>
+</body>
+</html>

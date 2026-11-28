@@ -1,162 +1,361 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Shree Mithai Bhandar — Sweet Shop (concept demo)</title><meta name="robots" content="noindex" />
-<meta name="description" content="Concept demo website for a sweet shop, designed by Devansh — Your Growth Partner. Not a real business." />
-<meta name="theme-color" content="#5c1631" />
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shree Mithai Bhandar — Sweet Shop (concept demo)</title>
+<meta name="robots" content="noindex" />
+<meta name="description" content="Concept demo website for a sweet shop, designed by Devansh — Your Growth Partner. Shree Mithai Bhandar is not a real business." />
+<meta name="theme-color" content="#4a0f24" />
+<link rel="stylesheet" href="../_shared/base.css" />
 <style>
-@font-face { font-family: "Playfair Display"; font-weight: 700; font-style: normal; src: url("../_shared/fonts/playfair-700.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Poppins"; font-weight: 400; font-style: normal; src: url("../_shared/fonts/poppins-400.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; src: url("../_shared/fonts/poppins-600.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; src: url("../_shared/fonts/poppins-700.woff2") format("woff2"); font-display: swap; }
-:root { --bg:#5c1631; --band:#3d0d20; --text:#fbe9d0; --accent:#e7b96a; --soft:#fdf6ec; --ink:#3a0f1f; --muted:#7f5a64; --card:#fffaf3;
-  --head:"Playfair Display", Georgia, serif; --body:"Poppins", system-ui, sans-serif; --ease:cubic-bezier(.2,.7,.2,1); }
-* { box-sizing:border-box; margin:0; padding:0; } html { scroll-behavior:smooth; }
-body { font-family:var(--body); color:var(--ink); background:var(--soft); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-a { color:inherit; text-decoration:none; } img { display:block; max-width:100%; }
-.wrap { max-width:1240px; margin:0 auto; padding:0 clamp(18px,4vw,48px); }
-.demo { position:relative; z-index:30; background:#111; color:#eee; font:500 12.5px/1.4 system-ui,sans-serif; text-align:center; padding:8px 12px; } .demo a { color:#e2c47c; text-decoration:underline; }
-/* hero */
-.hero { position:relative; min-height:max(640px, calc(100svh - 34px)); background:var(--bg); color:var(--text); overflow:hidden; display:flex; flex-direction:column; }
-.top { position:relative; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px clamp(18px,4vw,48px); }
-.logo { display:flex; align-items:center; gap:10px; font:600 15px/1 var(--body); letter-spacing:.14em; text-transform:uppercase; }
-.logo i { font-style:normal; width:34px; height:34px; border-radius:50%; border:1.5px solid currentColor; display:flex; align-items:center; justify-content:center; font-size:15px; letter-spacing:0; }
-.top nav { display:flex; gap:34px; font:500 13px/1 var(--body); letter-spacing:.16em; text-transform:uppercase; opacity:.85; }
-.top nav a:hover { color:var(--accent); }
-.pill { display:inline-flex; align-items:center; gap:9px; min-height:44px; padding:0 20px; border-radius:999px; font:600 14px/1 var(--body); background:#25d366; color:#fff; transition:transform .2s, box-shadow .2s; box-shadow:0 10px 24px rgba(0,0,0,.18); }
-.pill:hover { transform:translateY(-2px); } .pill svg { width:19px; height:19px; }
-.stage { position:relative; flex:1; display:flex; align-items:center; justify-content:center; }
-.shape { position:absolute; left:0; right:0; bottom:0; width:100%; height:46%; z-index:0; }
-.shape.full { top:0; height:100%; }
-.petals i { position:absolute; border-radius:50%; filter:blur(30px); opacity:.65; }
-.petals i:nth-child(1) { width:520px; height:520px; left:-120px; top:-80px; background:#fff; }
-.petals i:nth-child(2) { width:460px; height:460px; right:-100px; bottom:-120px; background:#3d0d20; }
-.petals i:nth-child(3) { width:300px; height:300px; left:40%; top:20%; background:#ffe9e2; }
-.words { position:relative; z-index:2; width:100%; display:flex; justify-content:center; gap:min(33vw,500px); align-items:center; padding:0 clamp(10px,3vw,40px); font:600 clamp(76px,10.6vw,190px)/.9 var(--head); letter-spacing:-.02em;  pointer-events:none; }
+@font-face { font-family: "Fraunces"; font-weight: 600; src: url("../_shared/fonts/fraunces-600.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Poppins"; font-weight: 400; src: url("../_shared/fonts/poppins-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Poppins"; font-weight: 600; src: url("../_shared/fonts/poppins-600.woff2") format("woff2"); font-display: swap; }
+:root { --m: #4a0f24; --m2: #33081a; --rose: #7a1d3c; --gold: #e8b968; --gold2: #f6d89a; --cream: #fbf1e1; --marigold: #f39a1e; --muted: #c9a3ad; --serif: "Fraunces", Georgia, serif; --sans: "Poppins", system-ui, sans-serif; }
+body { background: var(--m); color: var(--cream); font-family: var(--sans); }
+body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .07; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><path d='M40 4 L48 32 L76 40 L48 48 L40 76 L32 48 L4 40 L32 32Z' fill='none' stroke='%23e8b968' stroke-width='1'/></svg>"); }
+.cursor { color: var(--gold); }
+.loader { position: fixed; inset: 0; z-index: 100; background: var(--m2); display: grid; place-items: center; }
+.loader svg { width: min(46vw, 260px); } .loader svg * { fill: none; stroke: var(--gold); stroke-width: 1.4; }
 
-.obj { position:absolute; z-index:3; left:50%; top:50%; width:min(30vw, 435px); transform:translate(-50%,-52%); filter:drop-shadow(0 40px 50px rgba(0,0,0,.35)); }
-.obj img { width:100%; }
-.foot { position:relative; z-index:5; display:grid; grid-template-columns:1fr auto 1fr; align-items:end; gap:24px; padding:0 clamp(18px,4vw,48px) 30px; }
-.foot p { max-width:300px; font:400 14.5px/1.6 var(--body); opacity:.9; }
-.stat { justify-self:end; text-align:right; } .stat b { display:block; font:600 clamp(40px,4.4vw,64px)/1 var(--head); color:var(--accent);  }
-.stat span { font:500 11.5px/1.4 var(--body); letter-spacing:.18em; text-transform:uppercase; opacity:.8; }
-/* marquee */
-.mq { background:var(--accent); color:#1a120c; overflow:hidden; white-space:nowrap; }
-.mq div { display:inline-block; padding:16px 0; font:600 15px/1 var(--body); letter-spacing:.14em; text-transform:uppercase; animation:mq 32s linear infinite; }
-.mq i { font-style:normal; margin:0 22px; opacity:.6; }
-@keyframes mq { to { transform:translateX(-50%); } }
-/* sections */
-.sec { padding:clamp(70px,9vw,120px) 0; }
-.kick { font:600 12px/1 var(--body); letter-spacing:.22em; text-transform:uppercase; color:var(--accent);  }
-h2 { font:600 clamp(36px,4.6vw,66px)/1.02 var(--head); margin-top:16px; letter-spacing:-.01em;  }
+/* toran garland */
+.toran { position: absolute; left: 0; right: 0; top: 34px; height: 90px; z-index: 6; pointer-events: none; }
+.toran .str { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--gold); opacity: .6; }
+.toran .g { position: absolute; top: 0; width: 18px; transform-origin: top center; animation: sway 3.2s ease-in-out infinite; }
+.toran .g i { display: block; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffd27a, var(--marigold) 55%, #c85d00); margin-top: -3px; box-shadow: 0 2px 4px rgba(0,0,0,.3); }
+.toran .g i:nth-child(even) { background: radial-gradient(circle at 40% 35%, #fff2a0, #f7c531 55%, #c98a00); }
+.toran .g b { display: block; width: 14px; height: 22px; margin: -2px auto 0; background: #2f7a3a; border-radius: 0 100% 0 100%; transform: rotate(45deg); }
+@keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 
-.story { display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(30px,6vw,90px); align-items:center; }
-.story p.lead { font:400 18px/1.7 var(--body); color:var(--muted); margin-top:20px; max-width:34em; }
-.story ul { list-style:none; margin-top:26px; display:grid; gap:12px; }
-.story li { display:flex; gap:12px; align-items:center; font:600 15.5px/1.4 var(--body); }
-.story li::before { content:""; width:22px; height:22px; border-radius:50%; flex:none; background:var(--accent) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/14px no-repeat; }
-.story-vis { position:relative; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 50% 45%, var(--card) 0%, color-mix(in srgb, var(--bg) 22%, var(--soft)) 70%); display:flex; align-items:center; justify-content:center; }
-.story-vis img { width:82%; filter:drop-shadow(0 30px 40px rgba(0,0,0,.25)); }
-.products { background:color-mix(in srgb, var(--bg) 10%, var(--soft)); }
-.ph { display:flex; justify-content:space-between; align-items:end; gap:20px; flex-wrap:wrap; margin-bottom:40px; }
-.ph p { color:var(--muted); max-width:28em; line-height:1.6; }
-.grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
-.pc { background:var(--card); border-radius:24px; overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,.08); transition:transform .3s var(--ease), box-shadow .3s; display:flex; flex-direction:column; }
-.pc:hover { transform:translateY(-4px); box-shadow:0 26px 50px rgba(0,0,0,.14); }
-.pc-img { aspect-ratio:1/.8; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 22%, var(--card)), var(--card) 70%); padding:18px; }
-.pc-img img { max-height:100%; object-fit:contain; transition:transform .5s var(--ease); } .pc:hover .pc-img img { transform:scale(1.05) rotate(-2deg); }
-.pc-mark { font-size:64px; color:var(--accent); }
-.pc-b { padding:20px 20px 22px; display:flex; flex-direction:column; flex:1; }
-.pc h3 { font:600 21px/1.2 var(--head);  } 
-.pc p { color:var(--muted); font-size:14px; margin-top:6px; line-height:1.5; }
-.pc-f { display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:16px; } .pc-f b { font:700 19px/1 var(--body); }
-.pc-f a { font:600 13.5px/1 var(--body); color:var(--accent);  min-height:40px; display:inline-flex; align-items:center; }
-.steps { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:46px; border-top:1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
-.steps li { padding:28px 24px 0 0; } .steps span { font:600 46px/1 var(--head); color:var(--accent);  }
-.steps h3 { font:600 20px/1.2 var(--body); margin-top:14px; } .steps p { color:var(--muted); margin-top:6px; font-size:14.5px; line-height:1.5; }
-.quote { background:var(--bg); color:var(--text); text-align:center; }
-.quote blockquote { font:600 clamp(28px,3.6vw,50px)/1.2 var(--head); max-width:900px; margin:18px auto 0;  }
-.quote cite { display:block; margin-top:22px; font:500 13px/1 var(--body); letter-spacing:.18em; text-transform:uppercase; font-style:normal; opacity:.8; }
-.quote .tag { display:inline-block; padding:6px 12px; border-radius:999px; border:1px solid currentColor; font:600 11px/1 var(--body); letter-spacing:.14em; text-transform:uppercase; opacity:.7; }
-.visit { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-.vc { border-radius:28px; padding:clamp(28px,4vw,48px); background:var(--card); box-shadow:0 18px 40px rgba(0,0,0,.08); }
-.vc h2 { margin-top:10px; font-size:clamp(32px,3.6vw,52px); } .vc p { color:var(--muted); margin-top:14px; line-height:1.6; }
-.vc .pill { margin-top:26px; min-height:54px; padding:0 26px; font-size:15.5px; }
-.map { position:relative; border-radius:28px; overflow:hidden; min-height:320px; background:#e8eaed; }
-.map svg { position:absolute; inset:0; width:100%; height:100%; } .map .pin { position:absolute; left:50%; top:48%; width:42px; height:60px; transform:translate(-50%,-100%); }
-.map span { position:absolute; left:18px; bottom:18px; background:#fff; color:#1a73e8; font:600 14px/1 Arial,sans-serif; padding:12px 16px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,.2); }
-footer { background:var(--bg); color:var(--text); padding:40px 0 28px; }
-footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px; align-items:center; }
-footer small { width:100%; opacity:.6; font-size:12.5px; border-top:1px solid color-mix(in srgb, var(--text) 18%, transparent); padding-top:16px; } footer small a { color:var(--accent); }
-.soc { display:flex; gap:10px; } .soc a { width:44px; height:44px; border-radius:12px; background:#fff; display:flex; align-items:center; justify-content:center; } .soc img { width:22px; height:22px; }
-.float { opacity:0; pointer-events:none; transition:opacity .3s; position:fixed; right:18px; bottom:18px; z-index:20; width:58px; height:58px; border-radius:50%; background:#25d366; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 26px rgba(0,0,0,.3); } .float svg { width:30px; height:30px; }
+header.top { position: absolute; z-index: 30; left: 0; right: 0; top: 34px; display: flex; justify-content: space-between; align-items: center; padding: 70px clamp(18px, 4vw, 56px) 0; }
+.logo { display: flex; align-items: center; gap: 12px; font: 600 20px/1.05 var(--serif); }
+.logo i { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--gold); display: grid; place-items: center; color: var(--gold); font-style: normal; font-size: 18px; }
+.logo small { display: block; font: 600 9.5px/1 var(--sans); letter-spacing: .3em; color: var(--gold); text-transform: uppercase; margin-top: 4px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 14px; background: linear-gradient(180deg, var(--gold2), var(--gold)); color: var(--m2); font: 600 14px/1 var(--sans); box-shadow: 0 10px 30px rgba(232,185,104,.25), inset 0 -2px 0 rgba(0,0,0,.15); }
 
-/* motion */
-@media (prefers-reduced-motion: no-preference) {
-  .obj { animation:in 1.2s var(--ease) both .15s; } .obj img { animation:float 6s ease-in-out infinite 1.4s; }
-  .words span { animation:wd 1s var(--ease) both; } .words span:last-child { animation-delay:.12s; }
-  .js .rise { opacity:0; transform:translateY(26px); } .js .rise.in { opacity:1; transform:none; transition:opacity .8s var(--ease), transform .8s var(--ease); }
-  .shape { animation:sh 1.4s var(--ease) both; }
+/* hero: symmetric, arch */
+.hero { position: relative; height: 100svh; min-height: 760px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6vh; text-align: center; }
+.arch { position: absolute; left: 50%; top: 52%; width: min(66vh, 560px); transform: translate(-50%, -50%); z-index: 0; }
+.arch path { fill: none; stroke: var(--gold); stroke-width: 1.5; }
+.hero h1 { position: relative; z-index: 4; font: 600 clamp(52px, 7.4vw, 118px)/.95 var(--serif); letter-spacing: -.02em; }
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero h1 .ln { display: block; overflow: hidden; } .hero h1 .ln > span { display: inline-block; }
+.hero p { position: relative; z-index: 4; margin-top: 16px; color: #e6cdd3; max-width: 520px; line-height: 1.6; }
+.hero .side { position: absolute; z-index: 4; top: 50%; font: 600 11px/2 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.hero .side.l { left: clamp(18px, 4vw, 56px); } .hero .side.r { right: clamp(18px, 4vw, 56px); text-align: right; }
+
+/* story: slab -> pieces -> mandala -> box */
+.story { position: relative; height: 420vh; }
+.story .stick { position: sticky; top: 0; height: 100vh; }
+.story .cap { position: absolute; width: min(380px, 32vw); top: 50%; transform: translateY(-50%); opacity: 0; }
+.story .cap.l { left: clamp(18px, 6vw, 100px); } .story .cap.r { right: clamp(18px, 6vw, 100px); text-align: right; }
+.story .cap small { font: 600 11px/1 var(--sans); letter-spacing: .3em; color: var(--gold); text-transform: uppercase; }
+.story .cap h2 { margin-top: 12px; font: 600 clamp(40px, 4.4vw, 70px)/1 var(--serif); letter-spacing: -.02em; }
+.story .cap p { margin-top: 14px; color: #e0c4cb; line-height: 1.65; }
+.dots { position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); display: flex; gap: 10px; }
+.dots i { width: 9px; height: 9px; transform: rotate(45deg); border: 1px solid var(--gold); transition: background .3s; } .dots i.on { background: var(--gold); }
+
+/* box builder */
+.builder { position: relative; z-index: 4; min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; padding: 10vh clamp(18px, 5vw, 80px); }
+.panel { grid-column: 2; background: rgba(51,8,26,.82); border: 1px solid rgba(232,185,104,.35); border-radius: 28px; padding: clamp(24px, 3vw, 40px); backdrop-filter: blur(10px); }
+.panel h2 { font: 600 clamp(36px, 3.6vw, 54px)/1 var(--serif); letter-spacing: -.02em; } .panel h2 em { font-style: normal; color: var(--gold); }
+.panel > p { margin-top: 10px; color: var(--muted); font-size: 14.5px; }
+.opts { margin-top: 24px; display: grid; gap: 10px; }
+.opt { display: grid; grid-template-columns: 44px 1fr auto auto; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(232,185,104,.15); }
+.opt .sw { width: 40px; height: 40px; border-radius: 12px; }
+.opt b { font: 600 15.5px/1.2 var(--sans); } .opt small { display: block; font-size: 12.5px; color: var(--muted); font-weight: 400; }
+.opt .q { font: 600 17px/1 var(--sans); min-width: 22px; text-align: center; color: var(--gold); }
+.opt .ctl { display: flex; gap: 6px; }
+.opt button { width: 38px; height: 38px; border-radius: 11px; border: 1px solid rgba(232,185,104,.5); color: var(--gold); font-size: 20px; line-height: 1; transition: background .2s; }
+.opt button:hover { background: rgba(232,185,104,.15); }
+.meter { margin-top: 20px; height: 8px; border-radius: 8px; background: rgba(255,255,255,.08); overflow: hidden; } .meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--marigold)); transition: width .4s; }
+.sum { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.sum strong { font: 600 28px/1 var(--serif); color: var(--cream); }
+.panel .btn { margin-top: 20px; width: 100%; justify-content: center; }
+.panel .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+
+/* occasions */
+.occ { position: relative; z-index: 4; background: var(--cream); color: var(--m2); padding: clamp(90px, 11vw, 150px) clamp(18px, 6vw, 100px); border-radius: 48px 48px 0 0; text-align: center; }
+.occ h2 { font: 600 clamp(46px, 6vw, 96px)/.95 var(--serif); letter-spacing: -.03em; } .occ h2 em { font-style: normal; color: var(--rose); }
+.tabs { margin: 34px auto 0; display: inline-flex; gap: 6px; padding: 6px; border-radius: 16px; background: #f1e1c8; }
+.tabs button { min-height: 44px; padding: 0 20px; border-radius: 12px; font: 600 14px/1 var(--sans); color: #8a5a3a; }
+.tabs button[aria-selected="true"] { background: var(--m); color: var(--cream); }
+.occ .card { margin: 34px auto 0; max-width: 900px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; text-align: left; background: #fff9ef; border-radius: 30px; padding: 26px; box-shadow: 0 30px 60px rgba(74,15,36,.1); }
+.occ .card .im { aspect-ratio: 1; border-radius: 22px; background: radial-gradient(circle at 50% 45%, #fff, #f5e2c7 70%); display: grid; place-items: center; overflow: hidden; }
+.occ .card img { width: 86%; }
+.occ .card h3 { font: 600 34px/1.05 var(--serif); }
+.occ .card p { margin-top: 12px; color: #7b5a52; line-height: 1.6; }
+.occ .card b { display: block; margin-top: 16px; font: 600 24px/1 var(--sans); color: var(--rose); }
+.occ .card .btn { margin-top: 20px; }
+.occ .note { margin-top: 20px; font-size: 13px; color: #9a7a6a; }
+
+.review { position: relative; z-index: 4; background: var(--cream); color: var(--m2); padding: 0 clamp(18px, 6vw, 100px) clamp(90px, 10vw, 140px); text-align: center; }
+.review .orn { color: var(--gold); font-size: 28px; letter-spacing: .4em; }
+.review blockquote { margin: 20px auto 0; max-width: 980px; font: 600 clamp(32px, 4.2vw, 62px)/1.1 var(--serif); letter-spacing: -.02em; }
+.review cite { display: block; margin-top: 18px; font: 600 12px/1 var(--sans); letter-spacing: .25em; text-transform: uppercase; font-style: normal; color: var(--rose); }
+.review small { display: block; margin-top: 8px; font-size: 12px; color: #a08876; }
+.visit { position: relative; z-index: 4; background: var(--m2); padding: clamp(70px, 9vw, 120px) clamp(18px, 6vw, 100px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; text-align: center; }
+.visit div small { font: 600 11px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.visit div p { margin-top: 10px; font: 600 22px/1.35 var(--serif); }
+footer { background: #24050f; padding: 30px clamp(18px, 4vw, 56px); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+footer a { color: var(--gold); }
+
+@media (max-width: 900px) {
+  .hero .side { display: none; } .hero { padding-bottom: 5vh; }
+  .story .cap { width: auto; left: 20px !important; right: 20px !important; top: auto; bottom: 70px; transform: none; text-align: left !important; }
+  .story .cap p { display: none; }
+  .builder { grid-template-columns: 1fr; padding-top: 48vh; } .panel { grid-column: 1; }
+  .opt { grid-template-columns: 36px 1fr auto; } .opt .q { display: none; } .opt .sw { width: 34px; height: 34px; }
+  .occ .card { grid-template-columns: 1fr; } .visit { grid-template-columns: 1fr; }
 }
-@keyframes in { from { opacity:0; transform:translate(-50%,-40%) scale(.85) rotate(-6deg); } to { opacity:1; transform:translate(-50%,-52%); } }
-@keyframes float { 0%,100% { transform:translateY(0) rotate(0); } 50% { transform:translateY(-14px) rotate(1.2deg); } }
-@keyframes wd { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:none; } }
-@keyframes sh { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:none; } }
-@media (max-width:900px) {
-  .top nav { display:none; }
-  .stage { flex-direction:column; padding:20px 0; min-height:520px; }
-  .words { flex-direction:column; gap:min(62vw,360px); font-size:clamp(64px,19vw,120px); text-align:center; }
-  .obj { width:min(86vw,460px); }
-  .foot { grid-template-columns:1fr; text-align:left; } .foot .pill { justify-self:start; } .stat { justify-self:start; text-align:left; }
-  .story, .visit { grid-template-columns:1fr; } .grid { grid-template-columns:1fr 1fr; } .steps { grid-template-columns:1fr 1fr; gap:10px; }
-}
-@media (max-width:520px) { .grid { grid-template-columns:1fr; } .logo b { display:none; } }
 </style>
-<script>document.documentElement.classList.add('js');</script></head>
+</head>
 <body>
-<div class="demo">Concept demo by <a href="../../index.html">Devansh — Your Growth Partner</a> · Shree Mithai Bhandar is not a real business · <a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Sweet%20Shop%20demo%20website%20%28Shree%20Mithai%20Bhandar%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Get a website like this</a></div>
-<header class="hero">
-  <div class="top"><a class="logo" href="#"><i>✦</i><b>Shree Mithai Bhandar</b></a>
-    <nav aria-label="Main"><a href="#story">Sweets</a><a href="#products">Gift Boxes</a><a href="#visit">Visit</a></nav>
-    <a class="pill" href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Sweet%20Shop%20demo%20website%20%28Shree%20Mithai%20Bhandar%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>Order on WhatsApp</a></div>
-  <div class="stage"><svg class="shape" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true"><rect y="300" width="1440" height="120" fill="#3d0d20"/><path d="M-20 420 V190 a70 70 0 0 1 140 0 V420" fill="none" stroke="#e7b96a" stroke-opacity=".22" stroke-width="2"/><path d="M160 420 V190 a70 70 0 0 1 140 0 V420" fill="none" stroke="#e7b96a" stroke-opacity=".22" stroke-width="2"/><path d="M340 420 V190 a70 70 0 0 1 140 0 V420" fill="none" stroke="#e7b96a" stroke-opacity=".22" stroke-width="2"/><path d="M520 420 V190 a70 70 0 0 1 140 0 V420" fill="none" stroke="#e7b96a" stroke-opacity=".22" stroke-width="2"/><path d="M700 420 V190 a70 70 0 0 1 140 0 V420" fill="none" stroke="#e7b96a" stroke-opacity=".22" stroke-width="2"/><path d="M880 420 V190 a70 70 0 0 1 140 0 V420" fill="none" stroke="#e7b96a" stroke-opacity=".22" stroke-width="2"/><path d="M1060 420 V190 a70 70 0 0 1 140 0 V420" fill="none" stroke="#e7b96a" stroke-opacity=".22" stroke-width="2"/><path d="M1240 420 V190 a70 70 0 0 1 140 0 V420" fill="none" stroke="#e7b96a" stroke-opacity=".22" stroke-width="2"/><path d="M1420 420 V190 a70 70 0 0 1 140 0 V420" fill="none" stroke="#e7b96a" stroke-opacity=".22" stroke-width="2"/></svg>
-    <h1 class="words"><span>Pure</span><span>Mithai</span></h1>
-    <div class="obj"><img src="img/hero.webp" alt="Shree Mithai Bhandar — Sweet Shop" fetchpriority="high" /></div>
-  </div>
-  <div class="foot"><p>Kaju katli with real silver vark, ladoos made in desi ghee, and festival gift boxes packed fresh every morning.</p><a class="pill" href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Sweet%20Shop%20demo%20website%20%28Shree%20Mithai%20Bhandar%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>Order on WhatsApp</a><div class="stat"><b>3</b><span>Generations of halwais</span></div></div>
+<div class="loader" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" /><circle cx="100" cy="100" r="60" /><circle cx="100" cy="100" r="20" /><path d="M100 10 L115 40 L100 70 L85 40Z M190 100 L160 115 L130 100 L160 85Z M100 190 L85 160 L100 130 L115 160Z M10 100 L40 85 L70 100 L40 115Z M164 36 L150 66 L120 80 L134 50Z M164 164 L134 150 L120 120 L150 134Z M36 164 L50 134 L80 120 L66 150Z M36 36 L66 50 L80 80 L50 66Z" /></svg></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+<div class="demo">Concept demo by <a href="../../index.html">Devansh — Your Growth Partner</a> · Shree Mithai Bhandar is not a real business · <a class="wa" href="#">Get a website like this</a></div>
+
+<div class="toran" aria-hidden="true"><div class="str"></div></div>
+<header class="top">
+  <a class="logo" href="#"><i>✦</i><span>Shree Mithai<br />Bhandar<small>Since three generations</small></span></a>
+  <a class="btn mag" href="#box">Build a box</a>
 </header>
-<div class="mq" aria-hidden="true"><div>Made in pure desi ghee <i>✦</i> Fresh every morning <i>✦</i> Festival gift boxes <i>✦</i> Home delivery in the city <i>✦</i> Made in pure desi ghee <i>✦</i> Fresh every morning <i>✦</i> Festival gift boxes <i>✦</i> Home delivery in the city <i>✦</i> </div></div>
+
 <main>
-<section class="sec" id="story"><div class="wrap story">
-  <div class="rise"><p class="kick">Sweets</p><h2>Made the slow way, since our grandfather.</h2><p class="lead">We still make every batch by hand — kaju ground fresh, sugar syrup checked by eye, ghee from a dairy we trust. That is why our katli melts and never sticks.</p><ul><li>100% desi ghee, no vanaspati</li><li>Real silver vark</li><li>Custom gift boxes for weddings &amp; Diwali</li></ul></div>
-  <div class="story-vis rise"><img src="img/alt1.webp" alt="" loading="lazy" /></div>
-</div>
-<div class="wrap"><ol class="steps"><li class="rise"><span>01</span><h3>Choose</h3><p>Sweets or a gift box</p></li><li class="rise"><span>02</span><h3>Message</h3><p>Send your order on WhatsApp</p></li><li class="rise"><span>03</span><h3>Pack</h3><p>Packed fresh the same day</p></li><li class="rise"><span>04</span><h3>Deliver</h3><p>Home delivery or pickup</p></li></ol></div></section>
-<section class="sec products" id="products"><div class="wrap">
-  <div class="ph rise"><div><p class="kick">Gift Boxes</p><h2>Today&#x27;s sweets</h2></div><p>Prices in this demo are sample prices. Order anything on WhatsApp.</p></div>
-  <div class="grid"><article class="pc rise"><div class="pc-img"><img src="img/hero.webp" alt="" loading="lazy" /></div>
-      <div class="pc-b"><h3>Kaju Katli</h3><p>With silver vark</p><div class="pc-f"><b>₹1,100/kg</b><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Sweet%20Shop%20demo%20website%20%28Shree%20Mithai%20Bhandar%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Order →</a></div></div></article><article class="pc rise"><div class="pc-img"><span class="pc-mark">✦</span></div>
-      <div class="pc-b"><h3>Motichoor Ladoo</h3><p>Desi ghee, saffron</p><div class="pc-f"><b>₹640/kg</b><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Sweet%20Shop%20demo%20website%20%28Shree%20Mithai%20Bhandar%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Order →</a></div></div></article><article class="pc rise"><div class="pc-img"><span class="pc-mark">✦</span></div>
-      <div class="pc-b"><h3>Rasmalai</h3><p>Pack of 6</p><div class="pc-f"><b>₹360</b><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Sweet%20Shop%20demo%20website%20%28Shree%20Mithai%20Bhandar%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Order →</a></div></div></article><article class="pc rise"><div class="pc-img"><img src="img/alt1.webp" alt="" loading="lazy" /></div>
-      <div class="pc-b"><h3>Diwali Gift Box</h3><p>1 kg, 4 sweets</p><div class="pc-f"><b>₹1,450</b><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Sweet%20Shop%20demo%20website%20%28Shree%20Mithai%20Bhandar%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Order →</a></div></div></article></div></div></section>
-<section class="sec quote"><div class="wrap rise"><span class="tag">Sample review</span><blockquote>“Our whole wedding order came from here. Every guest asked where the katli was from.”</blockquote><cite>The Agarwal family</cite></div></section>
-<section class="sec" id="visit"><div class="wrap visit">
-  <div class="vc rise"><p class="kick">Visit</p><h2>Come by, or just message us.</h2><p>Open daily · 8 AM – 10 PM<br />Johari Bazaar (demo address)</p><a class="pill" href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Sweet%20Shop%20demo%20website%20%28Shree%20Mithai%20Bhandar%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>Order on WhatsApp</a></div>
-  <div class="map rise" role="img" aria-label="Map"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice"><rect width="600" height="340" fill="#e8eaed"/><rect x="420" y="20" width="150" height="110" rx="14" fill="#c3ecb2"/><rect x="30" y="210" width="170" height="100" rx="14" fill="#c3ecb2"/><path d="M-10 190 L 610 150" stroke="#fff" stroke-width="26"/><path d="M-10 190 L 610 150" stroke="#fde293" stroke-width="12"/><path d="M230 -10 L 270 350" stroke="#fff" stroke-width="20"/><path d="M470 -10 L 440 350" stroke="#fff" stroke-width="16"/></svg>
-    <svg class="pin" viewBox="0 0 24 34"><path fill="#EA4335" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 34 12 34s12-13.5 12-22.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.7" r="4.4" fill="#A50E0E"/></svg><span>Open in Google Maps</span></div>
-</div></section>
+  <section class="hero">
+    <svg class="arch" viewBox="0 0 400 500" aria-hidden="true"><path d="M20 500 V200 C20 90 110 20 200 20 C290 20 380 90 380 200 V500" /><path d="M40 500 V205 C40 105 120 40 200 40 C280 40 360 105 360 205 V500" /><path d="M200 20 L210 4 L200 -10 L190 4Z" /></svg>
+    <span class="side l">Pure desi ghee</span><span class="side r">Fresh every morning</span>
+    <h1><span class="ln"><span>Mithai, made</span></span><span class="ln"><span>the <em>old way.</em></span></span></h1>
+    <p>Kaju katli with real silver vark, ladoos in desi ghee, and gift boxes packed fresh every morning.</p>
+  </section>
+
+  <section class="story">
+    <div class="stick">
+      <div class="cap l" data-c="0"><small>Step one</small><h2>Kaju ground fresh.</h2><p>Cashews ground the same morning, cooked with sugar syrup checked by eye, then rolled into a slab.</p></div>
+      <div class="cap r" data-c="1"><small>Step two</small><h2>Cut by hand.</h2><p>Every diamond is cut by hand. That is why the edges are never perfect — and why it melts the way it does.</p></div>
+      <div class="cap l" data-c="2"><small>Step three</small><h2>Real silver vark.</h2><p>A sheet of edible silver on every piece. It catches the light on the plate.</p></div>
+      <div class="cap r" data-c="3"><small>Step four</small><h2>Packed for you.</h2><p>Into the box the same day. Weddings, Diwali, or just a Sunday.</p></div>
+      <div class="dots"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="builder" id="box">
+    <div class="panel">
+      <h2>Build your <em>box.</em></h2>
+      <p>Pick 12 pieces. Watch them go into the box. Order the exact box on WhatsApp.</p>
+      <div class="opts">
+        <div class="opt" data-k="katli"><span class="sw" style="background:linear-gradient(135deg,#f5ead2,#c9c9c9)"></span><b>Kaju Katli<small>₹45 / piece</small></b><span class="q">0</span><div class="ctl"><button type="button" class="dec" aria-label="Remove Kaju Katli">−</button><button type="button" class="inc" aria-label="Add Kaju Katli">+</button></div></div>
+        <div class="opt" data-k="ladoo"><span class="sw" style="background:radial-gradient(circle at 40% 35%,#ffc25a,#e07a10)"></span><b>Motichoor Ladoo<small>₹30 / piece</small></b><span class="q">0</span><div class="ctl"><button type="button" class="dec" aria-label="Remove Motichoor Ladoo">−</button><button type="button" class="inc" aria-label="Add Motichoor Ladoo">+</button></div></div>
+        <div class="opt" data-k="barfi"><span class="sw" style="background:linear-gradient(180deg,#8fbf5a 30%,#f3e8cf 30%)"></span><b>Pista Barfi<small>₹40 / piece</small></b><span class="q">0</span><div class="ctl"><button type="button" class="dec" aria-label="Remove Pista Barfi">−</button><button type="button" class="inc" aria-label="Add Pista Barfi">+</button></div></div>
+        <div class="opt" data-k="peda"><span class="sw" style="background:radial-gradient(circle at 40% 35%,#f7deb0,#d9a85a)"></span><b>Kesar Peda<small>₹35 / piece</small></b><span class="q">0</span><div class="ctl"><button type="button" class="dec" aria-label="Remove Kesar Peda">−</button><button type="button" class="inc" aria-label="Add Kesar Peda">+</button></div></div>
+      </div>
+      <div class="meter"><i></i></div>
+      <div class="sum"><span><span class="cnt">0</span> / 12 pieces · gift box ₹100</span><strong class="tot">₹100</strong></div>
+      <a class="btn order" href="#" aria-disabled="true">Fill the box to order</a>
+    </div>
+  </section>
+
+  <section class="occ">
+    <h2 class="split">For every <em>occasion.</em></h2>
+    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-o="0">Diwali</button><button role="tab" aria-selected="false" data-o="1">Weddings</button><button role="tab" aria-selected="false" data-o="2">Rakhi</button></div>
+    <div class="card"><div class="im"><img src="img/alt1.webp" alt="Gift box of sweets" /></div><div><h3 class="oh">Diwali Gift Box</h3><p class="op">1 kg, four sweets, gold-printed box. Order 20+ boxes and we print your name on the lid.</p><b class="ob">₹1,450</b><a class="btn ow" href="#">Ask on WhatsApp</a></div></div>
+    <p class="note">Sample prices for this demo.</p>
+  </section>
+
+  <section class="review"><div class="orn">✦ ✦ ✦</div><blockquote>“Our whole wedding order came from here. Every guest asked where the katli was from.”</blockquote><cite>The Agarwal family</cite><small>Sample review</small></section>
+
+  <section class="visit"><div><small>Open</small><p>Every day<br />8 AM – 10 PM</p></div><div><small>Shop</small><p>Johari Bazaar<br />(demo address)</p></div><div><small>Delivery</small><p>Across the city<br />Same day</p></div></section>
 </main>
-<footer><div class="wrap"><a class="logo" href="#"><i>✦</i>Shree Mithai Bhandar</a>
-  <div class="soc"><a href="#" aria-label="Instagram"><img src="../../assets/logos/instagram.svg" alt="" /></a><a href="#" aria-label="Facebook"><img src="../../assets/logos/facebook.svg" alt="" /></a><a href="#" aria-label="Google"><img src="../../assets/logos/google-g.svg" alt="" /></a><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Sweet%20Shop%20demo%20website%20%28Shree%20Mithai%20Bhandar%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." aria-label="WhatsApp"><img src="../../assets/logos/whatsapp.svg" alt="" /></a></div>
-  <small>Concept demo · Shree Mithai Bhandar is a fictional business · Product render made with AI · Website by <a href="../../index.html">Devansh — Your Growth Partner</a></small></div></footer>
-<a class="float" href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Sweet%20Shop%20demo%20website%20%28Shree%20Mithai%20Bhandar%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg></a>
-<script>
-const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
-document.querySelectorAll('.rise').forEach(el => io.observe(el));
-const fl = document.querySelector('.float'); const tf = () => { const on = scrollY > innerHeight * .7; fl.style.opacity = on ? 1 : 0; fl.style.pointerEvents = on ? 'auto' : 'none'; }; addEventListener('scroll', tf, { passive: true }); tf();
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(pointer:fine)').matches) {
-  const o = document.querySelector('.obj'); document.querySelector('.hero').addEventListener('mousemove', ev => {
-    const x = (ev.clientX / innerWidth - .5) * 18, y = (ev.clientY / innerHeight - .5) * 12;
-    o.style.translate = x + 'px ' + y + 'px'; });
+<footer><span>Concept demo · Shree Mithai Bhandar is a fictional business · 3D built in code</span><span>Website by <a href="../../index.html">Devansh — Your Growth Partner</a></span></footer>
+<a class="float wa" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 00-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1012.05 2zm5.4 13.9c-.23.64-1.33 1.23-1.84 1.27-.5.05-.97.23-3.26-.68-2.75-1.08-4.5-3.9-4.63-4.08-.13-.18-1.1-1.47-1.1-2.8 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.47.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.35-.41.47-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.93 1.93 1.22 2.2 1.36.28.14.44.11.6-.07.17-.18.7-.82.9-1.1.18-.27.37-.23.62-.14.25.1 1.6.75 1.87.89.27.14.46.2.52.32.07.11.07.66-.16 1.3z"/></svg></a>
+
+<script src="../_shared/vendor/gsap.min.js"></script>
+<script src="../_shared/vendor/ScrollTrigger.min.js"></script>
+<script src="../_shared/vendor/lenis.min.js"></script>
+<script type="module">
+import { THREE, mobile, reduce, waLinks, waTo, smooth, splitWords, makeStage, radial, canvasTex, mouse, cursor, magnetic, tilt, floatButton, ready } from '../_shared/engine.js';
+const BRAND = 'Hi Devansh, I saw the Mithai shop demo website (Shree Mithai Bhandar).';
+waLinks('Mithai shop', 'Shree Mithai Bhandar'); smooth(); splitWords();
+
+// toran garland
+const toran = document.querySelector('.toran'); const nG = Math.round(innerWidth / 44);
+for (let i = 0; i < nG; i++) { const g = document.createElement('div'); g.className = 'g'; g.style.left = (i + .5) / nG * 100 + '%'; g.style.animationDelay = (i % 5) * -.6 + 's'; const len = 3 + (i % 3 === 1 ? 1 : 0) + (i % 2); g.innerHTML = '<i></i>'.repeat(len) + '<b></b>'; toran.appendChild(g); }
+
+/* ---------- scene ---------- */
+const { scene, camera, onFrame } = makeStage(document.getElementById('gl'), { exposure: 1.15 });
+scene.add(new THREE.AmbientLight(0x8a4050, .55));
+const key = new THREE.DirectionalLight(0xfff0d8, 2.6); key.position.set(-3, 5, 6); scene.add(key);
+const goldL = new THREE.PointLight(0xffc46a, 40, 14); goldL.position.set(3, 1, 3); scene.add(goldL);
+
+// silver vark texture
+const vark = canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#e9dcc0'; x.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { const c = 170 + Math.random() * 85 | 0; x.fillStyle = `rgb(${c},${c},${c - 6})`; x.save(); x.translate(Math.random() * w, Math.random() * h); x.rotate(Math.random() * 3); x.fillRect(-6, -3, 6 + Math.random() * 12, 3 + Math.random() * 6); x.restore(); } x.fillStyle = 'rgba(240,225,190,.55)'; for (let i = 0; i < 40; i++) x.fillRect(Math.random() * w, Math.random() * h, 18 + Math.random() * 30, 10 + Math.random() * 20); });
+const varkMat = new THREE.MeshStandardMaterial({ map: vark, metalness: 0, roughness: .5, color: 0xf3e6c8 });
+const katliSide = new THREE.MeshStandardMaterial({ color: 0xf1e1bf, roughness: .75 });
+const W = .52, H = .34;
+const rh = new THREE.Shape(); rh.moveTo(0, H / 2); rh.lineTo(W / 2, 0); rh.lineTo(0, -H / 2); rh.lineTo(-W / 2, 0); rh.closePath();
+const katliGeo = new THREE.ExtrudeGeometry(rh, { depth: .07, bevelEnabled: true, bevelThickness: .012, bevelSize: .012, bevelSegments: 2 });
+katliGeo.center();
+
+// 24 pieces in a diamond lattice
+const N = 24, pieces = [];
+const story = new THREE.Group(); scene.add(story);
+for (let j = 0; j < 6; j++) for (let i = 0; i < 4; i++) {
+  const m = new THREE.Mesh(katliGeo, [varkMat, katliSide]);
+  const lat = new THREE.Vector3((i - 1.75) * W + (j % 2) * W / 2 - W / 4, (j - 2.5) * H / 2, 0);
+  pieces.push({ m, lat, dir: lat.clone().normalize() }); story.add(m);
 }
+// mandala target: 8 inner + 16 outer, pointing outward
+pieces.forEach((p, n) => { const inner = n < 8, cnt = inner ? 8 : 16, idx = inner ? n : n - 8, a = idx / cnt * Math.PI * 2 + (inner ? 0 : Math.PI / 16);
+  const r = inner ? .48 : 1.02; p.man = new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, 0); p.manRot = a; });
+
+// gift box
+const box = new THREE.Group(); scene.add(box);
+const maroon = new THREE.MeshStandardMaterial({ color: 0x5a0c22, roughness: .38, metalness: .15, envMapIntensity: .7 });
+const goldM = new THREE.MeshStandardMaterial({ color: 0xe8b968, roughness: .25, metalness: 1 });
+const BW = 2.5, BD = 1.9, BH = .5, T = .05;
+const base = new THREE.Group(); box.add(base);
+const add = (g, mat, x, y, z, par = base) => { const m = new THREE.Mesh(g, mat); m.position.set(x, y, z); par.add(m); return m; };
+add(new THREE.BoxGeometry(BW, T, BD), maroon, 0, -BH / 2, 0);
+add(new THREE.BoxGeometry(BW, BH, T), maroon, 0, 0, BD / 2); add(new THREE.BoxGeometry(BW, BH, T), maroon, 0, 0, -BD / 2);
+add(new THREE.BoxGeometry(T, BH, BD), maroon, BW / 2, 0, 0); add(new THREE.BoxGeometry(T, BH, BD), maroon, -BW / 2, 0, 0);
+add(new THREE.BoxGeometry(BW + .02, .05, T + .02), goldM, 0, BH / 2 - .03, BD / 2); add(new THREE.BoxGeometry(BW + .02, .05, T + .02), goldM, 0, BH / 2 - .03, -BD / 2);
+const liner = add(new THREE.BoxGeometry(BW - .1, .01, BD - .1), new THREE.MeshStandardMaterial({ color: 0xf3d9a8, roughness: .9 }), 0, -BH / 2 + .03, 0);
+const lidPivot = new THREE.Group(); lidPivot.position.set(0, BH / 2, -BD / 2); box.add(lidPivot);
+const lid = new THREE.Group(); lid.position.set(0, .06, BD / 2); lidPivot.add(lid);
+add(new THREE.BoxGeometry(BW + .1, .12, BD + .1), maroon, 0, 0, 0, lid);
+add(new THREE.BoxGeometry(.22, .125, BD + .12), goldM, 0, 0, 0, lid); add(new THREE.BoxGeometry(BW + .12, .125, .22), goldM, 0, 0, 0, lid);
+const bow = new THREE.Group(); bow.position.y = .12; lid.add(bow);
+[-1, 1].forEach(s => { const t = new THREE.Mesh(new THREE.TorusGeometry(.22, .06, 12, 32), goldM); t.scale.set(1, .55, 1); t.rotation.set(Math.PI / 2, 0, 0); t.position.x = s * .2; t.rotation.z = s * .4; bow.add(t); });
+add(new THREE.SphereGeometry(.08, 16, 12), goldM, 0, 0, 0, bow);
+const mono = canvasTex(256, 256, (x, w, h) => { x.clearRect(0, 0, w, h); x.strokeStyle = '#e8b968'; x.lineWidth = 6; x.beginPath(); x.arc(128, 128, 100, 0, 7); x.stroke(); x.fillStyle = '#e8b968'; x.font = '600 120px Fraunces, Georgia'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('S', 128, 136); });
+const monoM = new THREE.Mesh(new THREE.PlaneGeometry(.7, .7), new THREE.MeshStandardMaterial({ map: mono, transparent: true, metalness: .8, roughness: .3 })); monoM.rotation.x = -Math.PI / 2; monoM.position.set(-.75, .065, .45); lid.add(monoM);
+
+// sweets for the builder
+const bump = (geo, amt) => { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(p, i); v.multiplyScalar(1 + (Math.random() - .5) * amt); p.setXYZ(i, v.x, v.y, v.z); } geo.computeVertexNormals(); return geo; };
+const ladooGeo = bump(new THREE.SphereGeometry(.2, 28, 20), .12);
+const ladooMat = new THREE.MeshStandardMaterial({ color: 0xf08c1e, roughness: .75 });
+const pedaGeo = new THREE.SphereGeometry(.2, 28, 16); pedaGeo.scale(1, .5, 1);
+const pedaMat = new THREE.MeshStandardMaterial({ color: 0xe9be7a, roughness: .7 });
+const barfiGeo = new THREE.BoxGeometry(.4, .14, .4);
+const barfiMats = [katliSide, katliSide, new THREE.MeshStandardMaterial({ color: 0x8fbf5a, roughness: .7 }), katliSide, katliSide, katliSide];
+const make = k => { if (k === 'katli') { const m = new THREE.Mesh(katliGeo, [varkMat, katliSide]); m.rotation.x = -Math.PI / 2; m.scale.setScalar(.95); return m; }
+  if (k === 'ladoo') return new THREE.Mesh(ladooGeo, ladooMat); if (k === 'peda') return new THREE.Mesh(pedaGeo, pedaMat); return new THREE.Mesh(barfiGeo, barfiMats); };
+const slots = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) slots.push(new THREE.Vector3((c - 1.5) * .58, -BH / 2 + .16, (r - 1) * .55));
+const inBox = [];   // { k, m }
+
+// sparkle dust
+const P = mobile ? 140 : 300, pp = new Float32Array(P * 3); for (let i = 0; i < P; i++) { pp[i * 3] = (Math.random() - .5) * 14; pp[i * 3 + 1] = (Math.random() - .5) * 9; pp[i * 3 + 2] = (Math.random() - .5) * 5 - 1; }
+const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+const dust = new THREE.Points(pg, new THREE.PointsMaterial({ size: .05, map: radial([[0, 'rgba(255,230,170,1)'], [.4, 'rgba(232,185,104,.5)'], [1, 'rgba(232,185,104,0)']], 64), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(dust);
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial([[0, 'rgba(255,200,120,.4)'], [.5, 'rgba(232,185,104,.08)'], [1, 'rgba(232,185,104,0)']]), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); halo.scale.set(7, 7, 1); scene.add(halo);
+
+/* ---------- state ---------- */
+const k = mobile ? .62 : 1;
+const S = { sx: 0, sy: .25, ss: 0, split: 0, vark: 0, man: 0, pack: 0, bx: 0, by: -.2, bs: 0, lid: 0, brx: .55, bry: 0, spin: 1 };
+const v = new THREE.Vector3(), tmp = new THREE.Vector3();
+onFrame((dt, t) => {
+  // story pieces
+  story.position.set(S.sx + mouse.sx * .3, S.sy - mouse.sy * .2, 0); story.scale.setScalar(Math.max(.0001, S.ss * k));
+  story.rotation.set(-.5 * (1 - S.man) + mouse.sy * .2 - S.pack * .9, mouse.sx * .4 + Math.sin(t * .4) * .1 * (1 - S.man), S.man * t * .25);
+  varkMat.metalness = S.vark * .85; varkMat.roughness = .55 - S.vark * .3;
+  pieces.forEach((p, i) => {
+    v.copy(p.lat).addScaledVector(p.dir, S.split * .35); v.z += Math.sin(i * 1.7) * S.split * .25 * (1 - S.man);
+    tmp.copy(p.man).multiplyScalar(1.3); v.lerp(tmp, S.man);
+    // pack: drop down into a tight stack
+    const sl = slots[i % 12]; tmp.set(sl.x, sl.z, -.4 - Math.floor(i / 12) * .12 + S.pack * .2); v.lerp(tmp, S.pack);
+    p.m.position.copy(v);
+    p.m.rotation.set(Math.sin(i + t) * .2 * S.split * (1 - S.man) * (1 - S.pack), Math.cos(i * 2 + t) * .3 * S.split * (1 - S.man) * (1 - S.pack), (p.manRot - Math.PI / 2) * S.man * (1 - S.pack));
+  });
+  // box
+  box.position.set(S.bx + mouse.sx * .2, S.by - mouse.sy * .15, 0); box.scale.setScalar(Math.max(.0001, S.bs * k));
+  box.rotation.set(S.brx + mouse.sy * .15, S.bry + Math.sin(t * .5) * .12 * S.spin + mouse.sx * .3, 0);
+  lidPivot.rotation.x = -S.lid * 1.9;
+  halo.position.set(box.position.x, box.position.y, -2); halo.material.opacity = Math.max(S.bs, S.ss) * .9;
+  const a = pg.attributes.position.array; for (let i = 0; i < P; i++) { a[i * 3 + 1] -= dt * .12 * (1 + (i % 5) * .2); if (a[i * 3 + 1] < -4.5) a[i * 3 + 1] = 4.5; } pg.attributes.position.needsUpdate = true;
+});
+
+/* ---------- intro ---------- */
+const lp = [...document.querySelectorAll('.loader svg *')];
+lp.forEach(p => { const l = p.getTotalLength ? p.getTotalLength() : 600; p.style.strokeDasharray = l; p.style.strokeDashoffset = l; });
+const intro = gsap.timeline({ paused: true })
+  .to(lp, { strokeDashoffset: 0, duration: reduce ? .1 : 1.2, stagger: .08, ease: 'power2.inOut' })
+  .to('.loader svg', { rotate: 90, scale: 3, opacity: 0, duration: .9, ease: 'expo.in' })
+  .to('.loader', { opacity: 0, duration: .4 }, '-=.2')
+  .from('.toran .g', { yPercent: -120, duration: 1, stagger: .02, ease: 'bounce.out' }, '-=.1')
+  .from('.arch', { opacity: 0, scale: .9, duration: 1.2 }, '<')
+  .from('.hero h1 .ln > span', { yPercent: 110, duration: 1.2, stagger: .12, ease: 'expo.out' }, '<.2')
+  .fromTo(S, { bs: 0, by: 3, bry: -3 }, { bs: mobile ? .85 : .82, by: mobile ? .55 : .2, bry: 0, lid: .35, duration: 2, ease: 'expo.out' }, '<')
+  .from('header.top, .hero p, .hero .side', { opacity: 0, y: 20, duration: .9, stagger: .08 }, '<.6')
+  .add(() => document.querySelector('.loader').remove());
+ready(() => intro.play());
+
+/* ---------- scroll ---------- */
+const sc = (trigger, start, end, extra = {}) => ({ scrollTrigger: { trigger, start, end, scrub: 1, ...extra } });
+gsap.timeline(sc('.hero', 'top top', 'bottom top'))
+  .to('.hero h1, .hero p', { y: -80, opacity: 0, ease: 'none' }, 0).to('.arch', { scale: 1.4, opacity: 0, ease: 'none' }, 0)
+  .to(S, { bs: 0, by: -2.5, lid: 0, ease: 'none' }, 0)
+  .fromTo(S, { ss: 0 }, { ss: 1, sy: mobile ? 1 : 0, ease: 'none', immediateRender: false }, .3);
+const caps = [...document.querySelectorAll('.story .cap')], dots = [...document.querySelectorAll('.dots i')];
+let curCap = -1;
+gsap.timeline(sc('.story', 'top top', 'bottom bottom', { onUpdate(s) {
+    const c = Math.min(3, Math.floor(s.progress * 4.4)); if (c !== curCap) { curCap = c;
+      caps.forEach((el, i) => gsap.to(el, { opacity: i === c ? 1 : 0, y: i === c ? 0 : 24, duration: .5, overwrite: true }));
+      dots.forEach((d, i) => d.classList.toggle('on', i <= c)); }
+  } }))
+  .to(S, { split: 1, duration: .2, ease: 'power2.inOut' }, .12)
+  .to(S, { vark: 1, duration: .15 }, .38)
+  .to(S, { man: 1, duration: .22, ease: 'power2.inOut' }, .45)
+  .to(S, { bs: 1, bx: 0, by: mobile ? 1 : -.2, lid: 1, brx: .75, duration: .14 }, .72)
+  .to(S, { pack: 1, ss: .82, duration: .14, ease: 'power2.in' }, .78)
+  .to(S, { ss: 0, lid: 0, duration: .08 }, .92);
+// builder: the box moves left and opens
+const BX = mobile ? 0 : -2.2;
+gsap.timeline(sc('.builder', 'top bottom', 'top top'))
+  .to(S, { bx: BX, by: mobile ? 1.35 : -.15, lid: 1, brx: .7, bry: -.35, spin: .4, ease: 'none' }, 0);
+gsap.to(S, { bs: 0, by: -3, ease: 'none', ...sc('.occ', 'top bottom', 'top 30%') });
+
+/* ---------- box builder ---------- */
+const PRICE = { katli: 45, ladoo: 30, barfi: 40, peda: 35 }, NAME = { katli: 'Kaju Katli', ladoo: 'Motichoor Ladoo', barfi: 'Pista Barfi', peda: 'Kesar Peda' };
+const cntEl = document.querySelector('.cnt'), totEl = document.querySelector('.tot'), meter = document.querySelector('.meter i'), order = document.querySelector('.order');
+function refresh() {
+  const counts = {}; inBox.forEach(s => counts[s.k] = (counts[s.k] || 0) + 1);
+  document.querySelectorAll('.opt').forEach(o => o.querySelector('.q').textContent = counts[o.dataset.k] || 0);
+  const tot = 100 + inBox.reduce((a, s) => a + PRICE[s.k], 0);
+  cntEl.textContent = inBox.length; totEl.textContent = '₹' + tot.toLocaleString('en-IN'); meter.style.width = inBox.length / 12 * 100 + '%';
+  const full = inBox.length === 12; order.setAttribute('aria-disabled', !full); order.textContent = full ? 'Order this box on WhatsApp' : `Add ${12 - inBox.length} more to order`;
+  const list = Object.entries(counts).map(([k, n]) => `${n} x ${NAME[k]}`).join(', ');
+  order.href = waTo(`${BRAND} Demo box: ${list} (total ₹${tot}). I want a website like this for my business.`); order.target = '_blank';
+}
+document.querySelectorAll('.opt').forEach(o => {
+  o.querySelector('.inc').addEventListener('click', () => {
+    if (inBox.length >= 12) { gsap.fromTo('.meter', { x: -6 }, { x: 0, duration: .4, ease: 'elastic.out(1,.3)' }); return; }
+    const kk = o.dataset.k, m = make(kk), sl = slots[inBox.length]; base.add(m); inBox.push({ k: kk, m });
+    m.position.set(sl.x, sl.y + 2.4, sl.z); gsap.to(m.position, { y: sl.y + (kk === 'katli' ? -.05 : 0), duration: .7, ease: 'bounce.out' });
+    gsap.from(m.rotation, { y: Math.PI * 2, duration: .7 }); refresh();
+  });
+  o.querySelector('.dec').addEventListener('click', () => {
+    for (let i = inBox.length - 1; i >= 0; i--) if (inBox[i].k === o.dataset.k) { const [s] = inBox.splice(i, 1); gsap.to(s.m.position, { y: 3, duration: .4, ease: 'power2.in', onComplete: () => base.remove(s.m) });
+      inBox.forEach((b, j) => gsap.to(b.m.position, { x: slots[j].x, z: slots[j].z, duration: .4 })); break; }
+    refresh();
+  });
+});
+refresh();
+
+/* ---------- occasions ---------- */
+const OCC = [['Diwali Gift Box', '1 kg, four sweets, gold-printed box. Order 20+ boxes and we print your name on the lid.', '₹1,450', 'img/alt1.webp'],
+  ['Wedding Mithai', 'Bulk orders for shagun, mehendi and the reception. Tasting box before you book.', 'From ₹900 / kg', 'img/hero.webp'],
+  ['Rakhi Hamper', 'Half kilo of sweets with a rakhi and a card. Delivered to your brother across the city.', '₹799', 'img/alt1.webp']];
+const setOcc = i => { const [h, p, b, im] = OCC[i];
+  gsap.fromTo('.occ .card > *', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .5, stagger: .08 });
+  document.querySelector('.oh').textContent = h; document.querySelector('.op').textContent = p; document.querySelector('.ob').textContent = b; document.querySelector('.occ img').src = im;
+  const a = document.querySelector('.ow'); a.href = waTo(`${BRAND} Demo enquiry: ${h}. I want a website like this for my business.`); a.target = '_blank'; };
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b)); setOcc(+b.dataset.o); }));
+setOcc(0);
+gsap.from('.review blockquote', { y: 50, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.review', start: 'top 80%' } });
+cursor(); magnetic(); floatButton();
 </script>
-</body></html>
+</body>
+</html>

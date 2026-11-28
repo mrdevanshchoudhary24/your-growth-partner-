@@ -1,162 +1,323 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Daily Fresh Mart — Grocery &amp; Daily Needs (concept demo)</title><meta name="robots" content="noindex" />
-<meta name="description" content="Concept demo website for a grocery &amp; daily needs, designed by Devansh — Your Growth Partner. Not a real business." />
-<meta name="theme-color" content="#2f6b3a" />
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Daily Fresh Mart — Grocery &amp; Daily Needs (concept demo)</title>
+<meta name="robots" content="noindex" />
+<meta name="description" content="Concept demo website for a grocery store, designed by Devansh — Your Growth Partner. Daily Fresh Mart is not a real business." />
+<meta name="theme-color" content="#f4f7ea" />
+<link rel="stylesheet" href="../_shared/base.css" />
 <style>
-@font-face { font-family: "Lora"; font-weight: 600; font-style: normal; src: url("../_shared/fonts/lora-600.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Poppins"; font-weight: 400; font-style: normal; src: url("../_shared/fonts/poppins-400.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; src: url("../_shared/fonts/poppins-600.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Poppins"; font-weight: 700; font-style: normal; src: url("../_shared/fonts/poppins-700.woff2") format("woff2"); font-display: swap; }
-:root { --bg:#2f6b3a; --band:#255a30; --text:#fffbea; --accent:#ff7a45; --soft:#f5fbef; --ink:#1b3a22; --muted:#5b6f5e; --card:#ffffff;
-  --head:"Lora", Georgia, serif; --body:"Poppins", system-ui, sans-serif; --ease:cubic-bezier(.2,.7,.2,1); }
-* { box-sizing:border-box; margin:0; padding:0; } html { scroll-behavior:smooth; }
-body { font-family:var(--body); color:var(--ink); background:var(--soft); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-a { color:inherit; text-decoration:none; } img { display:block; max-width:100%; }
-.wrap { max-width:1240px; margin:0 auto; padding:0 clamp(18px,4vw,48px); }
-.demo { position:relative; z-index:30; background:#111; color:#eee; font:500 12.5px/1.4 system-ui,sans-serif; text-align:center; padding:8px 12px; } .demo a { color:#e2c47c; text-decoration:underline; }
+@font-face { font-family: "Oswald"; font-weight: 600; src: url("../_shared/fonts/oswald-600.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Poppins"; font-weight: 400; src: url("../_shared/fonts/poppins-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Poppins"; font-weight: 600; src: url("../_shared/fonts/poppins-600.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Poppins"; font-weight: 700; src: url("../_shared/fonts/poppins-700.woff2") format("woff2"); font-display: swap; }
+:root { --bg: #f4f7ea; --green: #1f7a3d; --leaf: #2fa356; --dark: #0f2a17; --tomato: #ff5a36; --sun: #ffc93c; --card: #ffffff; --muted: #5f7264; --head: "Oswald", Impact, sans-serif; --sans: "Poppins", system-ui, sans-serif; }
+body { background: var(--bg); color: var(--dark); font-family: var(--sans); }
+.cursor { color: var(--green); }
+.loader { position: fixed; inset: 0; z-index: 100; background: var(--green); display: grid; place-items: center; color: #fff; }
+.loader .ball { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9a7a, var(--tomato) 55%, #c42d10); position: relative; }
+.loader .ball::after { content: ""; position: absolute; left: 50%; top: -6px; width: 18px; height: 10px; margin-left: -9px; background: var(--leaf); border-radius: 50% 50% 0 0; }
+.loader p { position: absolute; bottom: 18%; font: 600 14px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+
+header.top { position: absolute; z-index: 30; left: 0; right: 0; top: 34px; display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(16px, 3vw, 40px); }
+.logo { display: flex; align-items: center; gap: 10px; font: 600 22px/1 var(--head); text-transform: uppercase; letter-spacing: .02em; }
+.logo i { width: 34px; height: 34px; border-radius: 10px; background: var(--green); display: grid; place-items: center; }
+.logo i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--tomato); box-shadow: 0 -6px 0 -3px var(--leaf); }
+header nav { display: flex; gap: 6px; } header nav a { padding: 10px 16px; border-radius: 12px; font: 600 14px/1 var(--sans); } header nav a:hover { background: #e3ecd3; }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 16px; background: var(--green); color: #fff; font: 700 14.5px/1 var(--sans); box-shadow: 0 6px 0 #145a2b; transition: transform .15s, box-shadow .15s; }
+.btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #145a2b; }
+.btn.red { background: var(--tomato); box-shadow: 0 6px 0 #c4381a; }
+
 /* hero */
-.hero { position:relative; min-height:max(640px, calc(100svh - 34px)); background:var(--bg); color:var(--text); overflow:hidden; display:flex; flex-direction:column; }
-.top { position:relative; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px clamp(18px,4vw,48px); }
-.logo { display:flex; align-items:center; gap:10px; font:600 15px/1 var(--body); letter-spacing:.14em; text-transform:uppercase; }
-.logo i { font-style:normal; width:34px; height:34px; border-radius:50%; border:1.5px solid currentColor; display:flex; align-items:center; justify-content:center; font-size:15px; letter-spacing:0; }
-.top nav { display:flex; gap:34px; font:500 13px/1 var(--body); letter-spacing:.16em; text-transform:uppercase; opacity:.85; }
-.top nav a:hover { color:var(--accent); }
-.pill { display:inline-flex; align-items:center; gap:9px; min-height:44px; padding:0 20px; border-radius:999px; font:600 14px/1 var(--body); background:#25d366; color:#fff; transition:transform .2s, box-shadow .2s; box-shadow:0 10px 24px rgba(0,0,0,.18); }
-.pill:hover { transform:translateY(-2px); } .pill svg { width:19px; height:19px; }
-.stage { position:relative; flex:1; display:flex; align-items:center; justify-content:center; }
-.shape { position:absolute; left:0; right:0; bottom:0; width:100%; height:46%; z-index:0; }
-.shape.full { top:0; height:100%; }
-.petals i { position:absolute; border-radius:50%; filter:blur(30px); opacity:.65; }
-.petals i:nth-child(1) { width:520px; height:520px; left:-120px; top:-80px; background:#fff; }
-.petals i:nth-child(2) { width:460px; height:460px; right:-100px; bottom:-120px; background:#255a30; }
-.petals i:nth-child(3) { width:300px; height:300px; left:40%; top:20%; background:#ffe9e2; }
-.words { position:relative; z-index:2; width:100%; display:flex; justify-content:center; gap:min(33vw,500px); align-items:center; padding:0 clamp(10px,3vw,40px); font:600 clamp(76px,10.6vw,190px)/.9 var(--head); letter-spacing:-.02em;  pointer-events:none; }
+.hero { position: relative; z-index: 2; height: 100svh; min-height: 700px; display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; padding: 60px clamp(16px, 3vw, 40px) 0; }
+.hero h1 { font: 600 clamp(56px, 7vw, 124px)/.92 var(--head); text-transform: uppercase; letter-spacing: -.01em; }
+.hero h1 .ln { display: block; overflow: hidden; } .hero h1 .ln > span { display: inline-block; }
+.mark { position: relative; color: #fff; padding: 0 .12em; } .mark::before { content: ""; position: absolute; inset: .06em 0 .02em; background: var(--tomato); border-radius: 14px; z-index: -1; transform: rotate(-2deg); transform-origin: left; }
+.hero h1 .g { color: var(--green); }
+.hero p { margin-top: 20px; max-width: 440px; font-size: 16.5px; line-height: 1.6; color: var(--muted); }
+.hero .acts { margin-top: 28px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.timer { display: inline-flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border-radius: 999px; background: #fff; box-shadow: 0 10px 30px rgba(15,42,23,.08); font: 600 14px/1.2 var(--sans); }
+.timer svg { width: 40px; height: 40px; transform: rotate(-90deg); } .timer circle { fill: none; stroke-width: 5; } .timer .bgc { stroke: #e3ecd3; } .timer .fg { stroke: var(--tomato); stroke-linecap: round; stroke-dasharray: 113; stroke-dashoffset: 113; }
+.timer small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+.stickers { position: absolute; z-index: 3; right: clamp(16px, 3vw, 40px); bottom: 30px; display: flex; gap: 10px; }
+.stk { padding: 10px 14px; border-radius: 14px; background: var(--sun); font: 700 13px/1.2 var(--sans); transform: rotate(-3deg); box-shadow: 0 6px 0 rgba(0,0,0,.08); }
+.stk:nth-child(2) { background: #fff; transform: rotate(2deg); }
 
-.obj { position:absolute; z-index:3; left:50%; top:50%; width:min(29vw, 420px); transform:translate(-50%,-52%); filter:drop-shadow(0 40px 50px rgba(0,0,0,.35)); }
-.obj img { width:100%; }
-.foot { position:relative; z-index:5; display:grid; grid-template-columns:1fr auto 1fr; align-items:end; gap:24px; padding:0 clamp(18px,4vw,48px) 30px; }
-.foot p { max-width:300px; font:400 14.5px/1.6 var(--body); opacity:.9; }
-.stat { justify-self:end; text-align:right; } .stat b { display:block; font:600 clamp(40px,4.4vw,64px)/1 var(--head); color:var(--accent);  }
-.stat span { font:500 11.5px/1.4 var(--body); letter-spacing:.18em; text-transform:uppercase; opacity:.8; }
-/* marquee */
-.mq { background:var(--accent); color:#1a120c; overflow:hidden; white-space:nowrap; }
-.mq div { display:inline-block; padding:16px 0; font:600 15px/1 var(--body); letter-spacing:.14em; text-transform:uppercase; animation:mq 32s linear infinite; }
-.mq i { font-style:normal; margin:0 22px; opacity:.6; }
-@keyframes mq { to { transform:translateX(-50%); } }
-/* sections */
-.sec { padding:clamp(70px,9vw,120px) 0; }
-.kick { font:600 12px/1 var(--body); letter-spacing:.22em; text-transform:uppercase; color:var(--accent);  }
-h2 { font:600 clamp(36px,4.6vw,66px)/1.02 var(--head); margin-top:16px; letter-spacing:-.01em;  }
+/* chat story */
+.chat { position: relative; z-index: 2; height: 400vh; }
+.chat .stick { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 0 clamp(16px, 5vw, 80px); }
+.phone { width: min(340px, 100%); height: min(640px, 78vh); border-radius: 44px; background: #0f1a12; padding: 12px; box-shadow: 0 40px 80px rgba(15,42,23,.25); }
+.scr { height: 100%; border-radius: 34px; overflow: hidden; background: #e7efe0 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><circle cx='4' cy='4' r='1.5' fill='%23d3dfc8'/></svg>"); display: flex; flex-direction: column; }
+.scr .bar { background: var(--green); color: #fff; padding: 22px 16px 12px; display: flex; align-items: center; gap: 10px; }
+.scr .bar i { width: 34px; height: 34px; border-radius: 50%; background: #fff; display: grid; place-items: center; } .scr .bar i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--tomato); }
+.scr .bar b { font: 600 14px/1.2 var(--sans); } .scr .bar small { display: block; font: 400 11.5px/1 var(--sans); opacity: .85; }
+.msgs { flex: 1; padding: 14px 12px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; overflow: hidden; }
+.msg { max-width: 82%; padding: 10px 12px 8px; border-radius: 14px; font-size: 13.5px; line-height: 1.45; background: #fff; box-shadow: 0 1px 1px rgba(0,0,0,.08); opacity: 0; transform: translateY(16px) scale(.96); transform-origin: bottom left; }
+.msg.me { align-self: flex-end; background: #d6f5c2; transform-origin: bottom right; }
+.msg small { display: block; text-align: right; font-size: 10.5px; color: #7b8a7e; margin-top: 2px; }
+.msg.bill b { color: var(--green); } .msg.ok { background: var(--green); color: #fff; font-weight: 600; } .msg.ok small { color: #d9f1df; }
+.typing { align-self: flex-start; display: none; gap: 4px; padding: 12px; background: #fff; border-radius: 14px; } .typing.on { display: flex; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: #9aa99c; animation: ty 1s infinite; } .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes ty { 50% { transform: translateY(-4px); } }
+.chat .cap { position: absolute; left: 50%; bottom: 7vh; width: 44%; text-align: left; }
+.chat .cap h2 { font: 600 clamp(40px, 4.4vw, 70px)/.95 var(--head); text-transform: uppercase; }
+.chat .cap h2 .g { color: var(--green); }
+.chat .cap p { margin-top: 10px; color: var(--muted); }
+.speed { position: absolute; right: 0; top: 40%; width: 40vw; height: 120px; pointer-events: none; opacity: 0; }
+.speed i { position: absolute; right: 0; height: 4px; border-radius: 4px; background: var(--green); opacity: .5; }
 
-.story { display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(30px,6vw,90px); align-items:center; }
-.story p.lead { font:400 18px/1.7 var(--body); color:var(--muted); margin-top:20px; max-width:34em; }
-.story ul { list-style:none; margin-top:26px; display:grid; gap:12px; }
-.story li { display:flex; gap:12px; align-items:center; font:600 15.5px/1.4 var(--body); }
-.story li::before { content:""; width:22px; height:22px; border-radius:50%; flex:none; background:var(--accent) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/14px no-repeat; }
-.story-vis { position:relative; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 50% 45%, var(--card) 0%, color-mix(in srgb, var(--bg) 22%, var(--soft)) 70%); display:flex; align-items:center; justify-content:center; }
-.story-vis img { width:82%; filter:drop-shadow(0 30px 40px rgba(0,0,0,.25)); }
-.products { background:color-mix(in srgb, var(--bg) 10%, var(--soft)); }
-.ph { display:flex; justify-content:space-between; align-items:end; gap:20px; flex-wrap:wrap; margin-bottom:40px; }
-.ph p { color:var(--muted); max-width:28em; line-height:1.6; }
-.grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
-.pc { background:var(--card); border-radius:24px; overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,.08); transition:transform .3s var(--ease), box-shadow .3s; display:flex; flex-direction:column; }
-.pc:hover { transform:translateY(-4px); box-shadow:0 26px 50px rgba(0,0,0,.14); }
-.pc-img { aspect-ratio:1/.8; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 22%, var(--card)), var(--card) 70%); padding:18px; }
-.pc-img img { max-height:100%; object-fit:contain; transition:transform .5s var(--ease); } .pc:hover .pc-img img { transform:scale(1.05) rotate(-2deg); }
-.pc-mark { font-size:64px; color:var(--accent); }
-.pc-b { padding:20px 20px 22px; display:flex; flex-direction:column; flex:1; }
-.pc h3 { font:600 21px/1.2 var(--head);  } 
-.pc p { color:var(--muted); font-size:14px; margin-top:6px; line-height:1.5; }
-.pc-f { display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:16px; } .pc-f b { font:700 19px/1 var(--body); }
-.pc-f a { font:600 13.5px/1 var(--body); color:var(--accent);  min-height:40px; display:inline-flex; align-items:center; }
-.steps { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:46px; border-top:1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
-.steps li { padding:28px 24px 0 0; } .steps span { font:600 46px/1 var(--head); color:var(--accent);  }
-.steps h3 { font:600 20px/1.2 var(--body); margin-top:14px; } .steps p { color:var(--muted); margin-top:6px; font-size:14.5px; line-height:1.5; }
-.quote { background:var(--bg); color:var(--text); text-align:center; }
-.quote blockquote { font:600 clamp(28px,3.6vw,50px)/1.2 var(--head); max-width:900px; margin:18px auto 0;  }
-.quote cite { display:block; margin-top:22px; font:500 13px/1 var(--body); letter-spacing:.18em; text-transform:uppercase; font-style:normal; opacity:.8; }
-.quote .tag { display:inline-block; padding:6px 12px; border-radius:999px; border:1px solid currentColor; font:600 11px/1 var(--body); letter-spacing:.14em; text-transform:uppercase; opacity:.7; }
-.visit { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-.vc { border-radius:28px; padding:clamp(28px,4vw,48px); background:var(--card); box-shadow:0 18px 40px rgba(0,0,0,.08); }
-.vc h2 { margin-top:10px; font-size:clamp(32px,3.6vw,52px); } .vc p { color:var(--muted); margin-top:14px; line-height:1.6; }
-.vc .pill { margin-top:26px; min-height:54px; padding:0 26px; font-size:15.5px; }
-.map { position:relative; border-radius:28px; overflow:hidden; min-height:320px; background:#e8eaed; }
-.map svg { position:absolute; inset:0; width:100%; height:100%; } .map .pin { position:absolute; left:50%; top:48%; width:42px; height:60px; transform:translate(-50%,-100%); }
-.map span { position:absolute; left:18px; bottom:18px; background:#fff; color:#1a73e8; font:600 14px/1 Arial,sans-serif; padding:12px 16px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,.2); }
-footer { background:var(--bg); color:var(--text); padding:40px 0 28px; }
-footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px; align-items:center; }
-footer small { width:100%; opacity:.6; font-size:12.5px; border-top:1px solid color-mix(in srgb, var(--text) 18%, transparent); padding-top:16px; } footer small a { color:var(--accent); }
-.soc { display:flex; gap:10px; } .soc a { width:44px; height:44px; border-radius:12px; background:#fff; display:flex; align-items:center; justify-content:center; } .soc img { width:22px; height:22px; }
-.float { opacity:0; pointer-events:none; transition:opacity .3s; position:fixed; right:18px; bottom:18px; z-index:20; width:58px; height:58px; border-radius:50%; background:#25d366; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 26px rgba(0,0,0,.3); } .float svg { width:30px; height:30px; }
+/* bento */
+.bento { position: relative; z-index: 4; padding: clamp(80px, 10vw, 130px) clamp(16px, 3vw, 40px); background: var(--bg); }
+.bento h2 { font: 600 clamp(52px, 7vw, 120px)/.9 var(--head); text-transform: uppercase; } .bento h2 em { font-style: normal; color: var(--tomato); }
+.grid { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; gap: 16px; }
+.tile { position: relative; border-radius: 28px; padding: 22px; overflow: hidden; background: var(--card); display: flex; flex-direction: column; justify-content: space-between; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.tile:hover { transform: translateY(-6px) rotate(-.6deg); }
+.tile h3 { font: 600 28px/1 var(--head); text-transform: uppercase; } .tile p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+.tile .pr { font: 700 30px/1 var(--sans); } .tile .pr s { font-size: 15px; color: #9aa99c; font-weight: 400; margin-left: 6px; }
+.tile img { position: absolute; right: -6%; bottom: -8%; width: 62%; transition: transform .5s; } .tile:hover img { transform: scale(1.06) rotate(4deg); }
+.t1 { grid-column: span 2; grid-row: span 2; background: var(--green); color: #fff; } .t1 p { color: #cfe9d6; } .t1 h3 { font-size: clamp(44px, 4.4vw, 72px); }
+.t2 { background: var(--sun); } .t3 { background: #ffe1d6; } .t4 { grid-column: span 2; background: var(--dark); color: #fff; } .t4 p { color: #a9bfae; }
+.tile .tag { align-self: flex-start; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.85); color: var(--dark); font: 700 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
 
-/* motion */
-@media (prefers-reduced-motion: no-preference) {
-  .obj { animation:in 1.2s var(--ease) both .15s; } .obj img { animation:float 6s ease-in-out infinite 1.4s; }
-  .words span { animation:wd 1s var(--ease) both; } .words span:last-child { animation-delay:.12s; }
-  .js .rise { opacity:0; transform:translateY(26px); } .js .rise.in { opacity:1; transform:none; transition:opacity .8s var(--ease), transform .8s var(--ease); }
-  .shape { animation:sh 1.4s var(--ease) both; }
+/* list builder */
+.list { position: relative; z-index: 4; padding: 0 clamp(16px, 3vw, 40px) clamp(80px, 10vw, 130px); display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: start; }
+.list .items { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.list h2 { grid-column: 1 / -1; font: 600 clamp(40px, 5vw, 76px)/.95 var(--head); text-transform: uppercase; } .list h2 em { font-style: normal; color: var(--green); }
+.it { position: relative; min-height: 104px; border-radius: 20px; background: #fff; padding: 14px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; border: 2px solid transparent; transition: border-color .2s, transform .15s; }
+.it:hover { border-color: var(--leaf); } .it:active { transform: scale(.96); }
+.it .dot { width: 26px; height: 26px; border-radius: 50%; }
+.it b { font: 600 14px/1.2 var(--sans); } .it small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+.it .n { position: absolute; top: 10px; right: 10px; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 999px; background: var(--tomato); color: #fff; font: 700 13px/26px var(--sans); text-align: center; transform: scale(0); transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+.it .n.on { transform: scale(1); }
+.slip { position: sticky; top: 100px; background: #fff; border-radius: 26px; padding: 24px; box-shadow: 0 20px 50px rgba(15,42,23,.08); }
+.slip h3 { font: 600 26px/1 var(--head); text-transform: uppercase; }
+.slip ul { list-style: none; margin-top: 14px; min-height: 120px; border-top: 2px dashed #e3ecd3; padding-top: 10px; display: grid; gap: 8px; font-size: 14.5px; }
+.slip li { display: flex; justify-content: space-between; gap: 10px; } .slip li.empty { color: #9aa99c; }
+.slip .tot { margin-top: 14px; padding-top: 12px; border-top: 2px dashed #e3ecd3; display: flex; justify-content: space-between; font: 700 18px/1 var(--sans); }
+.slip .btn { margin-top: 18px; width: 100%; justify-content: center; } .slip .btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.slip .clr { margin-top: 10px; width: 100%; min-height: 40px; font-size: 13px; color: var(--muted); text-decoration: underline; }
+.slip .fine { margin-top: 6px; font-size: 12px; color: var(--muted); text-align: center; }
+
+.area { position: relative; z-index: 4; margin: 0 clamp(16px, 3vw, 40px) clamp(60px, 8vw, 100px); border-radius: 36px; background: var(--green); color: #fff; padding: clamp(36px, 5vw, 70px); display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; overflow: hidden; }
+.area h2 { font: 600 clamp(44px, 5vw, 84px)/.92 var(--head); text-transform: uppercase; } .area p { margin-top: 12px; color: #cfe9d6; line-height: 1.6; }
+.area blockquote { margin-top: 26px; padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.1); font-size: 15px; line-height: 1.55; } .area cite { display: block; margin-top: 6px; font-style: normal; font-size: 12.5px; color: #cfe9d6; }
+.radar { position: relative; aspect-ratio: 1; max-width: 380px; justify-self: center; width: 100%; }
+.radar i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); animation: rad 3s linear infinite; } .radar i:nth-child(2) { animation-delay: 1s; } .radar i:nth-child(3) { animation-delay: 2s; }
+@keyframes rad { from { transform: scale(.15); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+.radar b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 20px; background: #fff; color: var(--green); display: grid; place-items: center; font: 600 15px/1 var(--head); }
+.radar span { position: absolute; padding: 6px 10px; border-radius: 10px; background: var(--sun); color: var(--dark); font: 700 12px/1 var(--sans); }
+footer { position: relative; z-index: 4; padding: 0 clamp(16px, 3vw, 40px) 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+footer a { color: var(--green); font-weight: 600; }
+
+@media (max-width: 900px) {
+  header nav { display: none; } header.top .btn { min-height: 44px; padding: 0 14px; font-size: 12.5px; box-shadow: 0 4px 0 #145a2b; }
+  .hero { grid-template-columns: 1fr; align-items: end; padding-bottom: 90px; } .hero h1 { font-size: clamp(54px, 16vw, 90px); } .hero p { font-size: 15px; } .stickers { display: none; }
+  .chat .stick { grid-template-columns: 1fr; align-items: end; padding-bottom: 4vh; } .phone { height: 46vh; width: 100%; border-radius: 30px; } .scr { border-radius: 22px; } .chat .cap { display: none; }
+  .grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; } .t1, .t4 { grid-column: span 2; } .t1 { grid-row: span 2; }
+  .list { grid-template-columns: 1fr; } .list .items { grid-template-columns: repeat(2, 1fr); } .slip { position: relative; top: 0; }
+  .area { grid-template-columns: 1fr; }
 }
-@keyframes in { from { opacity:0; transform:translate(-50%,-40%) scale(.85) rotate(-6deg); } to { opacity:1; transform:translate(-50%,-52%); } }
-@keyframes float { 0%,100% { transform:translateY(0) rotate(0); } 50% { transform:translateY(-14px) rotate(1.2deg); } }
-@keyframes wd { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:none; } }
-@keyframes sh { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:none; } }
-@media (max-width:900px) {
-  .top nav { display:none; }
-  .stage { flex-direction:column; padding:20px 0; min-height:520px; }
-  .words { flex-direction:column; gap:min(62vw,360px); font-size:clamp(64px,19vw,120px); text-align:center; }
-  .obj { width:min(86vw,460px); }
-  .foot { grid-template-columns:1fr; text-align:left; } .foot .pill { justify-self:start; } .stat { justify-self:start; text-align:left; }
-  .story, .visit { grid-template-columns:1fr; } .grid { grid-template-columns:1fr 1fr; } .steps { grid-template-columns:1fr 1fr; gap:10px; }
-}
-@media (max-width:520px) { .grid { grid-template-columns:1fr; } .logo b { display:none; } }
 </style>
-<script>document.documentElement.classList.add('js');</script></head>
+</head>
 <body>
-<div class="demo">Concept demo by <a href="../../index.html">Devansh — Your Growth Partner</a> · Daily Fresh Mart is not a real business · <a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Grocery%20%26%20Daily%20Needs%20demo%20website%20%28Daily%20Fresh%20Mart%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Get a website like this</a></div>
-<header class="hero">
-  <div class="top"><a class="logo" href="#"><i>●</i><b>Daily Fresh Mart</b></a>
-    <nav aria-label="Main"><a href="#story">Offers</a><a href="#products">Categories</a><a href="#visit">Delivery</a></nav>
-    <a class="pill" href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Grocery%20%26%20Daily%20Needs%20demo%20website%20%28Daily%20Fresh%20Mart%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>Order on WhatsApp</a></div>
-  <div class="stage"><svg class="shape" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true"><path fill="#255a30" d="M0 160 C240 60 480 240 720 150 C960 60 1200 230 1440 140 V420 H0 Z"/></svg>
-    <h1 class="words"><span>Fresh</span><span>Daily</span></h1>
-    <div class="obj"><img src="img/hero.webp" alt="Daily Fresh Mart — Grocery &amp; Daily Needs" fetchpriority="high" /></div>
-  </div>
-  <div class="foot"><p>Fruits and vegetables from the mandi every morning, plus groceries and daily needs — delivered in 60 minutes.</p><a class="pill" href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Grocery%20%26%20Daily%20Needs%20demo%20website%20%28Daily%20Fresh%20Mart%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>Order on WhatsApp</a><div class="stat"><b>60 min</b><span>Home delivery</span></div></div>
+<div class="loader" aria-hidden="true"><div class="ball"></div><p>Packing your order</p></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="cursor" aria-hidden="true"></div>
+<div class="demo">Concept demo by <a href="../../index.html">Devansh — Your Growth Partner</a> · Daily Fresh Mart is not a real business · <a class="wa" href="#">Get a website like this</a></div>
+
+<header class="top">
+  <a class="logo" href="#"><i></i>Daily Fresh Mart</a>
+  <nav aria-label="Main"><a href="#offers">Offers</a><a href="#list">Make a list</a><a href="#area">Delivery</a></nav>
+  <a class="btn mag wa" href="#">Order on WhatsApp</a>
 </header>
-<div class="mq" aria-hidden="true"><div>Free delivery above ₹499 <i>✦</i> Mandi-fresh every morning <i>✦</i> UPI &amp; cash on delivery <i>✦</i> Open 7 AM – 10 PM <i>✦</i> Free delivery above ₹499 <i>✦</i> Mandi-fresh every morning <i>✦</i> UPI &amp; cash on delivery <i>✦</i> Open 7 AM – 10 PM <i>✦</i> </div></div>
+
 <main>
-<section class="sec" id="story"><div class="wrap story">
-  <div class="rise"><p class="kick">Offers</p><h2>Send your list. We do the rest.</h2><p class="lead">Type it, photograph it or send a voice note on WhatsApp. We pack it, confirm the bill and deliver to your door within the hour.</p><ul><li>Order on WhatsApp in any format</li><li>Fresh produce every morning</li><li>Monthly ration kits</li></ul></div>
-  <div class="story-vis rise"><img src="img/alt1.webp" alt="" loading="lazy" /></div>
-</div>
-<div class="wrap"><ol class="steps"><li class="rise"><span>01</span><h3>List</h3><p>Send it on WhatsApp</p></li><li class="rise"><span>02</span><h3>Pack</h3><p>Fresh, checked items</p></li><li class="rise"><span>03</span><h3>Confirm</h3><p>Bill on WhatsApp</p></li><li class="rise"><span>04</span><h3>Deliver</h3><p>At your door in 60 min</p></li></ol></div></section>
-<section class="sec products" id="products"><div class="wrap">
-  <div class="ph rise"><div><p class="kick">Categories</p><h2>Today&#x27;s offers</h2></div><p>Prices in this demo are sample prices. Order anything on WhatsApp.</p></div>
-  <div class="grid"><article class="pc rise"><div class="pc-img"><img src="img/hero.webp" alt="" loading="lazy" /></div>
-      <div class="pc-b"><h3>Vegetable Combo</h3><p>Onion, tomato, potato · 1 kg each</p><div class="pc-f"><b>₹99</b><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Grocery%20%26%20Daily%20Needs%20demo%20website%20%28Daily%20Fresh%20Mart%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Order →</a></div></div></article><article class="pc rise"><div class="pc-img"><img src="img/alt1.webp" alt="" loading="lazy" /></div>
-      <div class="pc-b"><h3>Seasonal Fruit Basket</h3><p>3 kg mixed</p><div class="pc-f"><b>₹249</b><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Grocery%20%26%20Daily%20Needs%20demo%20website%20%28Daily%20Fresh%20Mart%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Order →</a></div></div></article><article class="pc rise"><div class="pc-img"><span class="pc-mark">●</span></div>
-      <div class="pc-b"><h3>Atta 10 kg</h3><p>Chakki-fresh</p><div class="pc-f"><b>₹420</b><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Grocery%20%26%20Daily%20Needs%20demo%20website%20%28Daily%20Fresh%20Mart%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Order →</a></div></div></article><article class="pc rise"><div class="pc-img"><span class="pc-mark">●</span></div>
-      <div class="pc-b"><h3>Monthly Ration Kit</h3><p>Family of 4</p><div class="pc-f"><b>₹2,999</b><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Grocery%20%26%20Daily%20Needs%20demo%20website%20%28Daily%20Fresh%20Mart%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Order →</a></div></div></article></div></div></section>
-<section class="sec quote"><div class="wrap rise"><span class="tag">Sample review</span><blockquote>“I send a photo of my list and it arrives before the kids are back from school.”</blockquote><cite>Sunita K.</cite></div></section>
-<section class="sec" id="visit"><div class="wrap visit">
-  <div class="vc rise"><p class="kick">Delivery</p><h2>Come by, or just message us.</h2><p>Open daily · 7 AM – 10 PM<br />Sector 4 Market (demo address)</p><a class="pill" href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Grocery%20%26%20Daily%20Needs%20demo%20website%20%28Daily%20Fresh%20Mart%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>Order on WhatsApp</a></div>
-  <div class="map rise" role="img" aria-label="Map"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice"><rect width="600" height="340" fill="#e8eaed"/><rect x="420" y="20" width="150" height="110" rx="14" fill="#c3ecb2"/><rect x="30" y="210" width="170" height="100" rx="14" fill="#c3ecb2"/><path d="M-10 190 L 610 150" stroke="#fff" stroke-width="26"/><path d="M-10 190 L 610 150" stroke="#fde293" stroke-width="12"/><path d="M230 -10 L 270 350" stroke="#fff" stroke-width="20"/><path d="M470 -10 L 440 350" stroke="#fff" stroke-width="16"/></svg>
-    <svg class="pin" viewBox="0 0 24 34"><path fill="#EA4335" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 34 12 34s12-13.5 12-22.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.7" r="4.4" fill="#A50E0E"/></svg><span>Open in Google Maps</span></div>
-</div></section>
+  <section class="hero">
+    <div>
+      <h1><span class="ln"><span>Fresh at</span></span><span class="ln"><span>your door in</span></span><span class="ln"><span><span class="mark">60 min</span><span class="g">.</span></span></span></h1>
+      <p>Fruits and vegetables from the mandi every morning, plus groceries and daily needs. Send your list on WhatsApp, we do the rest.</p>
+      <div class="acts"><a class="btn red mag" href="#list">Make my list</a><span class="timer"><svg viewBox="0 0 44 44"><circle class="bgc" cx="22" cy="22" r="18" /><circle class="fg" cx="22" cy="22" r="18" /></svg><span>Delivery in 60 min<small>Free above ₹499</small></span></span></div>
+    </div>
+    <div class="stickers"><span class="stk">Mandi-fresh daily</span><span class="stk">UPI &amp; cash</span></div>
+  </section>
+
+  <section class="chat">
+    <div class="stick">
+      <div class="phone"><div class="scr">
+        <div class="bar"><i></i><div><b>Daily Fresh Mart</b><small class="st">online</small></div></div>
+        <div class="msgs">
+          <div class="msg me">Hi! 1 kg tomato, 1 kg onion, 2 kg potato, 1 dozen banana, 1 L milk, atta 10 kg<small>10:02</small></div>
+          <div class="msg">Got it. Packing now.<small>10:02</small></div>
+          <div class="msg bill">Bill: <b>₹712</b> · Free delivery<br />Pay by UPI or cash<small>10:09</small></div>
+          <div class="msg">Out for delivery · reaching in 18 min<small>10:14</small></div>
+          <div class="msg ok">Delivered ✓ Thank you!<small>10:31</small></div>
+          <div class="typing"><i></i><i></i><i></i></div>
+        </div>
+      </div></div>
+      <div class="cap"><h2>Send a list.<br /><span class="g">Get a crate.</span></h2><p>Type it, photograph it or send a voice note. Scroll to watch an order get packed.</p></div>
+      <div class="speed" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="bento" id="offers">
+    <h2 class="split">Today's <em>offers.</em></h2>
+    <div class="grid">
+      <a class="tile t1 hov wa" href="#"><span class="tag">Best seller</span><div><h3>Vegetable<br />combo</h3><p>Onion, tomato, potato · 1 kg each</p><div class="pr" style="margin-top:14px">₹99 <s>₹130</s></div></div><img src="img/hero.webp" alt="" loading="lazy" /></a>
+      <a class="tile t2 hov wa" href="#"><div><h3>Fruit basket</h3><p>3 kg mixed, seasonal</p></div><div class="pr">₹249</div></a>
+      <a class="tile t3 hov wa" href="#"><div><h3>Atta 10 kg</h3><p>Chakki-fresh</p></div><div class="pr">₹420</div></a>
+      <a class="tile t4 hov wa" href="#"><div><h3>Monthly ration kit</h3><p>Everything a family of four needs for a month. Pre-packed, delivered on the 1st.</p></div><div class="pr">₹2,999</div><img src="img/alt1.webp" alt="" loading="lazy" style="width:36%" /></a>
+    </div>
+  </section>
+
+  <section class="list" id="list">
+    <h2 class="split">Make your <em>list.</em></h2>
+    <div class="items"></div>
+    <aside class="slip"><h3>Your list</h3><ul><li class="empty">Tap items to add them</li></ul><div class="tot"><span>Approx.</span><span class="sum">₹0</span></div><a class="btn send" href="#" aria-disabled="true">Send list on WhatsApp</a><button type="button" class="clr">Clear list</button><p class="fine">Sample prices. Final bill comes on WhatsApp.</p></aside>
+  </section>
+
+  <section class="area" id="area">
+    <div><h2>We deliver<br />within 3 km.</h2><p>Sector 4 Market (demo address) · Open 7 AM – 10 PM, every day · Free delivery above ₹499.</p>
+      <blockquote>“I send a photo of my list and it arrives before the kids are back from school.”<cite>Sunita K. · sample review</cite></blockquote></div>
+    <div class="radar" aria-hidden="true"><i></i><i></i><i></i><b>STORE</b><span style="left:8%;top:22%">12 min</span><span style="right:4%;top:40%">20 min</span><span style="left:22%;bottom:10%">35 min</span></div>
+  </section>
 </main>
-<footer><div class="wrap"><a class="logo" href="#"><i>●</i>Daily Fresh Mart</a>
-  <div class="soc"><a href="#" aria-label="Instagram"><img src="../../assets/logos/instagram.svg" alt="" /></a><a href="#" aria-label="Facebook"><img src="../../assets/logos/facebook.svg" alt="" /></a><a href="#" aria-label="Google"><img src="../../assets/logos/google-g.svg" alt="" /></a><a href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Grocery%20%26%20Daily%20Needs%20demo%20website%20%28Daily%20Fresh%20Mart%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." aria-label="WhatsApp"><img src="../../assets/logos/whatsapp.svg" alt="" /></a></div>
-  <small>Concept demo · Daily Fresh Mart is a fictional business · Product render made with AI · Website by <a href="../../index.html">Devansh — Your Growth Partner</a></small></div></footer>
-<a class="float" href="https://wa.me/919636396321?text=Hi%20Devansh%2C%20I%20saw%20the%20Grocery%20%26%20Daily%20Needs%20demo%20website%20%28Daily%20Fresh%20Mart%29.%20I%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg></a>
-<script>
-const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
-document.querySelectorAll('.rise').forEach(el => io.observe(el));
-const fl = document.querySelector('.float'); const tf = () => { const on = scrollY > innerHeight * .7; fl.style.opacity = on ? 1 : 0; fl.style.pointerEvents = on ? 'auto' : 'none'; }; addEventListener('scroll', tf, { passive: true }); tf();
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(pointer:fine)').matches) {
-  const o = document.querySelector('.obj'); document.querySelector('.hero').addEventListener('mousemove', ev => {
-    const x = (ev.clientX / innerWidth - .5) * 18, y = (ev.clientY / innerHeight - .5) * 12;
-    o.style.translate = x + 'px ' + y + 'px'; });
+<footer><span>Concept demo · Daily Fresh Mart is a fictional business · 3D built in code</span><span>Website by <a href="../../index.html">Devansh — Your Growth Partner</a></span></footer>
+<a class="float wa" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.05 2a9.9 9.9 0 00-8.5 14.98L2 22l5.2-1.5A9.9 9.9 0 1012.05 2zm5.4 13.9c-.23.64-1.33 1.23-1.84 1.27-.5.05-.97.23-3.26-.68-2.75-1.08-4.5-3.9-4.63-4.08-.13-.18-1.1-1.47-1.1-2.8 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.47.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.35-.41.47-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.93 1.93 1.22 2.2 1.36.28.14.44.11.6-.07.17-.18.7-.82.9-1.1.18-.27.37-.23.62-.14.25.1 1.6.75 1.87.89.27.14.46.2.52.32.07.11.07.66-.16 1.3z"/></svg></a>
+
+<script src="../_shared/vendor/gsap.min.js"></script>
+<script src="../_shared/vendor/ScrollTrigger.min.js"></script>
+<script src="../_shared/vendor/lenis.min.js"></script>
+<script type="module">
+import { THREE, mobile, reduce, waLinks, waTo, smooth, splitWords, makeStage, radial, canvasTex, lathe, mouse, cursor, magnetic, floatButton, ready } from '../_shared/engine.js';
+const BRAND = 'Hi Devansh, I saw the Grocery store demo website (Daily Fresh Mart).';
+waLinks('Grocery store', 'Daily Fresh Mart'); smooth(.1); splitWords();
+
+/* ---------- scene ---------- */
+const { scene, camera, onFrame } = makeStage(document.getElementById('gl'), { exposure: 1.05, envBlur: .06 });
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9fc28a, 1.1));
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-4, 6, 5); scene.add(key);
+const shine = (color, rough = .3, cc = 1) => new THREE.MeshPhysicalMaterial({ color, roughness: rough, clearcoat: cc, clearcoatRoughness: .2 });
+const bumpy = (geo, amt) => { const p = geo.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const n = Math.sin(v.x * 23) * Math.cos(v.y * 19) * Math.sin(v.z * 17); v.multiplyScalar(1 + n * amt); p.setXYZ(i, v.x, v.y, v.z); } geo.computeVertexNormals(); return geo; };
+const calyx = () => { const g = new THREE.Group(); for (let i = 0; i < 5; i++) { const l = new THREE.Mesh(new THREE.ConeGeometry(.045, .2, 4), shine(0x2f8f3a, .5, .2)); l.rotation.set(Math.PI / 2 - .25, 0, 0); l.position.set(0, 0, .08); const p = new THREE.Group(); p.add(l); p.rotation.y = i / 5 * Math.PI * 2; g.add(p); } const st = new THREE.Mesh(new THREE.CylinderGeometry(.02, .025, .1, 8), shine(0x3d7a2a, .6, 0)); st.position.y = .05; g.add(st); return g; };
+const MAKERS = {
+  tomato: () => { const g = new THREE.Group(); const b = new THREE.Mesh(bumpy(new THREE.SphereGeometry(.26, 32, 24), .025), shine(0xe83a1c, .25)); b.scale.y = .82; g.add(b); const c = calyx(); c.position.y = .2; g.add(c); return g; },
+  onion: () => { const g = new THREE.Group(); g.add(new THREE.Mesh(lathe([[0, -.25], [.12, -.23], [.26, -.08], [.27, .05], [.18, .2], [.05, .3], [.02, .38], [0, .4]], 32), shine(0xa63d6b, .35, .6))); return g; },
+  potato: () => { const g = bumpy(new THREE.SphereGeometry(.26, 24, 18), .06); g.scale(1.25, .8, .9); return new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0xc8955a, roughness: .9 })); },
+  banana: () => { const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(-.42, .12, 0), new THREE.Vector3(0, -.3, 0), new THREE.Vector3(.42, .12, 0)); const g = new THREE.Group(); [0, .13, -.13].forEach((z, i) => { const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, .085, 10), shine(0xffd23a, .4, .4)); m.position.set(0, i * .04, z); g.add(m); }); const st = new THREE.Mesh(new THREE.CylinderGeometry(.05, .06, .16, 8), shine(0x6b5a1e, .6, 0)); st.position.set(-.45, .15, 0); st.rotation.z = .9; g.add(st); return g; },
+  milk: () => { const g = new THREE.Group(); const tex = canvasTex(256, 512, (x, w, h) => { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.fillStyle = '#2a7de1'; x.fillRect(0, h * .55, w, h * .45); x.fillStyle = '#2a7de1'; x.font = '700 64px Poppins, sans-serif'; x.textAlign = 'center'; x.fillText('MILK', w / 2, h * .42); x.fillStyle = '#fff'; x.font = '600 40px Poppins, sans-serif'; x.fillText('1 L', w / 2, h * .8); });
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(.34, .6, .34), new THREE.MeshStandardMaterial({ map: tex, roughness: .5 }))); const roof = new THREE.Mesh(new THREE.CylinderGeometry(.24, .24, .34, 3), new THREE.MeshStandardMaterial({ color: 0x2a7de1, roughness: .5 })); roof.rotation.set(0, 0, Math.PI / 2); roof.rotation.x = Math.PI / 2; roof.scale.set(1, 1, .58); roof.position.y = .37; roof.rotation.set(Math.PI / 2, 0, Math.PI / 2); g.add(roof); return g; },
+  atta: () => { const tex = canvasTex(512, 512, (x, w, h) => { x.fillStyle = '#f6e7c4'; x.fillRect(0, 0, w, h); x.fillStyle = '#d2421a'; x.fillRect(0, 0, w, 110); x.fillStyle = '#fff'; x.font = '700 70px Poppins, sans-serif'; x.textAlign = 'center'; x.fillText('ATTA', w / 2, 82); x.fillStyle = '#1f7a3d'; x.font = '700 120px Oswald, Impact'; x.fillText('10 kg', w / 2, 300); x.font = '600 34px Poppins, sans-serif'; x.fillText('CHAKKI FRESH', w / 2, 380); });
+    const geo = new THREE.BoxGeometry(.62, .82, .26, 6, 6, 4); const p = geo.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); v.z *= 1 + (1 - Math.abs(v.y) / .41) * .35; p.setXYZ(i, v.x, v.y, v.z); } geo.computeVertexNormals();
+    return new THREE.Mesh(geo, [0, 1, 2, 3, 4, 5].map(i => i === 4 || i === 5 ? new THREE.MeshStandardMaterial({ map: tex, roughness: .8 }) : new THREE.MeshStandardMaterial({ color: 0xf0dfb8, roughness: .8 }))); },
+  lemon: () => { const g = new THREE.SphereGeometry(.17, 24, 16); g.scale(1.25, 1, 1); return new THREE.Mesh(bumpy(g, .02), shine(0xf5e03a, .4, .5)); },
+  chili: () => { const c = new THREE.CatmullRomCurve3([new THREE.Vector3(-.3, .05, 0), new THREE.Vector3(-.05, -.04, 0), new THREE.Vector3(.2, .02, 0), new THREE.Vector3(.32, .14, 0)]); return new THREE.Mesh(new THREE.TubeGeometry(c, 20, .05, 8), shine(0x23a63c, .3)); },
+};
+// wooden crate
+const wood = canvasTex(512, 128, (x, w, h) => { x.fillStyle = '#d9a86a'; x.fillRect(0, 0, w, h); for (let i = 0; i < 60; i++) { x.strokeStyle = `rgba(140,90,40,${.15 + Math.random() * .3})`; x.lineWidth = 1 + Math.random() * 2; x.beginPath(); const y = Math.random() * h; x.moveTo(0, y); x.bezierCurveTo(w * .3, y + 5, w * .6, y - 5, w, y + 2); x.stroke(); } });
+const woodM = new THREE.MeshStandardMaterial({ map: wood, roughness: .75 });
+const crate = new THREE.Group(); scene.add(crate);
+const CW = 2.2, CD = 1.5, CH = .9;
+const slat = (w, h, d, x, y, z, par = crate) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), woodM); m.position.set(x, y, z); par.add(m); return m; };
+slat(CW, .06, CD, 0, -CH / 2, 0);
+[-.28, .18].forEach(y => { slat(CW, .26, .06, 0, y, CD / 2); slat(CW, .26, .06, 0, y, -CD / 2); slat(.06, .26, CD, CW / 2, y, 0); slat(.06, .26, CD, -CW / 2, y, 0); });
+[[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([a, b]) => slat(.1, CH, .1, a * (CW / 2 - .02), 0, b * (CD / 2 - .02)));
+const stamp = new THREE.Mesh(new THREE.PlaneGeometry(.9, .3), new THREE.MeshStandardMaterial({ transparent: true, map: canvasTex(512, 170, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = 'rgba(120,50,20,.85)'; x.font = '600 80px Oswald, Impact'; x.textAlign = 'center'; x.fillText('DAILY FRESH', w / 2, 110); }) }));
+stamp.position.set(0, .18, CD / 2 + .035); crate.add(stamp);
+const lidPivot = new THREE.Group(); lidPivot.position.set(0, CH / 2, -CD / 2); crate.add(lidPivot);
+const lid = new THREE.Group(); lid.position.z = CD / 2; lidPivot.add(lid);
+[-.55, 0, .55].forEach(z => slat(CW + .08, .06, .4, 0, .03, z, lid));
+const SLOTS = [[-.7, -.2, -.35], [-.2, -.2, -.4], [.3, -.2, -.38], [.75, -.2, -.3], [-.65, -.2, .3], [-.1, -.2, .35], [.45, -.2, .3], [0, .05, 0], [-.5, .1, -.05], [.55, .1, .05], [.75, -.1, .4], [-.8, -.05, .4]];
+const ORDER = ['atta', 'tomato', 'tomato', 'onion', 'potato', 'potato', 'milk', 'banana', 'tomato', 'onion', 'lemon', 'chili'];
+const items = ORDER.map((kind, i) => { const m = MAKERS[kind](); m.scale.setScalar(kind === 'atta' ? 1.05 : kind === 'milk' ? 1.1 : 1.15); scene.add(m);
+  return { m, kind, a: i / ORDER.length * Math.PI * 2, r: 1.65 + (i % 3) * .3, yo: ((i * 7) % 5 - 2) * .35, sp: .18 + (i % 4) * .05, rs: new THREE.Vector3(Math.random(), Math.random(), Math.random()), slot: new THREE.Vector3(...SLOTS[i]), base: m.scale.x }; });
+const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.6, 48), new THREE.MeshBasicMaterial({ map: radial([[0, 'rgba(15,42,23,.35)'], [1, 'rgba(15,42,23,0)']]), transparent: true, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; scene.add(shadow);
+
+/* ---------- state ---------- */
+const k = mobile ? .6 : 1;
+const S = { x: 2.3, y: -.3, s: 0, rx: .45, ry: -.5, fill: 0, lid: 0, drive: 0, orbit: 1, os: 0 };
+const v = new THREE.Vector3(), w = new THREE.Vector3();
+onFrame((dt, t) => {
+  const dx = S.drive * 12;
+  crate.position.set(S.x + dx + mouse.sx * .25, S.y - mouse.sy * .15 + Math.abs(Math.sin(t * 14)) * .03 * (S.drive > .01 ? 1 : 0), 0);
+  crate.rotation.set(S.rx + mouse.sy * .15, S.ry + Math.sin(t * .5) * .08 + mouse.sx * .3, -S.drive * .15);
+  crate.scale.setScalar(Math.max(.0001, S.s * k));
+  lidPivot.rotation.x = -(1 - S.lid) * 1.75;
+  shadow.position.set(crate.position.x, crate.position.y - (CH / 2 + .05) * k * S.s, 0); shadow.scale.setScalar(Math.max(.0001, S.s * k));
+  crate.updateMatrixWorld(true);
+  const n = items.length;
+  items.forEach((it, i) => {
+    const a = it.a + t * it.sp;
+    v.set(crate.position.x - dx * 0 + Math.cos(a) * it.r * k, crate.position.y + it.yo * k + Math.sin(t + i) * .1 + .6 * k, Math.sin(a) * it.r * .55 * k);
+    v.x -= dx;  // orbit ring stays when crate drives off
+    w.copy(it.slot).applyMatrix4(crate.matrixWorld);
+    const p = Math.min(1, Math.max(0, S.fill * n - i));          // 0 = orbit, 1 = in the crate
+    const e = p * p * (3 - 2 * p);
+    const arc = Math.sin(e * Math.PI) * 1.2 * k;
+    it.m.position.lerpVectors(v, w, e); it.m.position.y += arc;
+    if (p >= 1) it.m.position.copy(w);
+    it.m.rotation.set(it.rs.x * 6 + t * (1 - e) * .6, it.rs.y * 6 + t * (1 - e) * .5 + crate.rotation.y * e, it.rs.z * 3 * (1 - e) + crate.rotation.z * e);
+    const vis = p > 0 ? 1 : S.orbit;
+    it.m.scale.setScalar(Math.max(.0001, it.base * k * vis * S.os * (S.s > .01 ? 1 : 0)));
+  });
+});
+
+/* ---------- intro ---------- */
+const intro = gsap.timeline({ paused: true })
+  .to('.loader .ball', { y: -60, duration: .32, yoyo: true, repeat: reduce ? 0 : 3, ease: 'power1.out' })
+  .to('.loader', { yPercent: -100, duration: .8, ease: 'expo.inOut' })
+  .from('.hero h1 .ln > span', { yPercent: 110, duration: 1, stagger: .09, ease: 'expo.out' }, '-=.3')
+  .fromTo(S, { s: 0, y: -3, ry: -2 }, { s: mobile ? .82 : 1, x: mobile ? 0 : 2.4, y: mobile ? .95 : -.35, ry: -.5, duration: 1.6, ease: 'back.out(1.3)' }, '<')
+  .fromTo(S, { os: 0 }, { os: 1, duration: 1.2, ease: 'back.out(2)' }, '<.3')
+  .to('.timer .fg', { strokeDashoffset: 28, duration: 1.6, ease: 'power2.out' }, '<')
+  .from('header.top, .hero p, .hero .acts, .stk', { opacity: 0, y: 20, duration: .8, stagger: .06 }, '<.2')
+  .add(() => document.querySelector('.loader').remove());
+ready(() => intro.play());
+
+/* ---------- scroll: the chat drives the crate ---------- */
+const sc = (trigger, start, end, extra = {}) => ({ scrollTrigger: { trigger, start, end, scrub: 1, ...extra } });
+gsap.timeline(sc('.hero', 'top top', 'bottom top'))
+  .to('.hero > div, .stickers', { y: -90, opacity: 0, ease: 'none' }, 0)
+  .to(S, { x: mobile ? 0 : 2.2, y: mobile ? 1.25 : .15, ry: -.35, ease: 'none' }, 0);
+const msgs = [...document.querySelectorAll('.msg')], typing = document.querySelector('.typing'), stEl = document.querySelector('.st');
+const marks = [.06, .3, .5, .66, .84]; let shown = -1;
+const speed = document.querySelector('.speed'); for (let i = 0; i < 7; i++) { const l = document.createElement('i'); l.style.top = i * 18 + 'px'; l.style.width = 30 + Math.random() * 50 + '%'; speed.appendChild(l); }
+gsap.timeline(sc('.chat', 'top top', 'bottom bottom', { onUpdate(s) {
+    const p = s.progress, n = marks.filter(m => p >= m).length - 1;
+    if (n !== shown) { shown = n; msgs.forEach((m, i) => gsap.to(m, { opacity: i <= n ? 1 : 0, y: i <= n ? 0 : 16, scale: i <= n ? 1 : .96, duration: .4, overwrite: true, display: i <= n ? 'block' : 'none' }));
+      const nextIn = n < marks.length - 1 && n >= 0; typing.classList.toggle('on', nextIn && n > 0); stEl.textContent = nextIn && n > 0 ? 'typing…' : 'online'; }
+  } }))
+  .to(S, { fill: 1, duration: .3, ease: 'none' }, .1)
+  .to(S, { lid: 1, duration: .08, ease: 'back.out(1.5)' }, .52)
+  .to(S, { orbit: 0, duration: .05 }, .55)
+  .to(speed, { opacity: 1, duration: .05 }, .66)
+  .to(S, { drive: 1, duration: .16, ease: 'power3.in' }, .68)
+  .to(speed, { opacity: 0, duration: .05 }, .84)
+  .to({}, { duration: .16 });
+gsap.from('.chat .cap', { opacity: 0, y: 40, duration: 1, scrollTrigger: { trigger: '.chat', start: 'top 40%' } });
+
+/* ---------- bento ---------- */
+gsap.from('.tile', { y: 80, opacity: 0, rotate: () => (Math.random() - .5) * 8, stagger: .08, duration: 1, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.grid', start: 'top 80%' } });
+
+/* ---------- list builder ---------- */
+const CAT = [['Tomato', '1 kg', 40, '#e83a1c'], ['Onion', '1 kg', 35, '#a63d6b'], ['Potato', '1 kg', 30, '#c8955a'], ['Banana', '1 dozen', 60, '#ffd23a'], ['Milk', '1 L', 66, '#2a7de1'], ['Atta', '10 kg', 420, '#f0dfb8'], ['Lemon', '250 g', 25, '#f5e03a'], ['Green chili', '100 g', 10, '#23a63c']];
+const box = document.querySelector('.list .items'), ul = document.querySelector('.slip ul'), sum = document.querySelector('.sum'), send = document.querySelector('.send');
+const qty = CAT.map(() => 0);
+box.innerHTML = CAT.map(([n, u, p, c], i) => `<button type="button" class="it" data-i="${i}"><span class="dot" style="background:${c}"></span><span class="n">0</span><b>${n}<small>${u} · ₹${p}</small></b></button>`).join('');
+function render() {
+  const rows = CAT.map((c, i) => [c, qty[i]]).filter(([, q]) => q);
+  ul.innerHTML = rows.length ? rows.map(([[n, u, p], q]) => `<li><span>${q} × ${n} (${u})</span><span>₹${q * p}</span></li>`).join('') : '<li class="empty">Tap items to add them</li>';
+  const tot = rows.reduce((a, [[, , p], q]) => a + p * q, 0); sum.textContent = '₹' + tot.toLocaleString('en-IN');
+  send.setAttribute('aria-disabled', !rows.length);
+  send.href = waTo(`${BRAND} Demo list: ${rows.map(([[n, u], q]) => `${q} x ${n} (${u})`).join(', ')}. I want a website like this for my business.`); send.target = '_blank';
+  box.querySelectorAll('.it').forEach((b, i) => { const n = b.querySelector('.n'); n.textContent = qty[i]; n.classList.toggle('on', qty[i] > 0); });
 }
+box.addEventListener('click', e => { const b = e.target.closest('.it'); if (!b) return; qty[b.dataset.i]++; render(); gsap.fromTo(ul.lastElementChild, { x: -10, backgroundColor: '#e3f6e6' }, { x: 0, backgroundColor: 'rgba(0,0,0,0)', duration: .5 }); });
+document.querySelector('.clr').addEventListener('click', () => { qty.fill(0); render(); });
+render();
+gsap.from('.it', { y: 40, opacity: 0, stagger: .04, duration: .7, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.list', start: 'top 75%' } });
+cursor(); magnetic(); floatButton();
 </script>
-</body></html>
+</body>
+</html>
