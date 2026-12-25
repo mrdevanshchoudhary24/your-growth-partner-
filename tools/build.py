@@ -189,14 +189,14 @@ page('/website-design/', 'Website Design from ₹8,000 | Devansh, Your Growth Pa
 
 # ---------- video editing ----------
 q, qs = faq([
-  ('How much does it cost to edit one reel?', 'A single reel of 40 to 60 seconds is ₹1,100. Monthly packs bring that down to ₹800 to ₹940 a reel.'),
+  ('How much does it cost to edit one reel?', 'A single reel of 30 to 60 seconds is ₹1,100. Monthly packs bring that down to ₹800 to ₹940 a reel.'),
   ('How do I send my video?', 'Shoot it on your phone and share the original file through a Google Drive link. Files sent as normal WhatsApp videos lose quality.'),
   ('How fast do I get it back?', 'Within 48 hours of getting your clip.'),
   ('Do you write the script?', 'Yes, for ₹200 a reel. Shooting is not part of an editing package.'),
   ('What if I want changes?', 'One round of corrections is included. Send them all together and they are done the same day. After that, each change is charged separately. There is no refund on editing work.')])
 body = top('Video editing', 'Reel and video editing in 48 hours', 'You shoot on your phone. I add the captions, music, graphics and cover, and send back a reel that is ready to post.', 'I want my reels edited.', reel_phone('reel-what', 'Service reel cover') + reel_phone('reel-who', 'Brand intro reel cover')) + f'''
 <section class="band dark"><div class="wrap"><h2>See the edit</h2><p class="sub">Switch between before and after on the first one.</p>{VIDS}</div></section>
-<section class="band" id="prices"><div class="wrap"><h2>One reel or a full month</h2><p class="sub">Every reel is 40 to 60 seconds. A single reel is ₹1,100.</p>
+<section class="band" id="prices"><div class="wrap"><h2>One reel or a full month</h2><p class="sub">Every reel is 30 to 60 seconds. A single reel is ₹1,100.</p>
 {plans([('Basic', '₹7,500', '8 reels a month', ['Captions and music', 'Basic motion graphics', 'Cover image', '48-hour delivery'], ['script, shooting']),
  ('Standard', '₹13,000', '15 reels a month', ['Captions and music', 'Basic motion graphics', 'Cover image', '48-hour delivery'], ['script, shooting']),
  ('Pro', '₹24,000', '30 reels a month', ['Everything in Standard', 'Advanced motion graphics', '2 AI ad videos'], ['script, shooting'])], 'video editing')}
