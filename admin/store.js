@@ -4,6 +4,8 @@ const PAGE = 1000, KEY = 'gp-admin';
 
 export class LoginNeeded extends Error {}
 
+export const priceList = () => fetch('/admin/prices.json').then(r => r.json());
+
 export function live(url, key) {
   let s = null, renewing = null;
   try { s = JSON.parse(localStorage.getItem(KEY)); } catch { /* storage blocked or damaged: log in again */ }
@@ -40,10 +42,12 @@ export function live(url, key) {
     async load() {
       if (!(await call('admins?select=user_id')).length) { this.logout(); throw new LoginNeeded('Is login ko admin ki permission nahi hai.'); }
       const all = async t => { const out = []; for (;;) { const p = await call(`${t}?select=*&order=id.desc&limit=${PAGE}&offset=${out.length}`); out.push(...p); if (p.length < PAGE) return out; } };
-      return Object.fromEntries(await Promise.all(TABLES.map(async t => [t, await all(t)])));
+      const [prices, ...rows] = await Promise.all([call('prices?select=key,amount'), ...TABLES.map(all)]);
+      return { ...Object.fromEntries(TABLES.map((t, i) => [t, rows[i]])), prices: Object.fromEntries(prices.map(p => [p.key, p.amount])) };
     },
     add: async (t, row) => one(await call(t, { method: 'POST', headers: back, body: JSON.stringify(row) })),
     edit: async (t, id, row) => one(await call(`${t}?id=eq.${id}`, { method: 'PATCH', headers: back, body: JSON.stringify(row) })),
+    setPrices: rows => call('prices', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=representation' }, body: JSON.stringify(rows) }),
     remove: async (t, id) => { one(await call(`${t}?id=eq.${id}`, { method: 'DELETE', headers: back })); },
   };
 }
@@ -64,11 +68,11 @@ export function demo(day) {
       { id: 2, created_at: at(-70), name: 'Namuna Furniture', business: 'Furniture showroom', phone: '9000000007', city: 'Sikar', source: 'reference' },
       { id: 1, created_at: at(-28), name: 'Namuna School', business: 'School, class 1 se 12', phone: '9000000005', city: 'Sikar', source: 'website', notes: 'Principal se subah 11 baje ke baad baat karni hai.' }],
     jobs: [
-      { id: 5, created_at: at(-10), customer_id: 3, title: '8 reels, is mahine', kind: 'video', amount: 7500, due_on: day(1), status: 'doing' },
-      { id: 4, created_at: at(-26), customer_id: 1, title: 'School website', kind: 'website', amount: 25000, due_on: day(-1), status: 'review' },
-      { id: 3, created_at: at(-20), customer_id: 2, title: 'Starter package, is mahine', kind: 'growth', amount: 15000, due_on: day(6), status: 'doing' },
-      { id: 2, created_at: at(-50), customer_id: 2, title: 'Starter package, pichla mahina', kind: 'growth', amount: 15000, due_on: day(-24), status: 'done' },
-      { id: 1, created_at: at(-70), customer_id: 2, title: 'Landing page', kind: 'website', amount: 10000, due_on: day(-60), status: 'done' }],
+      { id: 5, created_at: at(-10), customer_id: 3, title: '8 reels, is mahine', kind: 'video', amount: 7500, due_on: day(1), total: 8, done: 5, status: 'doing' },
+      { id: 4, created_at: at(-26), customer_id: 1, title: 'School website', kind: 'website', amount: 25000, due_on: day(-1), total: 5, done: 3, status: 'review' },
+      { id: 3, created_at: at(-20), customer_id: 2, title: 'Starter package, is mahine', kind: 'growth', amount: 15000, due_on: day(6), total: 8, done: 2, status: 'doing' },
+      { id: 2, created_at: at(-50), customer_id: 2, title: 'Starter package, pichla mahina', kind: 'growth', amount: 15000, due_on: day(-24), total: 8, done: 8, status: 'done' },
+      { id: 1, created_at: at(-70), customer_id: 2, title: 'Landing page', kind: 'website', amount: 10000, due_on: day(-60), total: 5, done: 5, status: 'done' }],
     payments: [
       { id: 6, customer_id: 3, amount: 3750, paid_on: day(-10), method: 'upi', note: 'Advance' },
       { id: 5, customer_id: 2, amount: 7500, paid_on: day(-18), method: 'upi', note: 'Advance' },
@@ -83,7 +87,7 @@ export function demo(day) {
   };
   const copy = v => JSON.parse(JSON.stringify(v));
   return {
-    demo: true, signedIn: () => true, logout() {}, load: async () => copy(db),
+    demo: true, signedIn: () => true, logout() {}, load: async () => ({ ...copy(db), prices: Object.fromEntries((await priceList()).flatMap(g => g.prices).map(p => [p.key, p.amount])) }), setPrices: async rows => rows,
     add: async (t, r) => { const n = { created_at: new Date().toISOString(), id: ++id, ...r }; db[t].unshift(n); return copy(n); },
     edit: async (t, i, r) => copy(Object.assign(db[t].find(x => x.id === i), r)),
     async remove(t, i) {

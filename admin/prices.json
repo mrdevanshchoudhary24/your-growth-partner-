@@ -1,0 +1,24 @@
+[
+  {"group": "Website", "prices": [
+    {"key": "landing_min", "label": "Landing page", "amount": 8000},
+    {"key": "landing_max", "label": "", "amount": 12000},
+    {"key": "business_min", "label": "Business website", "amount": 15000},
+    {"key": "business_max", "label": "", "amount": 25000},
+    {"key": "system_min", "label": "Complete system", "amount": 30000},
+    {"key": "system_max", "label": "", "amount": 35000},
+    {"key": "yearly_min", "label": "Saalana maintenance", "amount": 4000},
+    {"key": "yearly_max", "label": "", "amount": 5000}
+  ]},
+  {"group": "Video editing", "prices": [
+    {"key": "reel", "label": "1 reel (30 se 60 sec)", "amount": 1100},
+    {"key": "video_basic", "label": "Basic, 8 reels har mahine", "amount": 7500},
+    {"key": "video_standard", "label": "Standard, 15 reels har mahine", "amount": 13000},
+    {"key": "video_pro", "label": "Pro, 30 reels har mahine", "amount": 24000},
+    {"key": "script", "label": "Script, 1 reel ki", "amount": 200}
+  ]},
+  {"group": "Social media aur ads, har mahine", "prices": [
+    {"key": "starter", "label": "Starter", "amount": 15000},
+    {"key": "growth", "label": "Growth", "amount": 35000},
+    {"key": "full", "label": "Full System", "amount": 55000}
+  ]}
+]

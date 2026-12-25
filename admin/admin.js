@@ -1,11 +1,11 @@
-import { live, demo, LoginNeeded } from './store.js';
+import { live, demo, priceList, LoginNeeded } from './store.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), sheet = $('#sheet');
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const day = (n = 0) => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
 const DEMO = new URLSearchParams(location.search).has('demo');
 const store = DEMO ? demo(day) : live(document.body.dataset.url, document.body.dataset.key);
-let db = null, filter = { enquiries: 'open', jobs: 'open' }, find = '';
+let db = null, groups = [], filter = { enquiries: 'open', jobs: 'open' }, find = '';
 
 // h`...` escapes every value, so text typed into the website form can never run as code here
 class Html { constructor(s) { this.s = s; } toString() { return this.s; } }
@@ -17,7 +17,7 @@ const sum = (rows, k = 'amount') => rows.reduce((a, r) => a + r[k], 0);
 const date = s => new Date(s.length === 10 ? s + 'T00:00' : s);
 const nice = s => date(s).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', ...(date(s).getFullYear() !== new Date().getFullYear() && { year: 'numeric' }) });
 const gap = s => Math.round((date(ymd(date(s))) - date(day())) / 864e5);
-const when = s => { const g = gap(s); return g === 0 ? 'aaj' : g === 1 ? 'kal tak' : g === -1 ? 'kal se late' : g < 0 ? `${-g} din late` : nice(s); };
+const when = s => { const g = gap(s); return g === 0 ? 'aaj' : g === 1 ? 'kal tak' : g === -1 ? 'kal se late' : g < 0 ? `${-g} din late` : nice(s) + ' tak'; };
 const ago = s => { const g = -gap(s); return g <= 0 ? 'aaj aayi' : g === 1 ? 'kal aayi' : nice(s); };
 const month = s => s.slice(0, 7);
 const monthName = (m, o = { month: 'long' }) => date(m + '-01').toLocaleDateString('en-IN', o);
@@ -36,6 +36,12 @@ const billed = id => sum(of('jobs', id).filter(j => j.status !== 'cancelled'));
 const due = id => billed(id) - sum(of('payments', id));
 const isOpen = j => j.status !== 'done' && j.status !== 'cancelled';
 
+// A website has five fixed steps; other work is counted in pieces, such as reels
+const STEPS = ['details aur photos lena', 'design', 'pages banana', 'customer se check karwana', 'live karna'];
+const next = j => j.kind === 'website' && j.total === 5 && j.done < 5 ? `, ab ${STEPS[j.done]}` : '';
+const bar = j => h`<div class="bar"><progress max="${j.total}" value="${j.done}" aria-label="${j.title}"></progress><span>${j.done} / ${j.total} ho gaya${next(j)}</span></div>`;
+const step = j => !isOpen(j) ? '' : j.done < j.total ? h`<button class="btn line" data-do="step" data-id="${j.id}">+1 ho gaya</button>` : h`<button class="btn main-btn" data-do="finish" data-id="${j.id}">Kaam poora</button>`;
+
 const waNumber = p => { const d = (p || '').replace(/\D/g, '').replace(/^0+/, ''); return d.length === 10 ? '91' + d : d; };
 const chat = (r, text, label = 'WhatsApp') => r.phone
   ? h`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${waNumber(r.phone)}?text=${encodeURIComponent(text)}">${label}</a>`
@@ -46,7 +52,7 @@ const remind = c => `Namaste ${c.name}, aapke kaam ka ${rs(due(c.id))} payment b
 
 /* ---------- screens ---------- */
 const tag = (map, v) => h`<span class="tag t-${v}">${map[v]}</span>`;
-const row = (o) => h`<li class="row"><button class="main" data-do="${o.do}" data-id="${o.id}"><b>${o.name}</b><span>${o.line}</span></button>${o.side ? h`<div class="side">${o.side}</div>` : ''}${o.act ? h`<div class="act">${o.act}</div>` : ''}</li>`;
+const row = (o) => h`<li class="row"><button class="main" data-do="${o.do}" data-id="${o.id}"><b>${o.name}</b><span>${o.line}</span>${o.more}</button>${o.side ? h`<div class="side">${o.side}</div>` : ''}${o.act ? h`<div class="act">${o.act}</div>` : ''}</li>`;
 const list = (rows, empty) => rows.length ? h`<ul class="list">${rows}</ul>` : h`<p class="empty">${empty}</p>`;
 const add = (what, label) => h`<button class="btn main-btn" data-do="new-${what}">${label}</button>`;
 const head = (title, ...acts) => h`<header class="head"><h1>${title}</h1><div class="acts">${acts}</div></header>`;
@@ -71,7 +77,7 @@ function today() {
     ${n ? '' : h`<p class="empty">Nayi enquiry, follow-up, delivery aur baaki payment yahan apne aap dikhenge.</p>`}
     ${group('Nayi enquiry', fresh.map(e => row({ do: 'enquiry', id: e.id, name: e.name, line: `${e.service}, ${ago(e.created_at)}`, act: chat(e, hello(e)) })))}
     ${group('Follow-up karna hai', follow.map(e => row({ do: 'enquiry', id: e.id, name: e.name, line: e.notes || e.service, act: chat(e, hi(e)) })))}
-    ${group('Delivery paas hai', work.map(j => row({ do: 'job', id: j.id, name: j.title, line: customer(j.customer_id).name, side: h`<span class="${gap(j.due_on) < 0 ? 'late' : ''}">${when(j.due_on)}</span>`, act: chat(customer(j.customer_id), hi(customer(j.customer_id))) })))}
+    ${group('Delivery paas hai', work.map(j => row({ do: 'job', id: j.id, name: j.title, line: customer(j.customer_id).name, more: bar(j), side: h`<span class="${gap(j.due_on) < 0 ? 'late' : ''}">${when(j.due_on)}</span>`, act: chat(customer(j.customer_id), hi(customer(j.customer_id))) })))}
     ${group('Payment maangna hai', late.map(c => row({ do: 'open', id: c.id, name: c.name, line: 'Kaam poora ho chuka hai', side: rs(due(c.id)), act: chat(c, remind(c), 'Yaad dilao') })))}
   </section>
   <aside class="book"><h2>${monthName(x.m)} ka hisaab</h2>
@@ -95,7 +101,7 @@ function customers() {
 }
 const found = () => {
   const q = find.trim().toLowerCase(), rows = db.customers.filter(c => !q || [c.name, c.business, c.phone, c.instagram, c.city].join(' ').toLowerCase().includes(q));
-  return list(rows.map(c => row({ do: 'open', id: c.id, name: c.name, line: [c.business, c.city].filter(Boolean).join(', ') || SOURCE[c.source], side: due(c.id) > 0 ? h`<span>${rs(due(c.id))} baaki</span>` : billed(c.id) ? 'Hisaab saaf' : '', act: chat(c, hi(c)) })),
+  return list(rows.map(c => row({ do: 'open', id: c.id, name: c.name, line: [c.business, c.city].filter(Boolean).join(', ') || SOURCE[c.source], more: of('jobs', c.id).filter(isOpen).map(j => h`<div class="mini"><span>${j.title}</span>${bar(j)}${late(j)}</div>`), side: due(c.id) > 0 ? h`<span>${rs(due(c.id))} baaki</span>` : billed(c.id) ? 'Hisaab saaf' : '', act: chat(c, hi(c)) })),
     q ? 'Is naam ya number ka koi customer nahi mila.' : 'Abhi koi customer nahi hai. Enquiry kholkar "Customer banao" dabao, ya yahan seedha jodo.');
 };
 
@@ -116,14 +122,15 @@ function person(id) {
     ${left > 0 ? chat(c, remind(c), 'Payment yaad dilao') : ''}
     <h2>Details</h2><dl class="info">${[['Business', c.business], ['WhatsApp', c.phone], ['Instagram', c.instagram], ['Shehar', c.city], ['Kahan se aaye', SOURCE[c.source]], ['Note', c.notes]].map(([k, v]) => v && h`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl></aside></div>`;
 }
-const jobRow = j => row({ do: 'job', id: j.id, name: j.title, line: `${rs(j.amount)}${j.due_on && isOpen(j) ? ', delivery ' + nice(j.due_on) : ''}`, side: tag(JOB, j.status) });
+const late = j => isOpen(j) && j.due_on ? h`<span class="${gap(j.due_on) < 0 ? 'late' : ''}">${when(j.due_on)}</span>` : '';
+const jobRow = j => row({ do: 'job', id: j.id, name: j.title, line: `${rs(j.amount)}${j.due_on ? ', deadline ' + nice(j.due_on) : ''}`, more: j.status !== 'cancelled' && bar(j), side: h`${tag(JOB, j.status)}${late(j)}`, act: step(j) });
 const payRow = p => row({ do: 'payment', id: p.id, name: rs(p.amount), line: [nice(p.paid_on), METHOD[p.method], p.note].filter(Boolean).join(', ') });
 
 function jobs() {
   const f = filter.jobs, rows = db.jobs.filter(j => f === 'all' || (f === 'open') === isOpen(j)).sort((a, b) => isOpen(a) && isOpen(b) ? (a.due_on || '9') < (b.due_on || '9') ? -1 : 1 : b.id - a.id);
   return h`${head('Kaam', add('job', 'Kaam jodo'))}
   ${chips('jobs', { open: 'Chal raha hai', done: 'Poora ya cancel', all: 'Sab' })}
-  ${list(rows.map(j => row({ do: 'job', id: j.id, name: j.title, line: `${customer(j.customer_id).name}, ${rs(j.amount)}`, side: h`${tag(JOB, j.status)}${isOpen(j) && j.due_on ? h`<span class="${gap(j.due_on) < 0 ? 'late' : ''}">${when(j.due_on)}</span>` : ''}` })), 'Yahan abhi koi kaam nahi hai. Customer ka naya kaam "Kaam jodo" se likho.')}`;
+  ${list(rows.map(j => row({ do: 'job', id: j.id, name: j.title, line: `${customer(j.customer_id).name}, ${rs(j.amount)}`, more: j.status !== 'cancelled' && bar(j), side: h`${tag(JOB, j.status)}${late(j)}`, act: step(j) })), 'Yahan abhi koi kaam nahi hai. Customer ka naya kaam "Kaam jodo" se likho.')}`;
 }
 
 function cash() {
@@ -144,6 +151,22 @@ function cash() {
   ${entries.length ? h`<button class="btn line" data-do="download">Excel ke liye download karo</button>` : ''}`;
 }
 
+function prices() {
+  const input = p => h`<input name="${p.key}" type="number" inputmode="numeric" min="1" max="10000000" step="1" required value="${db.prices[p.key]}" aria-label="${p.key.endsWith('_max') ? 'Zyada se zyada' : p.label}">`;
+  return h`${head('Prices', h`<a class="btn line" href="/" target="_blank" rel="noopener">Website dekho</a>`)}
+  <p class="hint">Yahan se website par dikhne wale rate badlo. Website ka baaki sab waise hi rahega.</p>
+  <form class="prices">${groups.map(g => h`<h2>${g.group}</h2><ul class="list">${g.prices.filter(p => !p.key.endsWith('_max')).map(p => { const top = g.prices.find(q => p.key.endsWith('_min') && q.key === p.key.replace('_min', '_max')); return h`<li class="price"><b>${p.label}</b><span class="amt">₹${input(p)}${top ? h`<i>se</i>₹${input(top)}` : ''}</span></li>`; })}</ul>`)}
+  <p class="err" role="alert"></p><footer><button class="btn main-btn" disabled>Website par badlo</button></footer></form>`;
+}
+async function savePrices(f) {
+  const d = Object.fromEntries([...new FormData(f)].map(([k, v]) => [k, Number(v)])), rows = Object.entries(d).filter(([k, v]) => v !== db.prices[k]).map(([key, amount]) => ({ key, amount }));
+  const btn = f.querySelector('footer .btn'), err = f.querySelector('.err'), bad = groups.flatMap(g => g.prices).find(p => p.key.endsWith('_min') && d[p.key] >= d[p.key.replace('_min', '_max')]);
+  if (bad) { err.textContent = `${bad.label}: doosra price pehle se zyada hona chahiye.`; return; }
+  err.textContent = ''; btn.disabled = true; btn.textContent = 'Save ho raha hai…';
+  try { if (rows.length) await store.setPrices(rows); Object.assign(db.prices, d); draw(); toast(DEMO ? 'Namune mein badal gaya' : 'Save ho gaya. Website par 1 minute mein dikhega.'); }
+  catch (e) { if (e instanceof LoginNeeded) return login('Dobara login karo.'); err.textContent = e instanceof TypeError ? 'Internet nahi chal raha. Price nahi badle.' : e.message; btn.disabled = false; btn.textContent = 'Website par badlo'; }
+}
+
 function chart(ms) {
   const W = 620, H = 210, L = 46, B = 26, T = 22, max = Math.max(...ms.map(m => m.got));
   if (!max) return h`<p class="empty">Pehla payment likhte hi yahan graph banega.</p>`;
@@ -160,19 +183,18 @@ const LINKS = [
   ['Post aur ads', [['Metricool', 'https://app.metricool.com/', 'Post schedule aur reports'], ['Meta Ads Manager', 'https://adsmanager.facebook.com/', 'Facebook aur Instagram ads'], ['Google Ads', 'https://ads.google.com/', 'Google par ads'], ['YouTube Studio', 'https://studio.youtube.com/', 'Channel aur videos'], ['Canva', 'https://www.canva.com/', 'Post aur poster design']]],
   ['Google par dikhna', [['Google Business Profile', 'https://business.google.com/', 'Maps aur reviews'], ['Search Console', 'https://search.google.com/search-console', 'Google search mein website']]],
   ['Website', [['Meri website', 'https://devanshyourgrowthpartner.online/', 'Live site'], ['Sample websites', 'https://devanshyourgrowthpartner.online/samples/', 'Customer ko dikhane ke liye'], ['GitHub', 'https://github.com/mrdevanshchoudhary24', 'Website ka code'], ['Cloudflare', 'https://dash.cloudflare.com/', 'Hosting aur domain'], ['Supabase', 'https://supabase.com/dashboard/project/sltivjncmxynrqdgkpfm', 'Database']]]];
-// Prices: agency-hq, brand/our-agency/pricing.md
-const RATES = [
-  ['Website', 'Website ke rates:\n\nLanding page: ₹8,000 se ₹12,000 (5 se 7 din)\nBusiness website, 4 se 6 pages aur admin panel: ₹15,000 se ₹25,000 (10 se 14 din)\nComplete system: ₹30,000 se ₹35,000 (3 se 4 hafte)\n\nSample websites yahan chala kar dekhiye: https://devanshyourgrowthpartner.online/samples/'],
-  ['Video editing', 'Video editing ke rates:\n\n1 reel (30 se 60 sec): ₹1,100\n8 reels har mahine: ₹7,500\n15 reels har mahine: ₹13,000\n30 reels har mahine: ₹24,000\n\nCaptions, music aur cover image shamil hain. Delivery 48 ghante mein.'],
-  ['Social media aur ads', 'Business growth ke monthly packages:\n\nStarter: ₹15,000 (8 reels, profile setup, monthly report)\nGrowth: ₹35,000 (12 reels, landing page, Meta ads)\nFull System: ₹55,000 (16 se 20 reels, poori website, Meta aur Google ads)\n\n50% advance, koi lock-in nahi. Ads ka budget alag hota hai.']];
+const RATES = p => [ // p: key => price as text
+  ['Website', `Website ke rates:\n\nLanding page: ${p('landing_min')} se ${p('landing_max')} (5 se 7 din)\nBusiness website, 4 se 6 pages aur admin panel: ${p('business_min')} se ${p('business_max')} (10 se 14 din)\nComplete system: ${p('system_min')} se ${p('system_max')} (3 se 4 hafte)\n\nSample websites yahan chala kar dekhiye: https://devanshyourgrowthpartner.online/samples/`],
+  ['Video editing', `Video editing ke rates:\n\n1 reel (30 se 60 sec): ${p('reel')}\n8 reels har mahine: ${p('video_basic')}\n15 reels har mahine: ${p('video_standard')}\n30 reels har mahine: ${p('video_pro')}\n\nCaptions, music aur cover image shamil hain. Delivery 48 ghante mein.`],
+  ['Social media aur ads', `Business growth ke monthly packages:\n\nStarter: ${p('starter')} (8 reels, profile setup, monthly report)\nGrowth: ${p('growth')} (12 reels, landing page, Meta ads)\nFull System: ${p('full')} (16 se 20 reels, poori website, Meta aur Google ads)\n\n50% advance, koi lock-in nahi. Ads ka budget alag hota hai.`]];
 const tools = () => h`${head('Tools')}
   <h2>Rate list bhejo</h2><p class="hint">WhatsApp khulega, wahan customer chuno. Message pehle se likha hoga.</p>
-  <ul class="rates">${RATES.map(([n, t]) => h`<li><h3>${n}</h3><p>${t}</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">WhatsApp par bhejo</a></li>`)}</ul>
+  <ul class="rates">${RATES(k => rs(db.prices[k])).map(([n, t]) => h`<li><h3>${n}</h3><p>${t}</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">WhatsApp par bhejo</a></li>`)}</ul>
   ${LINKS.map(([t, ls]) => h`<h2>${t}</h2><ul class="links">${ls.map(([n, u, d]) => h`<li><a href="${u}" target="_blank" rel="noopener"><b>${n}</b><span>${d}</span></a></li>`)}</ul>`)}
   ${DEMO ? '' : h`<button class="btn line out" data-do="logout">Logout karo</button>`}`;
 
 /* ---------- frame ---------- */
-const TABS = [['aaj', 'Aaj', today, 'M4 6h16M4 12h16M4 18h10'], ['enquiries', 'Enquiries', enquiries, 'M4 5h16v11H9l-5 4z'], ['customers', 'Customers', customers, 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.500-6 8-6s8 2 8 6'], ['kaam', 'Kaam', jobs, 'M4 8h16v12H4zM9 8V4h6v4'], ['paisa', 'Paisa', cash, 'M7 4h10M7 9h10M7 4c8 0 8 9 0 9l7 7'], ['tools', 'Tools', tools, 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z']];
+const TABS = [['aaj', 'Aaj', today, 'M4 6h16M4 12h16M4 18h10'], ['enquiries', 'Enquiries', enquiries, 'M4 5h16v11H9l-5 4z'], ['customers', 'Customers', customers, 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.500-6 8-6s8 2 8 6'], ['kaam', 'Kaam', jobs, 'M4 8h16v12H4zM9 8V4h6v4'], ['paisa', 'Paisa', cash, 'M7 4h10M7 9h10M7 4c8 0 8 9 0 9l7 7'], ['prices', 'Prices', prices, 'M4 4h8l8 8-8 8-8-8zM8.500 8.500h.01'], ['tools', 'Tools', tools, 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z']];
 function draw() {
   if (!db) return;
   const [name, id] = location.hash.slice(1).split('/'), tab = TABS.find(t => t[0] === name) || TABS[0], fresh = db.enquiries.filter(e => e.status === 'new').length;
@@ -191,7 +213,7 @@ function login(msg = '') {
   <button class="btn main-btn">Login karo</button><p class="err" role="alert">${msg}</p></form>`;
 }
 async function load() {
-  try { db = await store.load(); draw(); }
+  try { [db, groups] = await Promise.all([store.load(), groups.length ? groups : priceList()]); draw(); }
   catch (e) { if (e instanceof LoginNeeded) login(e.message); else if (db) toast('Naya data nahi aaya. Internet dekho.', true); else { app.innerHTML = h`<div class="login"><h1>Data nahi khula</h1><p>Internet check karo aur dobara koshish karo.</p><button class="btn main-btn" data-do="reload">Dobara kholo</button></div>`; } }
 }
 
@@ -201,7 +223,7 @@ const PHONE = { type: 'tel', pattern: '[0-9+ \\(\\)\\-]{10,18}', title: '10 ank 
 const FORMS = {
   enquiry: { t: 'enquiries', add: 'Nayi enquiry', edit: 'Enquiry', fields: () => [['name', 'Naam', { required: true, minlength: 2, maxlength: 80 }], ['phone', 'WhatsApp number', PHONE], ['instagram', 'Instagram username', { maxlength: 60 }], ['service', 'Kya chahiye', SERVICE], ['source', 'Kahan se aaye', SOURCE], ['message', 'Unka message', { area: true, maxlength: 1000 }], ['status', 'Abhi kya haal hai', LEAD], ['follow_up_on', 'Agli baat kab karni hai', { type: 'date' }], ['notes', 'Mera note', { area: true, maxlength: 2000 }]], fresh: () => ({ source: 'whatsapp', status: 'contacted', service: 'Not sure yet' }) },
   customer: { t: 'customers', add: 'Naya customer', edit: 'Customer ki details', fields: () => [['name', 'Naam', { required: true, minlength: 2, maxlength: 80 }], ['business', 'Business', { maxlength: 120 }], ['phone', 'WhatsApp number', PHONE], ['instagram', 'Instagram username', { maxlength: 60 }], ['city', 'Shehar', { maxlength: 60 }], ['source', 'Kahan se aaye', SOURCE], ['notes', 'Note', { area: true, maxlength: 2000 }]], fresh: () => ({ source: 'whatsapp' }) },
-  job: { t: 'jobs', add: 'Naya kaam', edit: 'Kaam', fields: isNew => [['customer_id', 'Customer', pick], ['title', 'Kya kaam hai', { required: true, minlength: 2, maxlength: 120, placeholder: 'Jaise: 8 reels, January' }], ['kind', 'Service', KIND], ['amount', 'Kitne mein tay hua (₹)', { ...RUPEES, min: 0 }], ...(isNew ? [['advance', 'Advance mila (₹)', { ...RUPEES, required: false }]] : []), ['due_on', 'Delivery kab deni hai', { type: 'date' }], ['status', 'Abhi kya haal hai', JOB], ['notes', 'Note', { area: true, maxlength: 2000 }]], fresh: () => ({ kind: 'website', status: 'todo' }) },
+  job: { t: 'jobs', add: 'Naya kaam', edit: 'Kaam', fields: isNew => [['customer_id', 'Customer', pick], ['title', 'Kya kaam hai', { required: true, minlength: 2, maxlength: 120, placeholder: 'Jaise: 8 reels, January' }], ['kind', 'Service', KIND], ['amount', 'Kitne mein tay hua (₹)', { ...RUPEES, min: 0 }], ...(isNew ? [['advance', 'Advance mila (₹)', { ...RUPEES, required: false }]] : []), ['due_on', 'Deadline', { type: 'date' }], ['total', 'Kaam ke kitne hisse hain', { type: 'number', min: 1, max: 500, step: 1, inputmode: 'numeric', required: true, hint: 'Website ke 5 step, 8 reels ke 8' }], ['done', 'Kitne ho gaye', { type: 'number', min: 0, max: 500, step: 1, inputmode: 'numeric', required: true }], ['status', 'Abhi kya haal hai', JOB], ['notes', 'Note', { area: true, maxlength: 2000 }]], fresh: () => ({ kind: 'website', status: 'todo', total: 5, done: 0 }) },
   payment: { t: 'payments', add: 'Payment aaya', edit: 'Payment', fields: () => [['customer_id', 'Kisne diya', pick], ['amount', 'Kitna (₹)', RUPEES], ['paid_on', 'Kab', { type: 'date', required: true }], ['method', 'Kaise', METHOD], ['note', 'Note', { maxlength: 300 }]], fresh: () => ({ paid_on: day(), method: 'upi' }) },
   expense: { t: 'expenses', add: 'Kharcha hua', edit: 'Kharcha', fields: () => [['title', 'Kis cheez par', { required: true, minlength: 2, maxlength: 120 }], ['amount', 'Kitna (₹)', RUPEES], ['spent_on', 'Kab', { type: 'date', required: true }], ['category', 'Kis tarah ka', SPENT]], fresh: () => ({ spent_on: day(), category: 'tools' }) },
 };
@@ -212,8 +234,8 @@ function form(kind, rec, preset = {}, after) {
   open = { kind, rec, after };
   const field = ([n, label, o]) => {
     const opts = typeof o === 'function' ? o() : typeof Object.values(o)[0] === 'string' && !o.type && !o.placeholder ? o : null, val = v[n] ?? '';
-    const attrs = opts || o.area ? '' : new Html(Object.entries(o).map(([k, x]) => x === true ? ` ${k}` : x === false ? '' : ` ${k}="${raw(x)}"`).join(''));
-    return h`<label class="f-${n}">${label}${opts ? h`<select name="${n}">${Object.entries(opts).map(([k, t]) => h`<option value="${k}" ${String(val) === k ? h`selected` : ''}>${t}</option>`)}</select>` : o.area ? h`<textarea name="${n}" maxlength="${o.maxlength}">${val}</textarea>` : h`<input name="${n}" value="${val}"${attrs}>`}</label>`;
+    const attrs = opts || o.area ? '' : new Html(Object.entries(o).filter(([k]) => k !== 'hint').map(([k, x]) => x === true ? ` ${k}` : x === false ? '' : ` ${k}="${raw(x)}"`).join(''));
+    return h`<label class="f-${n}">${label}${opts ? h`<select name="${n}">${Object.entries(opts).map(([k, t]) => h`<option value="${k}" ${String(val) === k ? h`selected` : ''}>${t}</option>`)}</select>` : o.area ? h`<textarea name="${n}" maxlength="${o.maxlength}">${val}</textarea>` : h`<input name="${n}" value="${val}"${attrs}>`}${!opts && o.hint ? h`<small>${o.hint}</small>` : ''}</label>`;
   };
   const more = !rec ? '' : kind === 'enquiry' ? h`<div class="quick">${chat(rec, rec.status === 'new' ? hello(rec) : hi(rec), 'Message karo')}${rec.status === 'new' ? h`<button type="button" class="btn line" data-do="talked" data-id="${rec.id}">Baat ho gayi</button>` : ''}${rec.phone ? h`<a class="btn line" href="tel:+${waNumber(rec.phone)}">Call karo</a>` : ''}${rec.customer_id ? h`<button type="button" class="btn line" data-do="open" data-id="${rec.customer_id}">Customer dekho</button>` : h`<button type="button" class="btn line" data-do="convert" data-id="${rec.id}">Customer banao</button>`}</div>`
     : kind === 'job' ? h`<div class="quick"><button type="button" class="btn line" data-do="open" data-id="${rec.customer_id}">Customer dekho</button><button type="button" class="btn line" data-do="repeat" data-id="${rec.id}">Agle mahine bhi jodo</button></div>` : '';
@@ -228,15 +250,16 @@ const put = (t, rec) => { const i = db[t].findIndex(r => r.id === rec.id); i < 0
 async function save(f) {
   const { kind, rec, after } = open, F = FORMS[kind], d = Object.fromEntries(new FormData(f)), advance = +d.advance || 0, btn = f.querySelector('.main-btn'), err = f.querySelector('.err');
   delete d.advance;
-  for (const k in d) { d[k] = d[k].trim() || null; if (d[k] !== null && (k === 'amount' || k === 'customer_id')) d[k] = Number(d[k]); }
+  for (const k in d) { d[k] = d[k].trim() || null; if (d[k] !== null && ['amount', 'customer_id', 'total', 'done'].includes(k)) d[k] = Number(d[k]); }
   if (d.instagram) d.instagram = d.instagram.replace(/^@/, '');
   if (kind === 'enquiry' && !d.phone && !d.instagram) { err.textContent = 'WhatsApp number ya Instagram username mein se ek likho, taaki contact ho sake.'; return; }
+  if (kind === 'job' && d.done > d.total) { err.textContent = 'Kitne ho gaye, yeh kul hisson se zyada nahi ho sakta.'; return; }
   btn.disabled = true; btn.textContent = 'Save ho raha hai…'; err.textContent = '';
   try {
     const saved = rec ? await store.edit(F.t, rec.id, d) : await store.add(F.t, d);
     put(F.t, saved); open.rec = saved; // a retry after a half-finished save edits this entry instead of adding it twice
     if (advance && !rec) put('payments', await store.add('payments', { customer_id: saved.customer_id, amount: advance, paid_on: day(), method: 'upi', note: 'Advance' }));
-    if (after) await after(saved);
+    if (after) await after(saved); else if (kind === 'customer' && !rec) location.hash = `customers/${saved.id}`;
     sheet.close(); draw(); toast('Save ho gaya');
   } catch (e) {
     draw();
@@ -254,6 +277,11 @@ function download() {
 }
 
 /* ---------- actions ---------- */
+async function progress(id, el, change) {
+  el.disabled = true;
+  try { put('jobs', await store.edit('jobs', id, change(get('jobs', id)))); draw(); toast('Save ho gaya'); }
+  catch (e) { if (e instanceof LoginNeeded) return login('Dobara login karo.'); toast(e instanceof TypeError ? 'Internet nahi chal raha. Save nahi hua.' : e.message, true); el.disabled = false; }
+}
 const get = (t, id) => db[t].find(r => r.id === id);
 const ACT = {
   filter: (id, el) => { filter[el.dataset.key] = id; draw(); },
@@ -261,12 +289,14 @@ const ACT = {
   enquiry: id => form('enquiry', get('enquiries', +id)), job: id => form('job', get('jobs', +id)), payment: id => form('payment', get('payments', +id)), expense: id => form('expense', get('expenses', +id)),
   'edit-customer': id => form('customer', get('customers', +id)),
   convert: id => { const e = get('enquiries', +id); form('customer', null, { name: e.name, phone: e.phone, instagram: e.instagram, source: e.source, notes: [e.message, e.notes].filter(Boolean).join('\n') }, async c => { put('enquiries', await store.edit('enquiries', e.id, { status: 'client', customer_id: c.id, follow_up_on: null })); location.hash = `customers/${c.id}`; }); },
-  repeat: id => { const j = get('jobs', +id); let due_on = null; if (j.due_on) { const d = date(j.due_on), n = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + 1); d.setDate(Math.min(n, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); due_on = ymd(d); } form('job', null, { customer_id: j.customer_id, title: j.title, kind: j.kind, amount: j.amount, due_on }); },
+  repeat: id => { const j = get('jobs', +id); let due_on = null; if (j.due_on) { const d = date(j.due_on), n = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + 1); d.setDate(Math.min(n, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); due_on = ymd(d); } form('job', null, { customer_id: j.customer_id, title: j.title, kind: j.kind, amount: j.amount, total: j.total, due_on }); },
   async talked(id, el) {
     el.disabled = true;
     try { put('enquiries', await store.edit('enquiries', +id, { status: 'contacted', follow_up_on: day(2) })); sheet.close(); draw(); toast('Follow-up 2 din baad ka laga diya'); }
     catch (e) { if (e instanceof LoginNeeded) return login('Dobara login karo.'); sheet.querySelector('.err').textContent = e instanceof TypeError ? 'Internet nahi chal raha. Save nahi hua.' : e.message; el.disabled = false; }
   },
+  step: (id, el) => progress(+id, el, j => ({ done: j.done + 1, ...(j.status === 'todo' && { status: 'doing' }) })),
+  finish: (id, el) => progress(+id, el, () => ({ status: 'done' })),
   close: () => sheet.close(), reload: load, logout: () => { store.logout(); login(); }, download,
   async delete(_, el) {
     if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = 'Pakka hatao?'; return; }
@@ -282,16 +312,18 @@ document.addEventListener('click', e => {
   if (k.startsWith('new-')) form(k.slice(4), null, el.dataset.customer ? { customer_id: +el.dataset.customer } : {});
   else ACT[k](el.dataset.id, el);
 });
-document.addEventListener('input', e => { if (e.target.matches('.find')) { find = e.target.value; $('#found').innerHTML = found(); } });
+document.addEventListener('input', e => { if (e.target.matches('.find')) { find = e.target.value; $('#found').innerHTML = found(); } if (e.target.closest('.prices')) $('.prices footer .btn').disabled = false; });
+// New work: suggest the number of parts for the chosen service
+document.addEventListener('change', e => { if (e.target.name === 'kind' && open?.kind === 'job' && !open.rec) sheet.querySelector('[name=total]').value = e.target.value === 'website' ? 5 : 1; });
 document.addEventListener('submit', async e => {
   e.preventDefault();
   if (e.target.matches('.login')) {
     const d = new FormData(e.target), b = e.target.querySelector('button'); b.disabled = true; b.textContent = 'Khul raha hai…';
     try { await store.login(d.get('email').trim(), d.get('password')); await load(); }
     catch (x) { e.target.querySelector('.err').textContent = x instanceof TypeError ? 'Internet nahi chal raha.' : x.message; b.disabled = false; b.textContent = 'Login karo'; }
-  } else save(e.target);
+  } else if (e.target.matches('.prices')) savePrices(e.target); else save(e.target);
 });
 addEventListener('hashchange', () => { draw(); scrollTo(0, 0); });
 // Coming back from WhatsApp: pick up new enquiries, but never under an open form
-document.addEventListener('visibilitychange', () => { if (!document.hidden && db && !DEMO && !sheet.open) load(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && db && !DEMO && !sheet.open && !$('.prices footer .btn:enabled')) load(); });
 store.signedIn() ? load() : login();
