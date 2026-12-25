@@ -4,7 +4,7 @@ const PAGE = 1000, KEY = 'gp-admin';
 
 export class LoginNeeded extends Error {}
 
-export const priceList = () => fetch('/admin/prices.json').then(r => r.json());
+export const priceList = () => fetch('/admin/prices.json', { cache: 'no-store' }).then(r => r.json());
 
 export function live(url, key) {
   let s = null, renewing = null;
