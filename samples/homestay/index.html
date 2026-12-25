@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kuhudi Hill Stay — sample homestay website</title>
+<meta name="description" content="Sample website for a homestay or small hotel: rooms with prices, a stay calculator and direct booking on WhatsApp. Demo by Devansh — Your Growth Partner." />
+<meta name="theme-color" content="#12343a" />
+<link rel="icon" href="../../assets/img/logo-512.png" />
+<link rel="stylesheet" href="../_shared/lite.css" />
+<style>
+@font-face { font-family: "Fraunces"; font-weight: 600; src: url("../_shared/fonts/fraunces-600.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Sans"; font-weight: 400; src: url("../_shared/fonts/dmsans-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Sans"; font-weight: 700; src: url("../_shared/fonts/dmsans-700.woff2") format("woff2"); font-display: swap; }
+:root { --deep: #12343a; --pine: #1d4a4c; --fog: #e6f0ee; --sun: #ffb433; --ink: #10282c; --muted: #4c666a; --line: #c8dad7; }
+body { font-family: "DM Sans", system-ui, sans-serif; background: #fff; color: var(--ink); font-size: 16px; }
+h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 600; line-height: 1.06; letter-spacing: -.015em; }
+h2 { font-size: clamp(30px, 5vw, 46px); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 12px; font-weight: 700; background: var(--sun); color: var(--ink); }
+.btn:hover { background: #ffc559; }
+
+/* hero: one drawn valley at dawn, full bleed */
+.hero { position: relative; height: min(820px, calc(100svh - 50px)); min-height: 600px; overflow: hidden; background: #f7a65a; color: #fff; }
+.hero .scene, .hero .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding-top: 18px; padding-bottom: 18px; color: var(--deep); }
+.bar b { font: 600 23px/1 "Fraunces", Georgia, serif; }
+.bar a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--deep); color: #fff; font-weight: 700; font-size: 15px; }
+.say { position: absolute; z-index: 2; left: 0; right: 0; top: clamp(92px, 13vh, 130px); color: var(--ink); }
+.say h1 { font-size: clamp(44px, 7vw, 84px); max-width: 10ch; }
+.say .btn { background: var(--deep); color: #fff; } .say .btn:hover { background: var(--pine); }
+.say p { margin: 14px 0 22px; max-width: 42ch; font-size: 17px; font-weight: 700; }
+.mist { animation: drift 26s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translateX(-60px); } to { transform: translateX(60px); } }
+
+.rooms { padding: 72px 0; }
+.rgrid { margin-top: 30px; display: grid; gap: 30px 24px; }
+.room .pic { aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; position: relative; }
+.room svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.room h3 { font-size: 25px; margin-top: 16px; }
+.room p { color: var(--muted); margin-top: 6px; }
+.room .pr { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.room .pr span b { font-size: 21px; }
+.room button { min-height: 44px; padding: 0 18px; border-radius: 10px; border: 2px solid var(--deep); font-weight: 700; }
+.room button:hover { background: var(--deep); color: #fff; }
+
+.book { background: var(--deep); color: #fff; padding: 72px 0; scroll-margin-top: 0; }
+.bgrid { display: grid; gap: 34px; }
+.book .lead { color: #b9d2cf; margin-top: 14px; max-width: 44ch; }
+.calc { background: #fff; color: var(--ink); border-radius: 18px; padding: 22px; }
+.calc label, .calc .lab { display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+.calc select, .calc input[type=date] { width: 100%; min-height: 50px; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 12px; background: #fff; font-size: 16px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+.num { display: flex; align-items: center; justify-content: space-between; border: 1.5px solid var(--line); border-radius: 10px; min-height: 50px; }
+.num button { width: 46px; height: 47px; font-size: 22px; font-weight: 700; }
+.meal { display: flex !important; align-items: center; gap: 10px; margin: 18px 0 0 !important; min-height: 44px; }
+.meal input { width: 22px; height: 22px; accent-color: var(--pine); }
+.sum { display: flex; align-items: baseline; justify-content: space-between; border-top: 1.5px solid var(--line); margin: 14px 0 16px; padding-top: 16px; }
+.sum b { font: 600 34px/1 "Fraunces", Georgia, serif; }
+.calc .btn { width: 100%; text-align: center; background: #25d366; color: #06280f; }
+
+.near { padding: 72px 0; background: var(--fog); }
+.near ul { list-style: none; margin-top: 24px; }
+.near li { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 18px 0; border-top: 1.5px solid var(--line); }
+.near li b { font: 600 22px/1.2 "Fraunces", Georgia, serif; }
+.near li span { font-weight: 700; } .near li p { grid-column: 1 / -1; color: var(--muted); }
+footer { padding: 30px 0 100px; font-size: 14px; color: var(--muted); } footer a { text-decoration: underline; }
+@media (min-width: 760px) {
+  .rgrid { grid-template-columns: repeat(3, 1fr); } .bgrid { grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
+  .near li { grid-template-columns: 1fr 1.4fr 110px; align-items: baseline; } .near li p { grid-column: 2; grid-row: 1; } .near li span { grid-column: 3; text-align: right; }
+}
+@media (prefers-reduced-motion: reduce) { .mist { animation: none; } }
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>SAMPLE</b>Demo website by <a href="../">Devansh — Your Growth Partner</a> · Kuhudi is not a real homestay · <a class="wa" href="#">Get a website like this</a></div>
+
+<header class="hero">
+  <div class="scene" data-scene="dawn" data-w="1440" data-h="820" role="img" aria-label="Drawing of a cottage above a misty valley at sunrise"></div>
+  <div class="wrap bar"><b>Kuhudi Hill Stay</b><a href="#book">Check price</a></div>
+  <div class="say"><div class="wrap"><h1>Wake up above the mist</h1><p>Three quiet stays on a coffee hillside, with home-cooked food and a sunrise you can watch from bed.</p><a class="btn" href="#rooms">See the rooms</a></div></div>
+</header>
+
+<main>
+  <section class="rooms" id="rooms"><div class="wrap"><h2>Pick your view</h2><div class="rgrid"></div></div></section>
+
+  <section class="book" id="book"><div class="wrap bgrid">
+    <div><h2>Book directly with the family</h2><p class="lead">See your total here and send it to us on WhatsApp. We reply with availability, and you pay only after we confirm.</p></div>
+    <form class="calc">
+      <label for="room">Room</label><select id="room"></select>
+      <div style="margin-top:16px"><label for="date">Check-in</label><input type="date" id="date" /></div>
+      <div class="two"><div><span class="lab">Nights</span><div class="num"><button type="button" data-n="nights" data-d="-1" aria-label="Fewer nights">−</button><b id="nights" aria-live="polite">2</b><button type="button" data-n="nights" data-d="1" aria-label="More nights">+</button></div></div>
+        <div><span class="lab">Guests</span><div class="num"><button type="button" data-n="guests" data-d="-1" aria-label="Fewer guests">−</button><b id="guests" aria-live="polite">2</b><button type="button" data-n="guests" data-d="1" aria-label="More guests">+</button></div></div></div>
+      <label class="meal"><input type="checkbox" id="meal" checked />Add dinner, ₹250 per guest per night</label>
+      <div class="sum"><span>Total</span><b id="total" aria-live="polite"></b></div>
+      <a class="btn" id="send" target="_blank" rel="noopener" href="#">Send this on WhatsApp</a>
+    </form>
+  </div></section>
+
+  <section class="near"><div class="wrap"><h2>What's close by</h2><ul>
+    <li><b>Sunrise point</b><span>20 min</span><p>We leave at 5 am with a flask of coffee.</p></li>
+    <li><b>Coffee walk</b><span>On the farm</span><p>See the cherries picked, dried and roasted.</p></li>
+    <li><b>Waterfall</b><span>45 min</span><p>An easy trail. Carry a change of clothes.</p></li>
+    <li><b>Weekly village market</b><span>15 min</span><p>Millets, honey and handmade brass.</p></li>
+  </ul></div></section>
+</main>
+<footer><div class="wrap">This is a sample. The homestay, rooms and prices are fictional. <a href="../">See other samples</a></div></footer>
+
+<script type="module">
+import { $, $$, waLinks, inr } from '../_shared/lite.js';
+const msg = waLinks('homestay', 'Kuhudi Hill Stay');
+
+// the same valley, drawn at three times of day
+const SKY = {
+  dawn:  { top: '#f58f4e', bot: '#ffdf9a', sun: '#fff3c9', hills: ['#e9a377', '#b98579', '#6f7377', '#2f5b60', '#12343a'], mist: '#ffe9cf', lit: '#ffd469' },
+  noon:  { top: '#6fbfd6', bot: '#d9f1ea', sun: '#ffffff', hills: ['#a6d2cf', '#78b5a6', '#4b957c', '#2a7258', '#17503f'], mist: '#ffffff', lit: '#fff2c2' },
+  night: { top: '#0b1636', bot: '#3d4f86', sun: '#f4f1dc', hills: ['#35457a', '#283765', '#1d2a50', '#131e3c', '#0b142b'], mist: '#8fa3d8', lit: '#ffc04a' },
+};
+let uid = 0;
+function scene(kind, W, H, base = .43, step = .105) {
+  const hx = .735;
+  const s = SKY[kind], id = 's' + uid++, r = n => Math.abs(Math.sin(n * 127.1) * 43758.5) % 1;
+  const y = (i, x) => H * (base + i * step) + Math.sin(x / W * (4 + i * 1.3) + i * 2.1) * H * .055 + Math.sin(x / W * (11 + i * 3) + i) * H * .02;
+  let o = `<defs><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${s.top}"/><stop offset=".62" stop-color="${s.bot}"/></linearGradient><linearGradient id="${id}m" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${s.mist}" stop-opacity="0"/><stop offset=".55" stop-color="${s.mist}" stop-opacity=".62"/><stop offset="1" stop-color="${s.mist}" stop-opacity="0"/></linearGradient><radialGradient id="${id}g"><stop stop-color="${s.sun}" stop-opacity=".85"/><stop offset="1" stop-color="${s.sun}" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#${id}a)"/>`;
+  if (kind === 'night') for (let i = 0; i < 70; i++) o += `<circle cx="${r(i) * W}" cy="${r(i + 99) * H * .45}" r="${.8 + r(i + 7) * 1.6}" fill="#fff" opacity="${.4 + r(i + 3) * .6}"/>`;
+  const R = H * .065, sx = W * .6, sy = H * (kind === 'dawn' ? base - .06 : .2);
+  o += `<circle cx="${sx}" cy="${sy}" r="${R * 4.5}" fill="url(#${id}g)" opacity="${kind === 'night' ? .35 : 1}"/><circle cx="${sx}" cy="${sy}" r="${R}" fill="${s.sun}"/>`;
+  s.hills.forEach((c, i) => {
+    let d = `M0 ${H}`; for (let x = 0; x <= W; x += W / 60) d += `L${x.toFixed(1)} ${y(i, x).toFixed(1)}`;
+    if (i >= 3) for (let k = 0; k < 26; k++) { // pines along the ridge
+      const x = r(k + i * 40) * W, h = H * (.035 + r(k + 5) * .045) * (i === 4 ? 1.35 : 1), b = y(i, x) + 4; if (i === 4 && Math.abs(x / W - hx) < Math.min(.11, H * .16 / W)) continue;
+      o += `<path fill="${c}" d="M${x} ${b - h}l${h * .2} ${h * .42}h${-h * .09}l${h * .17} ${h * .6}h${-h * .56}l${h * .17} ${-h * .6}h${-h * .09}z"/>`;
+    }
+    o += `<path fill="${c}" d="${d}L${W} ${H}z"/>`;
+    if (i < 4) o += `<rect class="mist" x="-80" y="${H * (base + .04 + i * step)}" width="${W + 160}" height="${H * .13}" fill="url(#${id}m)"/>`;
+    if (i === 3) { const x = W * hx, u = Math.min(H * .0125, W * .0125), b = y(4, x) + u * 1.5; // the cottage
+      o += `<g transform="translate(${x} ${b}) scale(${u})">${kind === 'night' ? `<path fill="#f0d9a8" d="M0-13L13 3H-13z"/><path fill="#d9b877" d="M0-13L13 3H6z"/><path fill="${s.lit}" d="M0-8L4.5 3h-9z"/><path fill="#ff8a2b" d="M-19 3q-2-4 1-7q4 3 2 7z"/>` : `<path fill="#6d3b24" d="M-9-9h18V1H-9z"/><path fill="#b4552d" d="M-12-8.4L-7.6-15H7.6L12-8.4z"/><path fill="#8c4022" d="M4-18h2.4v4H4z"/><path fill="${s.lit}" d="M-6.5-6.5h4v4h-4zM2.5-6.5h4v4h-4z"/><path fill="#3d2013" d="M-1.5-6h3v7h-3z"/>`}</g>`; }
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${o}</svg>`;
+}
+const hero = $('[data-scene]'); const tall = innerWidth < 760;
+hero.innerHTML = tall ? scene('dawn', 440, 820, .58, .085) : scene('dawn', 1440, 820, .46, .1);
+
+const ROOMS = [
+  ['dawn', 'Sunrise room', 'Queen bed facing east, private balcony, attached bath with hot water.', 2200],
+  ['noon', 'Coffee cottage', 'A cottage inside the plantation with two beds, good for families.', 3400],
+  ['night', 'Star tent', 'A proper bed in a canvas tent, with a bonfire and shared bath.', 1600],
+];
+$('.rgrid').innerHTML = ROOMS.map(([k, n, p, pr], i) => `<article class="room"><div class="pic">${scene(k, 560, 420)}</div><h3>${n}</h3><p>${p}</p><div class="pr"><span><b>${inr(pr)}</b> a night</span><button type="button" data-room="${i}">Choose</button></div></article>`).join('');
+
+const room = $('#room'); room.innerHTML = ROOMS.map(([, n, , p], i) => `<option value="${i}">${n}, ${inr(p)}</option>`).join('');
+const st = { nights: 2, guests: 2 }, date = $('#date'), p2 = n => String(n).padStart(2, '0'), iso = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+const d0 = new Date(); date.min = iso(d0); d0.setDate(d0.getDate() + 7); date.value = iso(d0);
+function calc() {
+  const [, n, , p] = ROOMS[room.value], meal = $('#meal').checked, t = st.nights * (p + (meal ? 250 * st.guests : 0));
+  $('#nights').textContent = st.nights; $('#guests').textContent = st.guests; $('#total').textContent = inr(t);
+  $('#send').href = msg(`I tried a booking: ${n}, ${date.value || 'date open'}, ${st.nights} night(s), ${st.guests} guest(s)${meal ? ', with dinner' : ''}, total ${inr(t)}.`);
+}
+$$('[data-n]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.n; st[k] = Math.min(k === 'guests' ? 4 : 14, Math.max(1, st[k] + +b.dataset.d)); calc(); }));
+$$('[data-room]').forEach(b => b.addEventListener('click', () => { room.value = b.dataset.room; calc(); $('#book').scrollIntoView({ behavior: 'smooth' }); }));
+$('.calc').addEventListener('input', calc); $('.calc').addEventListener('submit', e => e.preventDefault()); calc();
+</script>
+</body>
+</html>
