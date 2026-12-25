@@ -214,7 +214,7 @@ function login(msg = '') {
 }
 async function load() {
   try { [db, groups] = await Promise.all([store.load(), groups.length ? groups : priceList()]); draw(); }
-  catch (e) { if (e instanceof LoginNeeded) login(e.message); else if (db) toast('Naya data nahi aaya. Internet dekho.', true); else { app.innerHTML = h`<div class="login"><h1>Data nahi khula</h1><p>Internet check karo aur dobara koshish karo.</p><button class="btn main-btn" data-do="reload">Dobara kholo</button></div>`; } }
+  catch (e) { console.error(e); if (e instanceof LoginNeeded) login(e.message); else if (db) toast('Naya data nahi aaya. Internet dekho.', true); else { app.innerHTML = h`<div class="login"><h1>Data nahi khula</h1><p>Internet check karo aur dobara koshish karo.</p><button class="btn main-btn" data-do="reload">Dobara kholo</button></div>`; } }
 }
 
 /* ---------- forms ---------- */
