@@ -7,3 +7,10 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+/admin/*
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex, nofollow
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src https://sltivjncmxynrqdgkpfm.supabase.co; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+/supabase/*
+  X-Robots-Tag: noindex

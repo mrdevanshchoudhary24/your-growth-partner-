@@ -9,3 +9,4 @@ Live: https://devanshyourgrowthpartner.online (Cloudflare Pages)
 - `_headers`: caching, and noindex for single samples (they are fictional businesses).
 - The before/after clips are loaded from devanshyourgrowthpartner.pages.dev. Do not delete that Cloudflare project until they are copied here.
 - Cloudflare settings: no build command, output folder `/`.
+- Admin page: `/admin/` (files in `admin/`). Needs the owner's login; `/admin/?demo` shows made-up data and saves nothing. Its tables and access rules are in `supabase/2026-12-25-admin.sql`: only users listed in the `admins` table can read or change anything. The rate messages on its Tools tab copy the price list, so change them together with `tools/build.py`.
