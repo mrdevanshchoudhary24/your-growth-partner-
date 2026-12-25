@@ -1,0 +1,14 @@
+/* A phone drawn to real proportions (screen 390 x 844). Size it by setting a width on .ph; everything inside scales. */
+.ph { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 430 / 884; }
+.ph-b { position: absolute; inset: 0; border-radius: 16.6cqw; background: linear-gradient(100deg, #6f6b63 0%, #d9d5cb 3%, #9b968b 7%, #7d786e 50%, #9b968b 93%, #e4e0d6 97%, #6f6b63 100%); box-shadow: 0 7cqw 14cqw -4cqw rgba(10,14,8,.55), 0 1.5cqw 3cqw rgba(10,14,8,.28); }
+.ph-b::before { content: ""; position: absolute; inset: 1.15cqw; border-radius: 15.5cqw; background: #050505; box-shadow: inset 0 0 0 .35cqw #2b2a28; }
+.ph-k { position: absolute; width: 1.1cqw; background: linear-gradient(90deg, #5e5a53, #bdb8ac 60%, #77736a); border-radius: .5cqw 0 0 .5cqw; left: -.8cqw; } .ph-k:nth-of-type(1) { top: 18.5%; height: 3.6%; } .ph-k:nth-of-type(2) { top: 25%; height: 7%; } .ph-k:nth-of-type(3) { top: 33.6%; height: 7%; } .ph-k:nth-of-type(4) { left: auto; right: -.8cqw; top: 28.5%; height: 11%; border-radius: 0 .5cqw .5cqw 0; transform: scaleX(-1); }
+.ph-s { position: absolute; inset: 4.65cqw; border-radius: 12.4cqw; overflow: hidden; background: var(--top, #000); color: #fff; clip-path: inset(0 round 12.4cqw); }
+.ph-s.lt { color: #111; }
+.ph-t { position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 12.56cqw; display: flex; align-items: center; justify-content: space-between; padding: 1.2cqw 7cqw 0 11cqw; pointer-events: none; } .ph-t b { font: 700 3.9cqw/1 system-ui, -apple-system, sans-serif; } .ph-t svg { width: 17.5cqw; height: auto; }
+.ph-t::after { content: ""; position: absolute; left: 50%; top: 2.7cqw; width: 28.6cqw; height: 8.2cqw; margin-left: -14.3cqw; border-radius: 5cqw; background: radial-gradient(circle at 84% 50%, #1c2740 0 1.1cqw, #0b0d14 1.2cqw 1.9cqw, #000 2cqw); }
+.ph-s::after { content: ""; position: absolute; z-index: 4; left: 50%; bottom: 1.8cqw; width: 32cqw; height: 1.15cqw; margin-left: -16cqw; border-radius: 1cqw; background: #fff; mix-blend-mode: difference; opacity: .85; pointer-events: none; }
+.ph-v { position: absolute; left: 0; right: 0; top: 12.56cqw; bottom: 0; overflow: hidden; }
+.ph .ph-v img { display: block; width: 100%; height: 100%; max-width: none; border: 0; border-radius: 0; aspect-ratio: auto; object-fit: cover; object-position: top; margin: 0; }
+.ph .ph-v iframe { position: absolute; left: 0; top: 0; width: 390px; height: 790px; max-width: none; border: 0; transform-origin: 0 0; background: #fff; }
+.ph .ph-v video, .ph.reel .ph-v img { position: absolute; left: 0; top: 0; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 0; background: #000; object-fit: cover; }

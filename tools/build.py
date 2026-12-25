@@ -39,6 +39,7 @@ def page(path, title, desc, body, cur='', schema=(), index=True):
 <meta name="theme-color" content="#1e261b">
 <link rel="icon" href="/assets/img/logo-512.png">
 <link rel="preload" href="/assets/fonts/dmserif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{ver('phone.css')}">
 <link rel="stylesheet" href="{ver('site.css')}">
 {ld}
 </head>
@@ -91,12 +92,17 @@ def service(name, desc, path, offers):
              'offers': [{'@type': 'Offer', 'name': n, 'priceSpecification': {'@type': 'PriceSpecification', 'minPrice': lo, 'maxPrice': hi, 'priceCurrency': 'INR'}} for n, lo, hi in offers]},
             {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': name, 'item': SITE + path}]}]
 
-thumb = lambda i, alt='', lazy=True: f'<img src="/assets/samples/thumbs/{i}.webp" alt="{alt}" width="420" height="747"{" loading=lazy" if lazy else ""}>'
+TOPS = json.loads((ROOT / 'tools/screens.json').read_text())  # colour behind the phone's clock for each sample
+CLOCK = '<div class="ph-t" aria-hidden="true"><b>9:41</b><svg viewBox="0 0 78 14" fill="currentColor"><rect x="0" y="9" width="3.4" height="5" rx="1"/><rect x="5" y="6.4" width="3.4" height="7.6" rx="1"/><rect x="10" y="3.4" width="3.4" height="10.6" rx="1"/><rect x="15" y="0" width="3.4" height="14" rx="1"/><path d="M34 2.6c3.300 0 6.300 1.300 8.500 3.400l1.500-1.600A14.500 14.500 0 0034 .4c-3.900 0-7.400 1.500-10 4l1.500 1.600A12.300 12.300 0 0134 2.600zm0 4.400c2.100 0 4 .8 5.400 2.100l1.500-1.600A10 10 0 0034 4.800a10 10 0 00-6.900 2.700l1.500 1.600A7.800 7.800 0 0134 7zm0 4.200c-.9 0-1.700.3-2.300.9L34 14l2.300-1.900c-.6-.6-1.400-.9-2.300-.9z"/><rect x="50.600" y=".6" width="23" height="12.800" rx="3.800" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.200"/><rect x="52.400" y="2.400" width="19.400" height="9.200" rx="2.300"/><path d="M75.200 4.800v4.400c.9-.4 1.500-1.200 1.500-2.200s-.6-1.800-1.500-2.200z" opacity=".5"/></svg></div>'
+KEYS = '<i class="ph-k"></i>' * 4
+def phone(inner, top='#000', light=False, cls=''): return f'<div class="ph{cls}"><div class="ph-b">{KEYS}</div><div class="ph-s{" lt" if light else ""}" style="--top:{top}">{CLOCK}<div class="ph-v">{inner}</div></div></div>'
+def site_phone(i, alt='', lazy=True): return phone(f'<img src="/assets/samples/screens/{i}.webp" alt="{alt}" width="585" height="1185"{" loading=lazy" if lazy else ""}>', *TOPS[i])
+def reel_phone(f, alt): return phone(f'<img src="/assets/media/{f}.jpg" alt="{alt}" width="540" height="960">', cls=' reel')
 SITES = [('school', 'School', 'Admissions, fees and bus routes'), ('coaching', 'Coaching', 'Courses, scholarship and demo class'), ('general-store', 'Shop', 'Cart and orders on WhatsApp'), ('electronics', 'Showroom', 'Products and EMI calculator'), ('homestay', 'Homestay', 'Rooms, live price and booking'), ('company', 'Office', 'Services and consultation booking'), ('filter-coffee', 'Café', '3D scroll story and menu'), ('gym', 'Gym', '3D design and free trial')]
-def sites(ids): return '<div class="sites">' + ''.join(f'<a class="site" href="/samples/{i}/">{thumb(i, n + " sample website on a phone")}<h3>{n}</h3><p>{p}</p></a>' for i, n, p in SITES if i in ids) + '</div>'
-def video(f, title, text): return f'<div><video controls playsinline preload="none" src="/assets/media/{f}.mp4" poster="/assets/media/{f}.jpg" aria-label="{title}"></video><h3>{title}</h3><p>{text}</p></div>'
+def sites(ids): return '<div class="sites">' + ''.join(f'<a class="site" href="/samples/{i}/" data-open="{i}" data-name="{n}">{site_phone(i, n + " sample website on a phone")}<h3>{n}</h3><p>{p}</p></a>' for i, n, p in SITES if i in ids) + '</div>'
+def video(f, title, text): return '<div>' + phone(f'<video controls playsinline preload="none" src="/assets/media/{f}.mp4" poster="/assets/media/{f}.jpg" aria-label="{title}"></video>', cls=' reel') + f'<h3>{title}</h3><p>{text}</p></div>'
 VIDS = f'''<div class="vids">
-  <div><video id="ba" controls playsinline preload="none" src="{OLD}edit-after.mp4" poster="{OLD}edit-after.jpg" aria-label="Talking video, before and after editing"></video>
+  <div>{phone(f'<video id="ba" controls playsinline preload="none" src="{OLD}edit-after.mp4" poster="{OLD}edit-after.jpg" aria-label="Talking video, before and after editing"></video>', cls=' reel')}
     <div class="seg" role="group" aria-label="Compare the edit">''' + ''.join(f'<button type="button" aria-pressed="{p}" data-src="{OLD}edit-{k}.mp4" data-poster="{OLD}edit-{k}.jpg">{k.title()}</button>' for k, p in [('before', 'false'), ('after', 'true')]) + f'''</div>
     <h3>Talking video edit</h3><p>Shot on a phone, then given bold captions, a new frame and drawings.</p></div>
   {video('reel-what', 'Service reel', 'Everything a business offers, in 33 seconds.')}
@@ -115,8 +121,8 @@ home = f'''<section class="hero olive"><div class="wrap">
     <p class="sub">I design your website, edit your reels and run your social media and ads, so customers find you and message you on WhatsApp.</p>
     <div class="acts">{btn('Message me on WhatsApp', 'I saw your website. I want to grow my business.')}<a class="btn line" href="#services">See prices</a></div></div>
   <div class="try">
-    <div class="pick"><p>Pick a business, try its website</p><div>{''.join(f'<button type="button" data-id="{i}" aria-pressed="{"true" if k == 0 else "false"}">{n}</button>' for k, (i, n, _) in enumerate(SITES[:6]))}</div></div>
-    <div class="phone">{thumb('school', 'School sample website on a phone', False)}<a class="tap" href="/samples/school/">Tap to use it</a></div>
+    <div class="pick"><p>Pick a business, try its website</p><div>{''.join(f'<button type="button" data-id="{i}" data-top="{TOPS[i][0]}" data-light="{int(TOPS[i][1])}" aria-pressed="{"true" if k == 0 else "false"}">{n}</button>' for k, (i, n, _) in enumerate(SITES[:6]))}</div></div>
+    <div class="stage">{site_phone('school', 'School sample website on a phone', False)}<a class="tap" href="/samples/school/">Use this website</a></div>
   </div>
 </div></section>
 
@@ -142,7 +148,7 @@ home = f'''<section class="hero olive"><div class="wrap">
 </div></section>
 
 <section class="band" id="websites"><div class="wrap">
-  <h2>Open one and use it like a customer</h2><p class="sub">Add to cart, check a fee, book a slot. I designed these to show what is possible, so the businesses in them are fictional.</p>
+  <h2>Open one and use it like a customer</h2><p class="sub">Tap a phone and the website runs inside it. Add to cart, check a fee, book a slot. I designed these to show what is possible, so the businesses in them are fictional.</p>
   {sites([s[0] for s in SITES])}
   <a class="btn line" href="/samples/">See all 13 samples</a>
 </div></section>
@@ -170,13 +176,13 @@ q, qs = faq([
   ('What do you need from me to start?', 'Your logo, 8 to 15 photos, your services and prices, address and timings, WhatsApp number and social links.'),
   ('Can I get changes after delivery?', 'One round of corrections is included. Send them all together and they are done the same day. Later changes are charged separately.'),
   ('Do you give refunds?', 'No, there is no refund on website work. That is why we agree on the plan and content before I start.')])
-body = top('Website design', 'Website design for businesses that want enquiries', 'Your customers open your site on a phone, see your prices and photos, and message you on WhatsApp. Landing pages are live in 5 to 7 days.', 'I want a website for my business.', thumb('coaching', 'Coaching institute sample website', False) + thumb('electronics', 'Showroom sample website', False)) + f'''
+body = top('Website design', 'Website design for businesses that want enquiries', 'Your customers open your site on a phone, see your prices and photos, and message you on WhatsApp. Landing pages are live in 5 to 7 days.', 'I want a website for my business.', site_phone('coaching', 'Coaching institute sample website', False) + site_phone('electronics', 'Showroom sample website', False)) + f'''
 <section class="band" id="prices"><div class="wrap"><h2>Three sizes of website</h2><p class="sub">One-time prices. The domain is bought in your name.</p>
 {plans([('Landing page', '₹8,000–12,000', 'Live in 5 to 7 days', ['One page with your services and products', 'Reviews and photo gallery', 'WhatsApp button and Google Map', 'Links to your social accounts'], ['admin panel, extra pages']),
  ('Business website', '₹15,000–25,000', 'Live in 10 to 14 days', ['4 to 6 pages', 'Enquiry form', 'Admin panel with visitors, where they came from, and enquiries', 'Basic SEO'], ['editing it yourself, online payments']),
  ('Complete system', '₹30,000–35,000', 'Live in 3 to 4 weeks', ['Everything in the business website', 'Change products, prices, photos and offers yourself', 'Lead register with Excel export', 'Alert for every new enquiry', 'Booking or Razorpay payments', 'Hindi and English', '3 months of support'], ['full online store, payment gateway fees'])], 'websites')}
 </div></section>
-<section class="band gold"><div class="wrap"><h2>Try the ones I have designed</h2><p class="sub" style="color:inherit">Fictional businesses, working websites.</p>{sites(['school', 'coaching', 'general-store', 'homestay'])}<a class="btn line" href="/samples/">See all 13 samples</a></div></section>
+<section class="band gold"><div class="wrap"><h2>Try the ones I have designed</h2><p class="sub" style="color:inherit">Tap a phone and use the website inside it. The businesses are fictional.</p>{sites(['school', 'coaching', 'general-store', 'homestay'])}<a class="btn line" href="/samples/">See all 13 samples</a></div></section>
 {q}{enquiry('Website')}'''
 d = 'Website design for shops, schools, coaching institutes, showrooms and offices in India. Landing pages from ₹8,000, live in 5 to 7 days, with WhatsApp and Google Map built in.'
 page('/website-design/', 'Website Design from ₹8,000 | Devansh, Your Growth Partner', d, body, '/website-design/', service('Website design', d, '/website-design/', [('Landing page', 8000, 12000), ('Business website', 15000, 25000), ('Complete system', 30000, 35000)]) + [qs])
@@ -188,7 +194,7 @@ q, qs = faq([
   ('How fast do I get it back?', 'Within 48 hours of getting your clip.'),
   ('Do you write the script?', 'Yes, for ₹200 a reel. Shooting is not part of an editing package.'),
   ('What if I want changes?', 'One round of corrections is included. Send them all together and they are done the same day. After that, each change is charged separately. There is no refund on editing work.')])
-body = top('Video editing', 'Reel and video editing in 48 hours', 'You shoot on your phone. I add the captions, music, graphics and cover, and send back a reel that is ready to post.', 'I want my reels edited.', '<img src="/assets/media/reel-what.jpg" alt="Service reel cover" width="540" height="960"><img src="/assets/media/reel-who.jpg" alt="Brand intro reel cover" width="540" height="960">') + f'''
+body = top('Video editing', 'Reel and video editing in 48 hours', 'You shoot on your phone. I add the captions, music, graphics and cover, and send back a reel that is ready to post.', 'I want my reels edited.', reel_phone('reel-what', 'Service reel cover') + reel_phone('reel-who', 'Brand intro reel cover')) + f'''
 <section class="band dark"><div class="wrap"><h2>See the edit</h2><p class="sub">Switch between before and after on the first one.</p>{VIDS}</div></section>
 <section class="band" id="prices"><div class="wrap"><h2>One reel or a full month</h2><p class="sub">Every reel is 40 to 60 seconds. A single reel is ₹1,100.</p>
 {plans([('Basic', '₹7,500', '8 reels a month', ['Captions and music', 'Basic motion graphics', 'Cover image', '48-hour delivery'], ['script, shooting']),
@@ -206,7 +212,7 @@ q, qs = faq([
   ('Is there a lock-in?', 'No. It runs month to month, with 50% paid in advance.'),
   ('Who shoots the videos?', 'In Starter and Growth, you shoot and I guide you. In Full System, I shoot 3 days a month. On-site shoots are only in Rajasthan.'),
   ('Which platforms do you handle?', 'Instagram, Facebook, Google Business Profile and WhatsApp Business. Full System adds Google ads.')])
-body = top('Social media marketing', 'Social media marketing that ends in a WhatsApp message', 'Reels, posting, your Google profile and ads, planned together and handled every month by one person.', 'I want help with social media and ads.', '<img src="/assets/media/reel-how.jpg" alt="Reel cover made for social media" width="540" height="960"><img src="/assets/media/reel-who.jpg" alt="Brand intro reel cover" width="540" height="960">') + f'''
+body = top('Social media marketing', 'Social media marketing that ends in a WhatsApp message', 'Reels, posting, your Google profile and ads, planned together and handled every month by one person.', 'I want help with social media and ads.', reel_phone('reel-how', 'Reel cover made for social media') + reel_phone('reel-who', 'Brand intro reel cover')) + f'''
 <section class="band" id="prices"><div class="wrap"><h2>Monthly packages</h2><p class="sub">Ad spend is separate. You pay it directly to Meta or Google.</p>
 {plans([('Starter', '₹15,000', 'a month', ['8 reels, edited, captioned and posted', 'Instagram and Facebook profile setup', 'Google Business Profile setup', 'WhatsApp Business setup', 'Monthly report'], ['landing page, ads']),
  ('Growth', '₹35,000', 'a month', ['12 reels, edited, captioned and posted', 'Everything in Starter', 'Meta ads, for budgets up to ₹30,000', 'One landing page', 'Lead form connected to WhatsApp', 'Weekly lead report'], ['full website, Google ads']),

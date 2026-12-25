@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Sample Websites — Devansh, Your Growth Partner</title>
+<link rel="stylesheet" href="../assets/phone.css">
 <link rel="canonical" href="https://devanshyourgrowthpartner.online/samples/">
 <meta name="description" content="Open a sample website made for a business like yours — shop, showroom, school, coaching or company — and use it the way your customers would." />
 <meta name="theme-color" content="#303a2b" />
@@ -54,9 +55,7 @@ header.top.solid { border-color: var(--line); }
 .grid { margin-top: 16px; display: grid; gap: 14px; }
 .card { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 14px; display: grid; grid-template-columns: 132px 1fr; gap: 14px; align-items: start; animation: rise .45s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
-.phone { position: relative; border-radius: 22px; background: #111; padding: 5px; box-shadow: 0 16px 34px rgba(30,38,27,.22); }
-.phone img { width: 100%; aspect-ratio: 9/16; object-fit: cover; object-position: top; border-radius: 18px; background: #222; }
-.phone::before { content: ""; position: absolute; top: 9px; left: 50%; width: 30%; height: 5px; margin-left: -15%; border-radius: 5px; background: #111; z-index: 2; }
+.phone { display: block; }
 .card .type { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
 .card h3 { margin-top: 4px; font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.1; }
 .card .tag3d { display: inline-block; margin-left: 6px; vertical-align: middle; font-family: "Montserrat", sans-serif; font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 6px; background: var(--olive); color: var(--gold-hi); }
@@ -74,7 +73,7 @@ header.top.solid { border-color: var(--line); }
 .mgrid { margin-top: 14px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .mini { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 10px; display: flex; flex-direction: column; gap: 8px; transition: transform .2s, box-shadow .2s; }
 .mini:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(30,38,27,.1); }
-.mini img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: top; border-radius: 14px; }
+.mini .ph { max-width: 190px; margin: 0 auto 6px; }
 .mini b { font-size: 14px; } .mini span { font-size: 12px; color: var(--muted); }
 
 .cta { margin: 56px 0 0; background: var(--olive); color: var(--bone); border-radius: 28px; padding: 26px 20px; }
@@ -133,6 +132,11 @@ const hi = 'Hi Devansh, I saw your sample websites.';
 $$('a.wa').forEach(a => { a.href = wa(`${hi} I want a website for my business.`); a.target = '_blank'; a.rel = 'noopener'; });
 stickyHeader();
 
+// phone frame: same drawing as the main site (assets/phone.css)
+const TOPS = {"clinic": ["#f6fbff", true], "coaching": ["#1b1747", false], "company": ["#ffffff", true], "electronics": ["#060a16", false], "filter-coffee": ["#271a0e", false], "general-store": ["#fff9ef", true], "ghee": ["#f2b33d", true], "grocery": ["#f4f7ea", true], "gym": ["#0a0c09", false], "homestay": ["#f58f4e", true], "mithai": ["#4f1327", false], "salon": ["#fbefe9", true], "school": ["#fbf7ef", true]};
+const CLOCK = '<div class="ph-t" aria-hidden="true"><b>9:41</b><svg viewBox="0 0 78 14" fill="currentColor"><rect x="0" y="9" width="3.4" height="5" rx="1"/><rect x="5" y="6.4" width="3.4" height="7.6" rx="1"/><rect x="10" y="3.4" width="3.4" height="10.6" rx="1"/><rect x="15" y="0" width="3.4" height="14" rx="1"/><path d="M34 2.6c3.300 0 6.300 1.300 8.500 3.400l1.500-1.600A14.500 14.500 0 0034 .4c-3.900 0-7.400 1.500-10 4l1.500 1.600A12.300 12.300 0 0134 2.600zm0 4.400c2.100 0 4 .8 5.400 2.100l1.500-1.600A10 10 0 0034 4.800a10 10 0 00-6.900 2.700l1.500 1.600A7.800 7.800 0 0134 7zm0 4.200c-.9 0-1.700.3-2.300.9L34 14l2.300-1.900c-.6-.6-1.400-.9-2.300-.9z"/><rect x="50.600" y=".6" width="23" height="12.800" rx="3.800" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.200"/><rect x="52.400" y="2.400" width="19.400" height="9.200" rx="2.300"/><path d="M75.200 4.800v4.400c.9-.4 1.500-1.200 1.500-2.200s-.6-1.800-1.500-2.200z" opacity=".5"/></svg></div>';
+const ph = (id, alt) => `<div class="ph"><div class="ph-b">${'<i class="ph-k"></i>'.repeat(4)}</div><div class="ph-s${TOPS[id][1] ? ' lt' : ''}" style="--top:${TOPS[id][0]}">${CLOCK}<div class="ph-v"><img src="../assets/samples/screens/${id}.webp" alt="${alt}" loading="lazy" width="585" height="1185" /></div></div></div>`;
+
 const CATS = {
   shop: ['🛒', 'Shop', 'Websites for shops', 'Customers browse products, add to cart and send the order on WhatsApp.', [
     ['general-store', 'General store · household', 'Gharbaar General Store', ['36 products with search & categories', 'Add to cart, combos, free-delivery meter', 'Order + delivery slot sent on WhatsApp'], 'Add 3 items, open the cart, place the order.', false],
@@ -156,7 +160,7 @@ function show(k, push) {
   $$('button', tabsEl).forEach(b => b.setAttribute('aria-selected', b.dataset.c === k));
   $('.ch').textContent = h; $('.cp').textContent = p;
   $('.grid').innerHTML = list.map(([id, type, name, feats, tryIt, is3d], i) => `<article class="card" style="animation-delay:${i * 80}ms">
-    <a class="phone" href="${id}/" aria-label="Open ${name} sample"><img src="../assets/samples/thumbs/${id}.webp" alt="${name} sample website on a phone" loading="lazy" width="420" height="748" /></a>
+    <a class="phone" href="${id}/" aria-label="Open ${name} sample">${ph(id, `${name} sample website on a phone`)}</a>
     <div><p class="type">${type}</p><h3>${name}${is3d ? '<span class="tag3d">3D</span>' : ''}</h3><ul>${feats.map(f => `<li>${f}</li>`).join('')}</ul><p class="try"><b>Try:</b> ${tryIt}</p></div>
     <div class="ctas"><a class="open" href="${id}/">Open sample ↗</a><a class="want" href="${wa(`${hi} I want a website like the ${name} sample for my business.`)}" target="_blank" rel="noopener">I want this</a></div></article>`).join('');
   if (push) history.replaceState(null, '', '#' + k);
@@ -165,7 +169,7 @@ tabsEl.addEventListener('click', e => { const b = e.target.closest('button'); if
 // ads can link straight to a category: samples/#school, #showroom, ...
 const start = location.hash.slice(1); show(CATS[start] ? start : 'shop');
 
-$('.mgrid').innerHTML = MORE.map(([id, n, t]) => `<a class="mini" href="${id}/"><img src="../assets/samples/thumbs/${id}.webp" alt="${n} sample website" loading="lazy" width="420" height="748" /><span><b>${n}</b><br />${t}</span></a>`).join('');
+$('.mgrid').innerHTML = MORE.map(([id, n, t]) => `<a class="mini" href="${id}/">${ph(id, `${n} sample website on a phone`)}<span><b>${n}</b><br />${t}</span></a>`).join('');
 </script>
 </body>
 </html>

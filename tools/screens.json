@@ -1,0 +1,54 @@
+{
+ "clinic": [
+  "#f6fbff",
+  true
+ ],
+ "coaching": [
+  "#1b1747",
+  false
+ ],
+ "company": [
+  "#ffffff",
+  true
+ ],
+ "electronics": [
+  "#060a16",
+  false
+ ],
+ "filter-coffee": [
+  "#271a0e",
+  false
+ ],
+ "general-store": [
+  "#fff9ef",
+  true
+ ],
+ "ghee": [
+  "#f2b33d",
+  true
+ ],
+ "grocery": [
+  "#f4f7ea",
+  true
+ ],
+ "gym": [
+  "#0a0c09",
+  false
+ ],
+ "homestay": [
+  "#f58f4e",
+  true
+ ],
+ "mithai": [
+  "#4f1327",
+  false
+ ],
+ "salon": [
+  "#fbefe9",
+  true
+ ],
+ "school": [
+  "#fbf7ef",
+  true
+ ]
+}
