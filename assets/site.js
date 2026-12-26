@@ -87,3 +87,10 @@ if (form) form.addEventListener('submit', async e => {
   } catch { say('Your enquiry was not sent. Check your internet and try again, or', 'send it on WhatsApp'); }
   btn.disabled = false; btn.textContent = 'Send enquiry';
 });
+
+/* "Send your requirement": fill the enquiry form's first words */
+document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => {
+  const f = document.getElementById('enquiry'); if (!f) return;
+  f.service.value = a.dataset.pick;
+  if (!f.message.value) f.message.value = a.dataset.msg;
+}));

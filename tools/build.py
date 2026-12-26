@@ -1,5 +1,5 @@
 """Builds the main pages. Edit the text here, then run: python3 tools/build.py
-Writes index.html, website-design/, video-editing/, social-media-marketing/, 404.html, sitemap.xml, robots.txt."""
+Writes index.html, about/, pricing/, website-design/, video-editing/, social-media-marketing/, 404.html, sitemap.xml, robots.txt."""
 import hashlib, json, pathlib, re
 from html import escape
 from urllib.parse import quote
@@ -9,7 +9,8 @@ SITE = 'https://devanshyourgrowthpartner.online'
 DB_URL, DB_KEY = 'https://sltivjncmxynrqdgkpfm.supabase.co', 'sb_publishable_VkI-mWNlMsDJpSQGbLMa7w__6o6MaZA'  # publishable: visitors can only add an enquiry
 OLD = 'https://devanshyourgrowthpartner.pages.dev/assets/media/'  # before/after clips still live only in the first upload
 IG, YT, FB = 'https://www.instagram.com/devansh.yourgrowthpartner/', 'https://www.youtube.com/@DevanshYourGrowthPartner', 'https://www.facebook.com/profile.php?id=61596659611307'
-UPDATED = '2026-12-25'
+LI = 'https://www.linkedin.com/in/devanshchoudhary24/'
+UPDATED = '2026-12-26'
 ver = lambda f: f'/assets/{f}?v=' + hashlib.sha256((ROOT / 'assets' / f).read_bytes()).hexdigest()[:8]
 wa = lambda t: 'https://wa.me/919636396321?text=' + quote('Hi Devansh, ' + t)
 def btn(label, msg, cls='wa'): return f'<a class="btn {cls}" href="{wa(msg)}" target="_blank" rel="noopener"><img src="/assets/logos/whatsapp.svg" alt="" width="23" height="23">{label}</a>'
@@ -18,14 +19,14 @@ BIZ = {'@type': 'ProfessionalService', '@id': SITE + '/#business', 'name': 'Deva
   'logo': SITE + '/assets/img/logo-512.png', 'image': SITE + '/assets/img/share.jpg', 'telephone': '+919636396321', 'priceRange': '₹1,100 to ₹55,000',
   'description': 'Website design, reel and video editing, and social media marketing for businesses across India.',
   'address': {'@type': 'PostalAddress', 'addressLocality': 'Sikar', 'addressRegion': 'Rajasthan', 'addressCountry': 'IN'}, 'areaServed': {'@type': 'Country', 'name': 'India'},
-  'founder': {'@type': 'Person', 'name': 'Devansh', 'image': SITE + '/assets/img/devansh.jpg'}, 'sameAs': [IG, YT, FB],
+  'founder': {'@type': 'Person', '@id': SITE + '/about/#devansh', 'name': 'Devansh Choudhary', 'url': SITE + '/about/', 'image': SITE + '/assets/img/devansh-choudhary.jpg'}, 'sameAs': [IG, YT, FB],
   'knowsAbout': ['Website design', 'Landing pages', 'Reel editing', 'Video editing', 'Social media marketing', 'Meta ads', 'Google ads', 'Google Business Profile']}
 
 def page(path, title, desc, body, cur='', schema=(), index=True):
     url = SITE + path
     graph = [BIZ, {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': title, 'description': desc, 'inLanguage': 'en-IN', 'about': {'@id': SITE + '/#business'}}, *schema]
     ld = f'<link rel="canonical" href="{url}">\n<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>' if index else '<meta name="robots" content="noindex">'
-    nav = ''.join(f'<a class="l" href="{h}"{" aria-current=page" if h == cur else ""}>{t}</a>' for h, t in [('/website-design/', 'Websites'), ('/video-editing/', 'Video editing'), ('/social-media-marketing/', 'Social media'), ('/samples/', 'Samples')])
+    nav = ''.join(f'<a class="l" href="{h}"{" aria-current=page" if h == cur else ""}>{t}</a>' for h, t in [('/website-design/', 'Websites'), ('/video-editing/', 'Video editing'), ('/social-media-marketing/', 'Social media'), ('/samples/', 'Samples'), ('/pricing/', 'Prices'), ('/about/', 'About')])
     html = f'''<!doctype html>
 <html lang="en-IN">
 <head>
@@ -54,8 +55,8 @@ def page(path, title, desc, body, cur='', schema=(), index=True):
 </main>
 <footer><div class="wrap">
   <div><p class="big">Devansh</p><p>Your Growth Partner. Based in Sikar, Rajasthan, working with businesses across India.</p></div>
-  <div><b>Services</b><a href="/website-design/">Website design</a><a href="/video-editing/">Reel and video editing</a><a href="/social-media-marketing/">Social media marketing</a><a href="/samples/">Sample websites</a></div>
-  <div><b>Find me</b><a href="{wa('I saw your website.')}" target="_blank" rel="noopener">WhatsApp 96363 96321</a><a href="{IG}" target="_blank" rel="me noopener">Instagram</a><a href="{YT}" target="_blank" rel="me noopener">YouTube</a><a href="{FB}" target="_blank" rel="me noopener">Facebook</a></div>
+  <div><b>Services</b><a href="/website-design/">Website design</a><a href="/video-editing/">Reel and video editing</a><a href="/social-media-marketing/">Social media marketing</a><a href="/samples/">Sample websites</a><a href="/pricing/">Prices</a><a href="/about/">About Devansh Choudhary</a></div>
+  <div><b>Find me</b><a href="{wa('I saw your website.')}" target="_blank" rel="noopener">WhatsApp 96363 96321</a><a href="{IG}" target="_blank" rel="me noopener">Instagram</a><a href="{YT}" target="_blank" rel="me noopener">YouTube</a><a href="{FB}" target="_blank" rel="me noopener">Facebook</a><a href="{LI}" target="_blank" rel="me noopener">LinkedIn</a></div>
 </div></footer>
 <script src="{ver('site.js')}" defer></script>
 </body>
@@ -85,7 +86,18 @@ def enquiry(pick):
 </div></section>'''
 
 def plans(items, ask):
-    return '<div class="plans">' + ''.join(f'<div class="plan"><h3>{n}</h3><p class="big">{p}</p><p class="per">{per}</p><ul>' + ''.join(f'<li>{x}</li>' for x in yes) + ''.join(f'<li class="no">Not included: {x}</li>' for x in no) + f'</ul><a class="btn line" href="{wa(f"I want to know about {ask}: {n}.")}" target="_blank" rel="noopener">Ask about this</a></div>' for n, p, per, yes, no in items) + '</div>'
+    """Three price cards: who it is for, price, button, then what is in it. tag is the small label on the coloured part."""
+    out = ''
+    for (n, p, per, yes, no), (who, unit, tag) in zip(items, CARD[ask]):
+        lead = ''.join(f'<p class="lead">{x}, plus:</p>' for x in yes if x.startswith('Everything in'))
+        li = ''.join(f'<li>{x}</li>' for x in yes if not x.startswith('Everything in')) + ''.join(f'<li class="no">Not included: {x}</li>' for x in no)
+        was = ''
+        if n in WAS:
+            old, new = WAS[n]
+            assert p == f'₹{new:,}'
+            was = f'<p class="was"><s><span class="sr">Regular price </span>₹{old:,}</s><b>{(old - new) * 100 // old}% off</b></p>'
+        out += f'<div class="plan"><div class="hd"><span class="tag">{tag}</span><h3 class="big">{n}</h3><p class="who">{who}</p>{was}<p class="big amt">{p}</p><p class="per">{unit}</p><a class="btn" href="{wa(f"I want to know about {ask}: {n}.")}" target="_blank" rel="noopener"><img src="/assets/logos/whatsapp.svg" alt="">Ask on WhatsApp</a></div><div class="in">{lead}<ul>{li}</ul></div></div>'
+    return f'<div class="plans">{out}</div>'
 
 def service(name, desc, path, offers):
     return [{'@type': 'Service', 'name': name, 'description': desc, 'url': SITE + path, 'provider': {'@id': SITE + '/#business'}, 'areaServed': {'@type': 'Country', 'name': 'India'},
@@ -109,9 +121,27 @@ VIDS = f'''<div class="vids">
   {video('reel-who', 'Brand intro reel', 'Who the business is and the problem it solves.')}
 </div>'''
 
+SOCIAL = ''.join(f'<a href="{u}" target="_blank" rel="me noopener"><img src="/assets/logos/{i}.svg" alt="">{n}</a>' for u, i, n in [(LI, 'linkedin', 'LinkedIn'), (IG, 'instagram', 'Instagram'), (YT, 'youtube', 'YouTube'), (FB, 'facebook', 'Facebook')])
+# ---------- packages: the service pages and /pricing/ both read these ----------
+CARD = {  # who each package is for, how it is paid, label. Reel savings are against single reels at 1,100 each.
+  'websites': [('For one service or a new business', 'one time', 'Live in 5 to 7 days'), ('For shops, schools and offices', 'one time', 'Live in 10 to 14 days'), ('For selling your products online', 'one time', 'Live in 3 to 4 weeks')],
+  'video editing': [('8 reels a month, two a week', 'a month', 'Save ₹1,300'), ('15 reels a month, one every other day', 'a month', 'Save ₹3,500'), ('30 reels a month, one every day', 'a month', 'Save ₹9,000')],
+  'social media packages': [('For getting your business online', 'a month', '8 reels'), ('For getting leads from ads', 'a month', '12 reels + Meta ads'), ('For handing over all your marketing', 'a month', 'Reels, ads + website')]}
+WEB = [('Landing page', '₹10,000', '', ['One page with your services and products', 'Reviews and photo gallery', 'WhatsApp button and Google Map', 'Links to your social accounts'], ['admin panel, extra pages']),
+  ('Business website', '₹18,000', '', ['Everything in the landing page', '4 to 6 pages', 'Enquiry form your customers fill in', 'Admin panel with every enquiry, your visitors, and where they came from', 'Basic SEO and Google Search Console setup'], ['editing it yourself, online payments']),
+  ('E-commerce store', '₹30,000', '', ['Everything in the business website', 'Products, cart and checkout', 'Online payments and cash on delivery', 'Add products, prices, photos and offers yourself', 'Order list with Excel export', 'Alert for every new order', '3 months of support'], ['payment gateway fees'])]
+WAS = {'Landing page': (14000, 10000), 'Business website': (25000, 18000), 'E-commerce store': (42000, 30000)}  # regular price, founding client price
+OFFER = 'These are founding client prices, for my first clients. After that, the regular price applies.'
+CUSTOM = f'''<div class="custom"><div><h3 class="big">Need something different?</h3><p>Booking, admissions, member login or anything else. Tell me what the website should do, and I will send you a fixed price.</p></div><a class="btn" href="#enquiry-form" data-pick="Website" data-msg="I need a custom website. It should: ">Send your requirement</a></div>'''
+VID = [('Basic', '₹7,500', '8 reels a month', ['Captions and music', 'Basic motion graphics', 'Cover image', '48-hour delivery'], ['script, shooting']),
+  ('Standard', '₹13,000', '15 reels a month', ['Captions and music', 'Basic motion graphics', 'Cover image', '48-hour delivery'], ['script, shooting']),
+  ('Pro', '₹24,000', '30 reels a month', ['Everything in Standard', 'Advanced motion graphics', '2 AI ad videos'], ['script, shooting'])]
+SOC = [('Starter', '₹15,000', 'a month', ['8 reels, edited, captioned and posted', 'Instagram and Facebook profile setup', 'Google Business Profile setup', 'WhatsApp Business setup', 'Monthly report'], ['landing page, ads']),
+  ('Growth', '₹35,000', 'a month', ['12 reels, edited, captioned and posted', 'Everything in Starter', 'Meta ads, for budgets up to ₹30,000', 'One landing page', 'Lead form connected to WhatsApp', 'Weekly lead report'], ['full website, Google ads']),
+  ('Full system', '₹55,000', 'a month', ['16 to 20 reels a month', 'Meta and Google ads', 'Full website, 4 to 6 pages', 'Lead sheet with WhatsApp follow-up', '2 AI ad videos a month', 'I shoot 3 days a month (Rajasthan)', 'Monthly report and strategy call'], [])]
 # ---------- home ----------
 q, qs = faq([
-  ('How long does a website take?', 'A landing page takes 5 to 7 days, a business website 10 to 14 days, and a complete system 3 to 4 weeks. The clock starts when I have your photos, prices and details.'),
+  ('How long does a website take?', 'A landing page takes 5 to 7 days, a business website 10 to 14 days, and an e-commerce store 3 to 4 weeks. The clock starts when I have your photos, prices and details.'),
   ('Do you work with businesses outside Rajasthan?', 'Yes. Websites, editing, social media and ads are all done online, for businesses anywhere in India. On-site shoots are only in Rajasthan. Everyone else gets a shoot guide.'),
   ('Who owns the website, domain and ad account?', 'You do. The domain is registered in your name and the ad account stays yours.'),
   ('Is there a contract?', 'Monthly work has no lock-in. You pay 50% in advance.'),
@@ -119,7 +149,7 @@ q, qs = faq([
 home = f'''<section class="hero olive"><div class="wrap">
   <div><h1>Be the business they find on their phone</h1>
     <p class="sub">I design your website, edit your reels and run your social media and ads, so customers find you and message you on WhatsApp.</p>
-    <div class="acts">{btn('Message me on WhatsApp', 'I saw your website. I want to grow my business.')}<a class="btn line" href="#services">See prices</a></div></div>
+    <div class="acts">{btn('Message me on WhatsApp', 'I saw your website. I want to grow my business.')}<a class="btn line" href="/pricing/">See prices</a></div></div>
   <div class="try">
     <div class="pick"><p>Pick a business, try its website</p><div>{''.join(f'<button type="button" data-id="{i}" data-top="{TOPS[i][0]}" data-light="{int(TOPS[i][1])}" aria-pressed="{"true" if k == 0 else "false"}">{n}</button>' for k, (i, n, _) in enumerate(SITES[:6]))}</div></div>
     <div class="stage">{site_phone('school', 'School sample website on a phone', False)}<a class="tap" href="/samples/school/">Use this website</a></div>
@@ -129,11 +159,12 @@ home = f'''<section class="hero olive"><div class="wrap">
 <section class="band" id="services"><div class="wrap">
   <h2>What I do, and what it costs</h2>
   <div class="svc">
-    <a href="/website-design/"><h3 class="big">Website design</h3><p>A fast site that works on phones, with your prices, map and WhatsApp button.</p><p class="cost">from<b>₹8,000</b>one time</p></a>
+    <a href="/website-design/"><h3 class="big">Website design</h3><p>A fast site that works on phones, with your prices, map and WhatsApp button.</p><p class="cost">from<b>₹10,000</b>one time</p></a>
     <a href="/video-editing/"><h3 class="big">Reel and video editing</h3><p>Send your clip. Get it back in 48 hours with captions, music, graphics and a cover.</p><p class="cost">from<b>₹1,100</b>a reel</p></a>
     <a href="/social-media-marketing/"><h3 class="big">Social media and ads</h3><p>Reels, posting, Google profile and Meta ads, handled every month.</p><p class="cost">from<b>₹15,000</b>a month</p></a>
   </div>
   <p class="also">I also make AI ad videos, set up Google Business Profiles, and build WhatsApp follow-up systems so no enquiry is forgotten.</p>
+  <a class="btn line" href="/pricing/">See all prices</a>
 </div></section>
 
 <section class="band gold"><div class="wrap">
@@ -155,14 +186,11 @@ home = f'''<section class="hero olive"><div class="wrap">
 
 <section class="band dark" id="videos"><div class="wrap"><h2>Now watch the video work</h2><p class="sub">Best with the sound on.</p>{VIDS}</div></section>
 
-<section class="band olive me" id="about"><div class="wrap">
-  <img class="pic" src="/assets/img/devansh.jpg" alt="Devansh, founder of Your Growth Partner" loading="lazy">
-  <div><h2>You talk to me, and I do the work</h2><p class="sub">I'm Devansh. I work from Sikar, Rajasthan, with businesses across India. The person who answers your message is the person who builds your website and edits your video.</p>
-    <div class="social"><a href="{IG}" target="_blank" rel="me noopener"><img src="/assets/logos/instagram.svg" alt="">Instagram</a><a href="{YT}" target="_blank" rel="me noopener"><img src="/assets/logos/youtube.svg" alt="">YouTube</a><a href="{FB}" target="_blank" rel="me noopener"><img src="/assets/logos/facebook.svg" alt="">Facebook</a></div></div>
-</div></section>
+<section class="band olive me intro" id="about"><div class="wrap"><div><h2>I'm Devansh Choudhary</h2><p class="sub">Founder of Devansh — Your Growth Partner, a marketing agency in Sikar, Rajasthan. I help businesses find the right customers through strategy, ads, reels and websites.</p><div class="social">{SOCIAL}</div><a class="btn line" href="/about/">Know more about Devansh Choudhary</a></div>
+  <img class="pic" src="/assets/img/devansh-choudhary.jpg" alt="Devansh Choudhary, founder of Devansh — Your Growth Partner" width="800" height="800" loading="lazy"></div></section>
 {q}
 {enquiry('Not sure yet')}'''
-page('/', 'Devansh | Website Design, Video Editing & Social Media Agency', 'Website design from ₹8,000, reel editing from ₹1,100 and monthly social media marketing for businesses across India. Try 13 sample websites, then message Devansh on WhatsApp.', home, '/',
+page('/', 'Devansh | Website Design, Video Editing & Social Media Agency', 'Website design from ₹10,000, reel editing from ₹1,100 and monthly social media marketing for businesses across India. Try 13 sample websites, then message Devansh on WhatsApp.', home, '/',
      [{'@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/', 'name': 'Devansh | Your Growth Partner', 'publisher': {'@id': SITE + '/#business'}}, qs])
 
 def top(crumb, h1, text, msg, visual):
@@ -170,22 +198,21 @@ def top(crumb, h1, text, msg, visual):
 
 # ---------- website design ----------
 q, qs = faq([
-  ('How much does a website cost?', 'A one-page landing website is ₹8,000 to ₹12,000. A 4 to 6 page business website with an admin panel is ₹15,000 to ₹25,000. A complete system you can edit yourself is ₹30,000 to ₹35,000.'),
+  ('How much does a website cost?', 'A one-page landing website is ₹10,000. A 4 to 6 page business website with an enquiry form and admin panel is ₹18,000. An e-commerce store is ₹30,000. For anything else, send your requirement and I will give you a fixed price.'),
   ('Are there yearly charges?', 'You pay for your own domain every year. Websites with an admin panel also have yearly maintenance of ₹4,000 to ₹5,000.'),
-  ('Can I change prices and photos myself?', 'Yes, with the Complete System. With the other two, you send me the change and I make it for a small charge.'),
+  ('Can I change prices and photos myself?', 'Yes, with the e-commerce store. With the other two, you send me the change and I make it for a small charge.'),
   ('What do you need from me to start?', 'Your logo, 8 to 15 photos, your services and prices, address and timings, WhatsApp number and social links.'),
   ('Can I get changes after delivery?', 'One round of corrections is included. Send them all together and they are done the same day. Later changes are charged separately.'),
   ('Do you give refunds?', 'No, there is no refund on website work. That is why we agree on the plan and content before I start.')])
 body = top('Website design', 'Website design for businesses that want enquiries', 'Your customers open your site on a phone, see your prices and photos, and message you on WhatsApp. Landing pages are live in 5 to 7 days.', 'I want a website for my business.', site_phone('coaching', 'Coaching institute sample website', False) + site_phone('electronics', 'Showroom sample website', False)) + f'''
-<section class="band" id="prices"><div class="wrap"><h2>Three sizes of website</h2><p class="sub">One-time prices. The domain is bought in your name.</p>
-{plans([('Landing page', '₹8,000–12,000', 'Live in 5 to 7 days', ['One page with your services and products', 'Reviews and photo gallery', 'WhatsApp button and Google Map', 'Links to your social accounts'], ['admin panel, extra pages']),
- ('Business website', '₹15,000–25,000', 'Live in 10 to 14 days', ['4 to 6 pages', 'Enquiry form', 'Admin panel with visitors, where they came from, and enquiries', 'Basic SEO'], ['editing it yourself, online payments']),
- ('Complete system', '₹30,000–35,000', 'Live in 3 to 4 weeks', ['Everything in the business website', 'Change products, prices, photos and offers yourself', 'Lead register with Excel export', 'Alert for every new enquiry', 'Booking or Razorpay payments', 'Hindi and English', '3 months of support'], ['full online store, payment gateway fees'])], 'websites')}
+<section class="band" id="prices"><div class="wrap"><h2>Three sizes of website</h2><p class="sub">One-time prices. The domain is bought in your name. {OFFER}</p>
+{plans(WEB, 'websites')}{CUSTOM}
+<p class="allp"><a href="/pricing/">See prices for all services</a></p>
 </div></section>
 <section class="band gold"><div class="wrap"><h2>Try the ones I have designed</h2><p class="sub" style="color:inherit">Tap a phone and use the website inside it. The businesses are fictional.</p>{sites(['school', 'coaching', 'general-store', 'homestay'])}<a class="btn line" href="/samples/">See all 13 samples</a></div></section>
 {q}{enquiry('Website')}'''
-d = 'Website design for shops, schools, coaching institutes, showrooms and offices in India. Landing pages from ₹8,000, live in 5 to 7 days, with WhatsApp and Google Map built in.'
-page('/website-design/', 'Website Design from ₹8,000 | Devansh, Your Growth Partner', d, body, '/website-design/', service('Website design', d, '/website-design/', [('Landing page', 8000, 12000), ('Business website', 15000, 25000), ('Complete system', 30000, 35000)]) + [qs])
+d = 'Website design for shops, schools, coaching institutes, showrooms and offices in India. Landing pages from ₹10,000, live in 5 to 7 days, with WhatsApp and Google Map built in.'
+page('/website-design/', 'Website Design from ₹10,000 | Devansh, Your Growth Partner', d, body, '/website-design/', service('Website design', d, '/website-design/', [('Landing page', 10000, 10000), ('Business website', 18000, 18000), ('E-commerce store', 30000, 30000)]) + [qs])
 
 # ---------- video editing ----------
 q, qs = faq([
@@ -197,9 +224,8 @@ q, qs = faq([
 body = top('Video editing', 'Reel and video editing in 48 hours', 'You shoot on your phone. I add the captions, music, graphics and cover, and send back a reel that is ready to post.', 'I want my reels edited.', reel_phone('reel-what', 'Service reel cover') + reel_phone('reel-who', 'Brand intro reel cover')) + f'''
 <section class="band dark"><div class="wrap"><h2>See the edit</h2><p class="sub">Switch between before and after on the first one.</p>{VIDS}</div></section>
 <section class="band" id="prices"><div class="wrap"><h2>One reel or a full month</h2><p class="sub">Every reel is 30 to 60 seconds. A single reel is ₹1,100.</p>
-{plans([('Basic', '₹7,500', '8 reels a month', ['Captions and music', 'Basic motion graphics', 'Cover image', '48-hour delivery'], ['script, shooting']),
- ('Standard', '₹13,000', '15 reels a month', ['Captions and music', 'Basic motion graphics', 'Cover image', '48-hour delivery'], ['script, shooting']),
- ('Pro', '₹24,000', '30 reels a month', ['Everything in Standard', 'Advanced motion graphics', '2 AI ad videos'], ['script, shooting'])], 'video editing')}
+{plans(VID, 'video editing')}
+<p class="allp"><a href="/pricing/">See prices for all services</a></p>
 </div></section>
 {q}{enquiry('Video editing')}'''
 d = 'Reel and video editing for creators and businesses in India. ₹1,100 a reel or monthly packs from ₹7,500, with captions, music, graphics and a cover, delivered in 48 hours.'
@@ -214,17 +240,54 @@ q, qs = faq([
   ('Which platforms do you handle?', 'Instagram, Facebook, Google Business Profile and WhatsApp Business. Full System adds Google ads.')])
 body = top('Social media marketing', 'Social media marketing that ends in a WhatsApp message', 'Reels, posting, your Google profile and ads, planned together and handled every month by one person.', 'I want help with social media and ads.', reel_phone('reel-how', 'Reel cover made for social media') + reel_phone('reel-who', 'Brand intro reel cover')) + f'''
 <section class="band" id="prices"><div class="wrap"><h2>Monthly packages</h2><p class="sub">Ad spend is separate. You pay it directly to Meta or Google.</p>
-{plans([('Starter', '₹15,000', 'a month', ['8 reels, edited, captioned and posted', 'Instagram and Facebook profile setup', 'Google Business Profile setup', 'WhatsApp Business setup', 'Monthly report'], ['landing page, ads']),
- ('Growth', '₹35,000', 'a month', ['12 reels, edited, captioned and posted', 'Everything in Starter', 'Meta ads, for budgets up to ₹30,000', 'One landing page', 'Lead form connected to WhatsApp', 'Weekly lead report'], ['full website, Google ads']),
- ('Full system', '₹55,000', 'a month', ['16 to 20 reels a month', 'Meta and Google ads', 'Full website, 4 to 6 pages', 'Lead sheet with WhatsApp follow-up', '2 AI ad videos a month', 'I shoot 3 days a month (Rajasthan)', 'Monthly report and strategy call'], [])], 'social media packages')}
+{plans(SOC, 'social media packages')}
+<p class="allp"><a href="/pricing/">See prices for all services</a></p>
 </div></section>
 <section class="band gold"><div class="wrap"><h2>If we miss the target, I keep working free</h2><p class="sub" style="color:inherit">We write the target down before starting. If it is not met, I continue without charging until it is. You keep the ad budget running and reply to leads on time.</p></div></section>
 {q}{enquiry('Social media and ads')}'''
 d = 'Social media marketing for businesses in India: reels, posting, Google Business Profile, Meta and Google ads. Monthly packages from ₹15,000 with no lock-in and a written target.'
 page('/social-media-marketing/', 'Social Media Marketing from ₹15,000 a Month | Devansh', d, body, '/social-media-marketing/', service('Social media marketing', d, '/social-media-marketing/', [('Starter', 15000, 15000), ('Growth', 35000, 35000), ('Full system', 55000, 55000)]) + [qs])
 
+# ---------- prices ----------
+body = f'''<section class="top dark prices"><div class="wrap"><div><h1>Prices</h1><p class="sub">Three services, three packages each. All nine are on this page.</p>
+  <div class="jump"><a href="#website">Websites</a><a href="#video">Video editing</a><a href="#social">Social media</a></div></div></div></section>
+<section class="band dark pr" id="website"><div class="wrap"><h2>Website design</h2><p class="sub">One-time prices. The domain is bought in your name. {OFFER}</p>{plans(WEB, 'websites')}{CUSTOM}
+<p class="allp"><a href="/website-design/">More about website design</a></p></div></section>
+<section class="band dark pr" id="video"><div class="wrap"><h2>Reel and video editing</h2><p class="sub">Monthly packs. Every reel is 30 to 60 seconds. A single reel is ₹1,100, and the saving on each pack is against that price.</p>{plans(VID, 'video editing')}
+<p class="allp"><a href="/video-editing/">More about video editing</a></p></div></section>
+<section class="band dark pr" id="social"><div class="wrap"><h2>Social media and ads</h2><p class="sub">Monthly packages. Ad spend is separate, and you pay it directly to Meta or Google.</p>{plans(SOC, 'social media packages')}
+<p class="allp"><a href="/social-media-marketing/">More about social media marketing</a></p></div></section>
+{enquiry('Not sure yet')}'''
+page('/pricing/', 'Prices for Websites, Reel Editing & Social Media | Devansh', 'All prices in one place: websites from ₹10,000, reel editing from ₹1,100 a reel, and social media and ads from ₹15,000 a month.', body, '/pricing/', [])
+
+# ---------- about ----------
+body = f'''<section class="top olive me"><div class="wrap"><div><h1>I'm Devansh Choudhary</h1><p class="sub">Founder of Devansh — Your Growth Partner, a marketing agency in Sikar, Rajasthan. I help businesses find the right customers through strategy, ads, reels and websites.</p><div class="social">{SOCIAL}</div></div>
+  <img class="pic" src="/assets/img/devansh-choudhary.jpg" alt="Devansh Choudhary, founder of Devansh — Your Growth Partner, Sikar" width="800" height="800"></div></section>
+
+<section class="band"><div class="wrap story"><h2>Views don't run a business. Customers do.</h2><div>
+  <p>Many social media agencies work to bring you views. I started this one in November 2026 to bring you the right customers.</p>
+  <p>I kept seeing two kinds of businesses. Some had a good product or service, but no idea how to reach the people who would buy it. Others tried to sell to everyone, so their message landed with no one.</p>
+  <p>Neither of them needs more posts first. They need to know who their customer is, and then a clear way to reach that person. That is the work I do.</p></div></div></section>
+
+<section class="band dark"><div class="wrap"><h2>How I work with a business</h2><ol class="steps">
+  <li><p class="big">Understand</p><p>What you sell, who buys it today, and how they found you.</p></li>
+  <li><p class="big">Find the problem</p><p>Where enquiries stop: the offer, the website, the content or the follow-up.</p></li>
+  <li><p class="big">Pick the customer</p><p>We decide who your ideal customer is, so you stop selling to everyone.</p></li>
+  <li><p class="big">Build the fix</p><p>Ads, reels, a website or WhatsApp follow-up. Only the parts you need.</p></li></ol></div></section>
+
+<section class="band"><div class="wrap story"><h2>What I'm building now</h2><div>
+  <h3>Annadata Fresh Mart, Co-Founder</h3><p>A fresh vegetable delivery business in Sikar. I built <a href="https://annadatafreshmart.com/" target="_blank" rel="noopener">its website</a>, and an app on Google Play is the next step. I handle its marketing too, so I deal with the same questions you do: who is the customer, and why should they order?</p>
+  <h3>Devansh — Your Growth Partner, Founder</h3><p>My agency for <a href="/website-design/">websites</a>, <a href="/video-editing/">reel editing</a> and <a href="/social-media-marketing/">social media and ads</a>. You message me, and I do the work.</p></div></div></section>
+{enquiry('Not sure yet')}'''
+d = 'Devansh Choudhary is the founder of Devansh — Your Growth Partner, a social media marketing and website agency in Sikar, Rajasthan, and co-founder of Annadata Fresh Mart.'
+page('/about/', 'Devansh Choudhary | Founder, Devansh — Your Growth Partner', d, body, '/about/', [
+  {'@type': 'ProfilePage', '@id': SITE + '/about/#profile', 'url': SITE + '/about/', 'dateModified': UPDATED, 'mainEntity': {'@id': SITE + '/about/#devansh'}},
+  {'@type': 'Person', '@id': SITE + '/about/#devansh', 'name': 'Devansh Choudhary', 'url': SITE + '/about/', 'image': SITE + '/assets/img/devansh-choudhary.jpg', 'description': d,
+   'jobTitle': 'Founder', 'worksFor': [{'@id': SITE + '/#business'}, {'@type': 'Organization', 'name': 'Annadata Fresh Mart', 'url': 'https://annadatafreshmart.com/'}],
+   'homeLocation': {'@type': 'Place', 'name': 'Sikar, Rajasthan, India'}, 'knowsAbout': ['Social media marketing', 'Marketing strategy', 'Meta ads', 'Reel editing', 'Website design'], 'sameAs': [LI, IG, YT, FB]}])
+
 page('/404.html', 'Page not found | Devansh', 'This page does not exist.', '<section class="top olive"><div class="wrap"><div><h1>This page does not exist</h1><p class="sub">The link may be old. Start from the home page or open the sample websites.</p><div class="acts"><a class="btn line" href="/">Go to home page</a><a class="btn line" href="/samples/">Open samples</a></div></div></div></section>', index=False)
 
-urls = ['/', '/website-design/', '/video-editing/', '/social-media-marketing/', '/samples/']
+urls = ['/', '/website-design/', '/video-editing/', '/social-media-marketing/', '/samples/', '/pricing/', '/about/']
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
